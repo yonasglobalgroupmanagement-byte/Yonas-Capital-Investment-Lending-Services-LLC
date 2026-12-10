@@ -153,22 +153,15 @@ export default function AmortizationSchedulePreview({
   return (
     <div
       id="amortization-schedule-preview"
-      className="rounded-3xl bg-[#070E20] border border-white/12 p-6 sm:p-8 lg:p-10 shadow-2xl space-y-8"
+      className="space-y-8"
     >
-      {/* Header Row — clean unboxed metadata & single-line utility actions */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-white/10">
+      {/* Header Row, clean unboxed metadata & single-line utility actions */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-rule">
         <div className="space-y-2.5 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gold-300 tracking-wide">
-            <span>Cash Flow &amp; Debt Service Modeling</span>
-            <span aria-hidden="true" className="text-white/30">·</span>
-            <span className="text-gray-400">Synced with Estimator Inputs</span>
-            <span aria-hidden="true" className="text-white/30">·</span>
-            <span className="text-gray-400">Illustrative P&amp;I / I/O Preview</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight [text-wrap:balance]">
+          <h3 className="text-ink">
             Amortization Schedule Preview
-          </h2>
-          <p className="text-sm text-gray-300 font-light leading-relaxed">
+          </h3>
+          <p className="mt-2 max-w-[65ch] text-ink-2">
             Toggle repayment timelines and interest-only periods to evaluate monthly cash flow relief, post-I/O payment recasts, and total lifetime interest before selecting a loan structure.
           </p>
         </div>
@@ -177,7 +170,7 @@ export default function AmortizationSchedulePreview({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download CSV</span>
@@ -185,7 +178,7 @@ export default function AmortizationSchedulePreview({
           <button
             type="button"
             onClick={handleReset}
-            className="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 font-mono text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -194,7 +187,7 @@ export default function AmortizationSchedulePreview({
       </div>
 
       {csvExportedMessage && (
-        <div className="px-4 py-2.5 rounded-lg bg-emerald-950/60 border border-emerald-500/35 text-xs font-mono text-emerald-200 flex items-center justify-between gap-2">
+        <div className="px-4 py-2.5 rounded-lg bg-emerald-950/60 border border-emerald-500/35 text-xs text-emerald-200 flex items-center justify-between gap-2">
           <span>{csvExportedMessage}</span>
           <button
             type="button"
@@ -213,10 +206,10 @@ export default function AmortizationSchedulePreview({
           {/* 1. Repayment Timeline Segmented Control */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-mono text-gray-300 font-semibold">
+              <label className="text-xs text-gray-300 font-semibold">
                 Repayment Timeline
               </label>
-              <span className="text-xs font-mono text-gold-300 tabular-nums">
+              <span className="text-xs text-gold-300 tabular-nums">
                 {schedule.termYears} Years ({schedule.termYears * 12} monthly payments)
               </span>
             </div>
@@ -232,9 +225,9 @@ export default function AmortizationSchedulePreview({
                     key={option.years}
                     type="button"
                     onClick={() => handleSelectTerm(option.years)}
-                    className={`py-2.5 px-3 rounded-lg text-xs font-mono transition-colors cursor-pointer text-center whitespace-nowrap ${
+                    className={`py-2.5 px-3 rounded-lg text-xs transition-colors cursor-pointer text-center whitespace-nowrap ${
                       active
-                        ? "bg-gold-500 text-navy-950 font-bold"
+                        ? "bg-gold-500 text-navy-950 font-semibold"
                         : "text-gray-300 hover:text-white hover:bg-white/5"
                     }`}
                   >
@@ -248,15 +241,15 @@ export default function AmortizationSchedulePreview({
           {/* 2. Interest-Only Period Segmented Control */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-mono text-gray-300 font-semibold">
+              <label className="text-xs text-gray-300 font-semibold">
                 Interest-Only (I/O) Period
               </label>
-              <span className="text-xs font-mono text-gray-400 tabular-nums">
+              <span className="text-xs text-gray-400 tabular-nums">
                 {schedule.effectiveIoYears === 0
                   ? `Fully amortizing over ${schedule.termYears} yrs`
-                  : `Yrs 1–${schedule.effectiveIoYears} Interest-Only · Yrs ${
+                  : `Yrs 1 to ${schedule.effectiveIoYears} Interest-Only, Yrs ${
                       schedule.effectiveIoYears + 1
-                    }–${schedule.termYears} Amortizing (${schedule.amortizingYears} yrs)`}
+                    } to ${schedule.termYears} Amortizing (${schedule.amortizingYears} yrs)`}
               </span>
             </div>
             <div
@@ -278,11 +271,11 @@ export default function AmortizationSchedulePreview({
                         ? `Requires a repayment timeline longer than ${opt.years} years`
                         : opt.label
                     }
-                    className={`py-2.5 px-2.5 rounded-lg text-xs font-mono transition-colors text-center whitespace-nowrap ${
+                    className={`py-2.5 px-2.5 rounded-lg text-xs transition-colors text-center whitespace-nowrap ${
                       disabled
                         ? "text-gray-600 cursor-not-allowed opacity-45"
                         : active
-                        ? "bg-emerald-500 text-navy-950 font-bold cursor-pointer"
+                        ? "bg-emerald-500 text-navy-950 font-semibold cursor-pointer"
                         : "text-gray-300 hover:text-white hover:bg-white/5 cursor-pointer"
                     }`}
                   >
@@ -301,11 +294,11 @@ export default function AmortizationSchedulePreview({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="amort-loan-amount"
-                className="text-xs font-mono text-gray-300 font-semibold"
+                className="text-xs text-gray-300 font-semibold"
               >
                 Loan Principal
               </label>
-              <span className="text-base font-mono font-bold text-white tabular-nums">
+              <span className="text-base font-semibold text-white tabular-nums">
                 {formatCurrency(loanAmount)}
               </span>
             </div>
@@ -325,7 +318,7 @@ export default function AmortizationSchedulePreview({
                   key={amt}
                   type="button"
                   onClick={() => onLoanAmountChange(amt)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-mono tabular-nums transition-colors cursor-pointer border ${
+                  className={`px-2.5 py-1 rounded-md text-xs tabular-nums transition-colors cursor-pointer border ${
                     loanAmount === amt
                       ? "bg-gold-500/20 text-gold-300 border-gold-400/60 font-semibold"
                       : "bg-white/[0.03] text-gray-400 hover:text-white border-white/10"
@@ -342,7 +335,7 @@ export default function AmortizationSchedulePreview({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="amort-interest-rate"
-                className="text-xs font-mono text-gray-300 font-semibold"
+                className="text-xs text-gray-300 font-semibold"
               >
                 Assumed Interest Rate
               </label>
@@ -351,12 +344,12 @@ export default function AmortizationSchedulePreview({
                   <button
                     type="button"
                     onClick={() => setAnnualRate(suggestedRate)}
-                    className="text-[11px] font-mono text-gold-300 hover:text-gold-200 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+                    className="text-xs text-gold-300 hover:text-gold-200 underline underline-offset-2 cursor-pointer whitespace-nowrap"
                   >
                     Use {suggestedRate.toFixed(2)}% ({noFicoMode ? "No FICO" : `${creditScore} FICO`})
                   </button>
                 )}
-                <span className="text-base font-mono font-bold text-gold-300 tabular-nums">
+                <span className="text-base font-semibold text-gold-300 tabular-nums">
                   {annualRate.toFixed(3)}%
                 </span>
               </div>
@@ -377,7 +370,7 @@ export default function AmortizationSchedulePreview({
                   key={rate}
                   type="button"
                   onClick={() => setAnnualRate(rate)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-mono tabular-nums transition-colors cursor-pointer border ${
+                  className={`px-2.5 py-1 rounded-md text-xs tabular-nums transition-colors cursor-pointer border ${
                     Math.abs(annualRate - rate) < 0.001
                       ? "bg-gold-500/20 text-gold-300 border-gold-400/60 font-semibold"
                       : "bg-white/[0.03] text-gray-400 hover:text-white border-white/10"
@@ -392,18 +385,18 @@ export default function AmortizationSchedulePreview({
       </div>
 
       {/* 4-Column Cash Flow Impact KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-2xl overflow-hidden bg-[#0A1328] divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-2xl overflow-hidden bg-paper-2 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
         <div className="p-5 space-y-1.5">
-          <div className="text-xs font-mono text-gray-400">
+          <div className="text-xs text-gray-400">
             {schedule.effectiveIoYears > 0
-              ? `Initial Monthly (Yrs 1–${schedule.effectiveIoYears} I/O)`
+              ? `Initial Monthly (Yrs 1 to ${schedule.effectiveIoYears} I/O)`
               : "Fixed Monthly Payment (P&I)"}
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-white tabular-nums">
             {formatCurrency(schedule.initialMonthlyPayment)}
             <span className="text-xs font-normal text-gray-400">/mo</span>
           </div>
-          <div className="text-xs font-mono text-emerald-300 tabular-nums">
+          <div className="text-xs text-emerald-300 tabular-nums">
             {schedule.effectiveIoYears > 0
               ? `Saves ${formatCurrency(schedule.monthlyIoCashFlowSavings)}/mo vs. standard ${schedule.termYears}-Yr P&I`
               : `Principal + Interest fixed for all ${schedule.termYears} years`}
@@ -411,17 +404,17 @@ export default function AmortizationSchedulePreview({
         </div>
 
         <div className="p-5 space-y-1.5">
-          <div className="text-xs font-mono text-gray-400">
+          <div className="text-xs text-gray-400">
             {schedule.effectiveIoYears > 0
-              ? `Post-I/O Recast (Yrs ${schedule.effectiveIoYears + 1}–${schedule.termYears})`
+              ? `Post-I/O Recast (Yrs ${schedule.effectiveIoYears + 1} to ${schedule.termYears})`
               : "Payment Recast Exposure"}
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-gold-300 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-gold-300 tabular-nums">
             {formatCurrency(schedule.postIoMonthlyPayment)}
             <span className="text-xs font-normal text-gray-400">/mo</span>
           </div>
           <div
-            className={`text-xs font-mono tabular-nums ${
+            className={`text-xs tabular-nums ${
               schedule.effectiveIoYears > 0 ? "text-amber-300" : "text-gray-400"
             }`}
           >
@@ -429,30 +422,30 @@ export default function AmortizationSchedulePreview({
               ? `+${formatCurrency(schedule.postIoPaymentStepUp)}/mo step-up in Year ${
                   schedule.effectiveIoYears + 1
                 }`
-              : "No recast — level payment through maturity"}
+              : "No recast, level payment through maturity"}
           </div>
         </div>
 
         <div className="p-5 space-y-1.5">
-          <div className="text-xs font-mono text-gray-400">
+          <div className="text-xs text-gray-400">
             5-Year Total Cash Outflow
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-white tabular-nums">
             {formatCurrency(schedule.fiveYearTotalOutflow)}
           </div>
-          <div className="text-xs font-mono text-gray-300 tabular-nums">
-            Principal paid in Yrs 1–5: {formatCurrency(schedule.fiveYearEquityBuilt)}
+          <div className="text-xs text-gray-300 tabular-nums">
+            Principal paid in Yrs 1 to 5: {formatCurrency(schedule.fiveYearEquityBuilt)}
           </div>
         </div>
 
         <div className="p-5 space-y-1.5">
-          <div className="text-xs font-mono text-gray-400">
+          <div className="text-xs text-gray-400">
             Total Lifetime Interest
           </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-white tabular-nums">
             {formatCurrency(schedule.totalInterestPaid)}
           </div>
-          <div className="text-xs font-mono text-gray-400 tabular-nums">
+          <div className="text-xs text-gray-400 tabular-nums">
             {schedule.effectiveIoYears > 0
               ? `+${formatCurrency(schedule.extraLifetimeInterestFromIo)} more vs. 0-Yr I/O`
               : `Total repaid: ${formatCurrency(schedule.totalCostOfLoan)}`}
@@ -464,7 +457,7 @@ export default function AmortizationSchedulePreview({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-serif font-bold text-white">
+            <h3 className="text-base font-serif font-semibold text-white">
               {chartMode === "cashflow"
                 ? "Monthly Cash Flow Composition by Loan Year"
                 : "Remaining Principal Balance vs. Cumulative Interest"}
@@ -480,7 +473,7 @@ export default function AmortizationSchedulePreview({
             <button
               type="button"
               onClick={() => setChartMode("cashflow")}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap ${
                 chartMode === "cashflow"
                   ? "bg-white/15 text-white font-semibold"
                   : "text-gray-400 hover:text-white"
@@ -491,7 +484,7 @@ export default function AmortizationSchedulePreview({
             <button
               type="button"
               onClick={() => setChartMode("balance")}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap ${
                 chartMode === "balance"
                   ? "bg-white/15 text-white font-semibold"
                   : "text-gray-400 hover:text-white"
@@ -504,7 +497,7 @@ export default function AmortizationSchedulePreview({
 
         {/* Chart Canvas */}
         <div
-          className="h-[290px] min-h-[290px] w-full min-w-[240px] rounded-2xl bg-[#050A18] border border-white/10 p-4"
+          className="h-[290px] min-h-[290px] w-full min-w-[240px] rounded-2xl bg-paper border border-white/10 p-4"
           style={{ minHeight: 290, minWidth: 240 }}
         >
           <ResponsiveContainer width="100%" height={258} minWidth={200}>
@@ -513,23 +506,23 @@ export default function AmortizationSchedulePreview({
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
                 <XAxis
                   dataKey="yearLabel"
-                  stroke="#94A3B8"
-                  tick={{ fill: "#94A3B8", fontSize: 11, fontFamily: "monospace" }}
+                  stroke="var(--color-muted)"
+                  tick={{ fill: "var(--color-muted)", fontSize: 12, fontFamily: "var(--font-body)" }}
                   interval={termYears >= 30 ? 4 : termYears >= 20 ? 2 : 0}
                 />
                 <YAxis
-                  stroke="#94A3B8"
-                  tick={{ fill: "#94A3B8", fontSize: 11, fontFamily: "monospace" }}
+                  stroke="var(--color-muted)"
+                  tick={{ fill: "var(--color-muted)", fontSize: 12, fontFamily: "var(--font-body)" }}
                   tickFormatter={(v: number) => `$${v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v}`}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0A1328",
+                    backgroundColor: "var(--color-paper-2)",
                     border: "1px solid rgba(255,255,255,0.16)",
                     borderRadius: "10px",
                     fontSize: "12px",
-                    fontFamily: "monospace",
-                    color: "#F8FAFC"
+                    fontFamily: "var(--font-body)",
+                    color: "var(--color-ink)"
                   }}
                   formatter={(value: number, name: string) => [
                     `${formatCurrency(value)}/mo`,
@@ -540,14 +533,14 @@ export default function AmortizationSchedulePreview({
                 {recastYearLabel && (
                   <ReferenceLine
                     x={recastYearLabel}
-                    stroke="#FBBF24"
+                    stroke="var(--color-gold-200)"
                     strokeDasharray="4 4"
                     label={{
                       value: "I/O Recast",
                       position: "top",
-                      fill: "#FBBF24",
+                      fill: "var(--color-gold-200)",
                       fontSize: 10,
-                      fontFamily: "monospace"
+                      fontFamily: "var(--font-body)"
                     }}
                   />
                 )}
@@ -555,14 +548,14 @@ export default function AmortizationSchedulePreview({
                   dataKey="monthlyInterest"
                   name="Interest"
                   stackId="pmt"
-                  fill="#D97706"
+                  fill="var(--color-accent)"
                   radius={[0, 0, 0, 0]}
                 />
                 <Bar
                   dataKey="monthlyPrincipal"
                   name="Principal"
                   stackId="pmt"
-                  fill="#10B981"
+                  fill="var(--color-emerald-500)"
                   radius={[3, 3, 0, 0]}
                 />
               </BarChart>
@@ -570,44 +563,44 @@ export default function AmortizationSchedulePreview({
               <AreaChart data={chartData} margin={{ top: 14, right: 16, left: 4, bottom: 4 }}>
                 <defs>
                   <linearGradient id={balanceGradId} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.32} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="var(--color-emerald-500)" stopOpacity={0.32} />
+                    <stop offset="95%" stopColor="var(--color-emerald-500)" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
                 <XAxis
                   dataKey="yearLabel"
-                  stroke="#94A3B8"
-                  tick={{ fill: "#94A3B8", fontSize: 11, fontFamily: "monospace" }}
+                  stroke="var(--color-muted)"
+                  tick={{ fill: "var(--color-muted)", fontSize: 12, fontFamily: "var(--font-body)" }}
                   interval={termYears >= 30 ? 4 : termYears >= 20 ? 2 : 0}
                 />
                 <YAxis
-                  stroke="#94A3B8"
-                  tick={{ fill: "#94A3B8", fontSize: 11, fontFamily: "monospace" }}
+                  stroke="var(--color-muted)"
+                  tick={{ fill: "var(--color-muted)", fontSize: 12, fontFamily: "var(--font-body)" }}
                   tickFormatter={(v: number) => formatCompactDollar(v)}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0A1328",
+                    backgroundColor: "var(--color-paper-2)",
                     border: "1px solid rgba(255,255,255,0.16)",
                     borderRadius: "10px",
                     fontSize: "12px",
-                    fontFamily: "monospace",
-                    color: "#F8FAFC"
+                    fontFamily: "var(--font-body)",
+                    color: "var(--color-ink)"
                   }}
                   formatter={(value: number, name: string) => [formatCurrency(value), name]}
                 />
                 {recastYearLabel && (
                   <ReferenceLine
                     x={recastYearLabel}
-                    stroke="#FBBF24"
+                    stroke="var(--color-gold-200)"
                     strokeDasharray="4 4"
                     label={{
                       value: "Amortization Begins",
                       position: "top",
-                      fill: "#FBBF24",
+                      fill: "var(--color-gold-200)",
                       fontSize: 10,
-                      fontFamily: "monospace"
+                      fontFamily: "var(--font-body)"
                     }}
                   />
                 )}
@@ -615,7 +608,7 @@ export default function AmortizationSchedulePreview({
                   type="monotone"
                   dataKey="endingBalance"
                   name="Remaining Balance"
-                  stroke="#10B981"
+                  stroke="var(--color-emerald-500)"
                   strokeWidth={2}
                   fill={`url(#${balanceGradId})`}
                 />
@@ -623,7 +616,7 @@ export default function AmortizationSchedulePreview({
                   type="monotone"
                   dataKey="cumulativeInterest"
                   name="Cumulative Interest"
-                  stroke="#D97706"
+                  stroke="var(--color-accent)"
                   strokeWidth={2}
                   fill="none"
                 />
@@ -633,13 +626,13 @@ export default function AmortizationSchedulePreview({
         </div>
 
         {/* Clean Legend Row */}
-        <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-gray-400">
+        <div className="flex flex-wrap items-center gap-5 text-xs text-gray-400">
           <span className="inline-flex items-center gap-2">
             <span className="w-3 h-2 rounded-xs bg-emerald-500 inline-block" />
             <span>{chartMode === "cashflow" ? "Principal Portion" : "Remaining Loan Balance"}</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="w-3 h-2 rounded-xs bg-amber-600 inline-block" />
+            <span className="w-3 h-2 rounded-xs bg-accent inline-block" />
             <span>{chartMode === "cashflow" ? "Interest Portion" : "Cumulative Interest Paid"}</span>
           </span>
           {recastYearLabel && (
@@ -654,11 +647,11 @@ export default function AmortizationSchedulePreview({
       {/* Interactive Timeline Comparison Table */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-serif font-bold text-white">
-            Timeline Cash-Flow Comparison ({annualRate.toFixed(3)}% Rate ·{" "}
+          <h3 className="text-base font-serif font-semibold text-white">
+            Timeline Cash-Flow Comparison ({annualRate.toFixed(3)}% Rate ,{" "}
             {ioYears === 0 ? "Standard P&I" : `${ioYears}-Yr I/O Preference`})
           </h3>
-          <span className="text-xs font-mono text-gray-400">
+          <span className="text-xs text-gray-400">
             Select any row to switch timeline
           </span>
         </div>
@@ -666,7 +659,7 @@ export default function AmortizationSchedulePreview({
         <div className="overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#0B152C] border-b border-white/10 text-[11px] font-mono text-gray-400">
+              <tr className="bg-paper-2 border-b border-white/10 text-xs text-gray-400">
                 <th className="py-2.5 px-4 font-semibold">Timeline</th>
                 <th className="py-2.5 px-4 font-semibold">Structure</th>
                 <th className="py-2.5 px-4 font-semibold text-right">Initial Monthly</th>
@@ -675,7 +668,7 @@ export default function AmortizationSchedulePreview({
                 <th className="py-2.5 px-4 font-semibold text-right">Total Interest</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/8 text-xs font-mono tabular-nums">
+            <tbody className="divide-y divide-white/8 text-xs tabular-nums">
               {timelineComparison.map((row) => {
                 const isSelected = row.years === termYears;
                 return (
@@ -693,7 +686,7 @@ export default function AmortizationSchedulePreview({
                         {row.label}
                       </span>
                       {isSelected && (
-                        <span className="ml-2 text-[10px] text-gold-300 font-normal">
+                        <span className="ml-2 text-xs text-gold-300 font-normal">
                           Active
                         </span>
                       )}
@@ -728,7 +721,7 @@ export default function AmortizationSchedulePreview({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-gold-400 shrink-0" />
-            <h3 className="text-base font-serif font-bold text-white">
+            <h3 className="text-base font-serif font-semibold text-white">
               Detailed Amortization Schedule
             </h3>
           </div>
@@ -736,14 +729,14 @@ export default function AmortizationSchedulePreview({
           <div className="flex flex-wrap items-center gap-2.5">
             {tableGranularity === "monthly" && (
               <div className="flex items-center gap-2">
-                <label htmlFor="amort-year-select" className="text-xs font-mono text-gray-400">
+                <label htmlFor="amort-year-select" className="text-xs text-gray-400">
                   Inspect Year:
                 </label>
                 <select
                   id="amort-year-select"
                   value={safeMonthlyYear}
                   onChange={(e) => setSelectedYearForMonthly(Number(e.target.value))}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0B152C] border border-white/15 text-xs font-mono text-white cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-paper-2 border border-white/15 text-xs text-white cursor-pointer"
                 >
                   {schedule.annualRows.map((ar) => (
                     <option key={ar.year} value={ar.year}>
@@ -755,7 +748,7 @@ export default function AmortizationSchedulePreview({
                   <button
                     type="button"
                     onClick={() => setSelectedYearForMonthly(schedule.effectiveIoYears + 1)}
-                    className="px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-[11px] font-mono text-gold-300 cursor-pointer whitespace-nowrap"
+                    className="px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-xs text-gold-300 cursor-pointer whitespace-nowrap"
                   >
                     Jump to Recast (Yr {schedule.effectiveIoYears + 1})
                   </button>
@@ -767,7 +760,7 @@ export default function AmortizationSchedulePreview({
               <button
                 type="button"
                 onClick={() => setTableGranularity("annual")}
-                className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1 rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap ${
                   tableGranularity === "annual"
                     ? "bg-white/15 text-white font-semibold"
                     : "text-gray-400 hover:text-white"
@@ -778,7 +771,7 @@ export default function AmortizationSchedulePreview({
               <button
                 type="button"
                 onClick={() => setTableGranularity("monthly")}
-                className={`px-3 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1 rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap ${
                   tableGranularity === "monthly"
                     ? "bg-white/15 text-white font-semibold"
                     : "text-gray-400 hover:text-white"
@@ -792,8 +785,8 @@ export default function AmortizationSchedulePreview({
 
         <div className="overflow-x-auto max-h-[380px] overflow-y-auto rounded-xl border border-white/10">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 z-10 bg-[#0B152C] border-b border-white/10">
-              <tr className="text-[11px] font-mono text-gray-400">
+            <thead className="bg-paper-2 border-b border-white/10">
+              <tr className="text-xs text-gray-400">
                 <th className="py-2.5 px-4 font-semibold">
                   {tableGranularity === "annual" ? "Year" : "Month"}
                 </th>
@@ -807,7 +800,7 @@ export default function AmortizationSchedulePreview({
                 <th className="py-2.5 px-4 font-semibold text-right">Ending Balance</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/8 text-xs font-mono tabular-nums">
+            <tbody className="divide-y divide-white/8 text-xs tabular-nums">
               {tableGranularity === "annual"
                 ? schedule.annualRows.map((row) => {
                     const isRecastRow =
@@ -840,7 +833,7 @@ export default function AmortizationSchedulePreview({
                                 : "text-gray-400"
                             }
                           >
-                            {isRecastRow ? "Recast · Amortizing" : row.phase}
+                            {isRecastRow ? "Recast, amortizing" : row.phase}
                           </span>
                         </td>
                         <td className="py-2.5 px-4 text-right text-white font-semibold whitespace-nowrap">
@@ -877,7 +870,7 @@ export default function AmortizationSchedulePreview({
                         <td className="py-2.5 px-4 text-white font-semibold whitespace-nowrap">
                           Mo {row.month}{" "}
                           <span className="text-gray-500 font-normal">
-                            (Y{row.year}·M{row.monthInYear})
+                            (Y{row.year} M{row.monthInYear})
                           </span>
                         </td>
                         <td className="py-2.5 px-4 whitespace-nowrap">
@@ -890,7 +883,7 @@ export default function AmortizationSchedulePreview({
                                 : "text-gray-400"
                             }
                           >
-                            {isFirstAmortMonth ? "Recast · Amortizing" : row.phase}
+                            {isFirstAmortMonth ? "Recast, amortizing" : row.phase}
                           </span>
                         </td>
                         <td className="py-2.5 px-4 text-right text-white font-semibold whitespace-nowrap">
@@ -929,7 +922,7 @@ export default function AmortizationSchedulePreview({
           type="button"
           onClick={() =>
             onAction(
-              `Amortization Schedule Consultation — ${formatCurrency(loanAmount)} | ${
+              `Amortization Schedule Consultation, ${formatCurrency(loanAmount)} | ${
                 schedule.termYears
               }-Yr Term | ${
                 schedule.effectiveIoYears > 0
@@ -938,7 +931,7 @@ export default function AmortizationSchedulePreview({
               } @ ${annualRate.toFixed(3)}%`
             )
           }
-          className="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+          className="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Quote This Repayment Structure</span>
           <ArrowRight className="w-3.5 h-3.5" />

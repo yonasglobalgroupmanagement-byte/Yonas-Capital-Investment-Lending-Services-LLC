@@ -209,7 +209,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
   {
     id: "cat-01",
     code: "01",
-    title: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    title: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     subtitle: "A range of financing options, including popular government-backed programs and conventional loans.",
     icon: ShieldCheck,
     accentColor: "from-gold-400 to-amber-500",
@@ -220,7 +220,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "U.S. Dept. of Veterans Affairs",
         description:
           "A VA loan is a mortgage loan in the United States guaranteed by the U.S. Department of Veterans Affairs (VA). The loan may be issued by qualified lenders. The VA loan was designed to offer long-term financing to eligible American veterans or their qualifying surviving spouses.",
-        ctaText: "Get my free VA loan quote →"
+        ctaText: "Get my free VA loan quote"
       },
       {
         id: "fha-loan",
@@ -230,7 +230,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
           "An FHA loan is a mortgage loan insured by the Federal Housing Administration (FHA). The federal government insures loans for FHA-approved lenders to reduce their risk of loss if a borrower defaults on mortgage payments.",
         extraDescription:
           "The FHA program was created in response to the foreclosures and defaults of the 1930s to provide mortgage lenders with adequate insurance and help stimulate the housing market by making loans accessible and affordable.",
-        ctaText: "Get my free FHA loan quote →"
+        ctaText: "Get my free FHA loan quote"
       },
       {
         id: "usda-loan",
@@ -238,7 +238,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Rural & Suburban 0% Down",
         description:
           "The United States Department of Agriculture (USDA) gives eligible borrowers the opportunity to own a home in qualifying rural and suburban areas. Benefits may include flexible credit underwriting requirements and no down payment required.",
-        ctaText: "Check if I qualify for a USDA loan →"
+        ctaText: "Check if I qualify for a USDA loan"
       },
       {
         id: "conventional-loan",
@@ -246,14 +246,14 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Standard & Conforming",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a conventional loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       }
     ]
   },
   {
     id: "cat-03",
     code: "03",
-    title: "03 — CONSTRUCTION & HOME RENOVATION",
+    title: "03, CONSTRUCTION & HOME RENOVATION",
     subtitle: "Financing options for building a new home or updating an existing one.",
     icon: Hammer,
     accentColor: "from-amber-400 to-orange-500",
@@ -264,7 +264,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Ground-Up Build",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a construction loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "one-time-close-construction",
@@ -272,7 +272,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Single-Closing Convenience",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers One-Time Close Construction loans.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "renovation-loan",
@@ -280,7 +280,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Property Modernization",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a renovation loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "fha-203k-loan",
@@ -288,14 +288,14 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Purchase + Rehab Combined",
         description:
           "An FHA 203(k) loan is backed by the federal government and available to eligible buyers who want to renovate a home. It allows the borrower to finance the home purchase and qualifying renovations through one loan.",
-        ctaText: "Get my free 203(k) loan quote →"
+        ctaText: "Get my free 203(k) loan quote"
       }
     ]
   },
   {
     id: "cat-05",
     code: "05",
-    title: "05 — INVESTMENT & BUSINESS FINANCING",
+    title: "05, INVESTMENT & BUSINESS FINANCING",
     subtitle: "Financing solutions for real estate investors and business needs.",
     icon: Building2,
     accentColor: "from-emerald-400 to-teal-500",
@@ -306,7 +306,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "NO DOC Investor Program",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers NO DOC programs for investors.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "fix-and-flip",
@@ -314,7 +314,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Rapid Acquisition & Rehab",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Hard Money and Fix-and-Flip programs.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "hard-money",
@@ -322,7 +322,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Asset-Backed Bridge",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Hard Money and Fix-and-Flip programs.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "dscr-loan",
@@ -330,7 +330,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Cash-Flow Underwriting",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a DSCR loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "close-in-llc",
@@ -338,7 +338,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Corporate Entity Vesting",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether closing in an LLC fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "cross-collateral",
@@ -346,7 +346,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Multi-Property Equity Leverage",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a cross-collateral loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "sba-loan",
@@ -354,14 +354,14 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Commercial Enterprise Growth",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an SBA loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       }
     ]
   },
   {
     id: "cat-07",
     code: "07",
-    title: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    title: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     subtitle: "Loan options designed for unique income situations, credit profiles, or borrower needs.",
     icon: UserCheck,
     accentColor: "from-cyan-400 to-blue-500",
@@ -372,7 +372,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Alternative Qualification",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a Non-QM loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "self-employed",
@@ -380,7 +380,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Entrepreneur & 1099",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Bank Statement programs for self-employed borrowers.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "bank-statement",
@@ -388,7 +388,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "12-24 Mo. Deposit Analysis",
         description:
           "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Bank Statement programs for self-employed borrowers.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "asset-depletion",
@@ -396,7 +396,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Liquid Net-Worth Qualification",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an asset depletion loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "stated-income",
@@ -404,7 +404,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Flexible Income Verification",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a stated income loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "no-income",
@@ -412,7 +412,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Equity & Asset Driven",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-income program fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "no-ratio",
@@ -420,7 +420,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Zero DTI Calculation",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-ratio loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "verified-employment",
@@ -428,7 +428,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "VOE Only Program",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a verified employment program fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "no-fico",
@@ -436,7 +436,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Non-Traditional Credit",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-FICO program fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "itin-loan",
@@ -444,7 +444,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "ITIN Taxpayer Financing",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an ITIN loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "foreign-national",
@@ -452,7 +452,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "International Investor",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a foreign national loan fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       },
       {
         id: "bankruptcy-foreclosure",
@@ -460,7 +460,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         badge: "Fresh Start Credit Recovery",
         description:
           "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a loan after bankruptcy or foreclosure fits your goals and how it compares with your other options.",
-        ctaText: "Talk to a Loan Officer →"
+        ctaText: "Talk to a Loan Officer"
       }
     ]
   }
@@ -499,67 +499,65 @@ export default function YonasLoanProgramsCatalog({
       {/* ================================================================= */}
       {/* MASTER BANNER: YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT (300+ LENDERS) */}
       {/* ================================================================= */}
-      <div className="rounded-3xl bg-gradient-to-b from-[#0C1738] via-[#070E24] to-[#040814] border-2 border-gold-400/50 p-6 sm:p-10 lg:p-12 shadow-[0_0_70px_rgba(212,175,55,0.18)] relative overflow-hidden">
+      <div className="rounded-3xl border-2 border-gold-400/50 p-6 sm:p-10 lg:p-12 relative overflow-hidden bg-paper-2">
         {/* Ambient Decorative Glows */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_0.75px,transparent_0.75px)] [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
+        <div className="absolute inset-0 [background-size:24px_24px] opacity-[0.04] pointer-events-none" />
 
         {/* Top Institutional Header */}
         <div className="relative z-10 text-center max-w-4xl mx-auto space-y-5 border-b border-white/10 pb-8">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/50 text-gold-300 text-xs font-mono uppercase tracking-widest font-bold shadow-lg">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/50 text-gold-300 text-xs font-semibold shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT</span>
-            <span className="text-gold-400">•</span>
+            
             <span className="text-emerald-300">NMLS ID: 2643979</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight leading-[1.15]">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-semibold text-white tracking-tight leading-[1.15]">
             YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT:{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-gold-300 to-amber-400 block sm:inline mt-1 sm:mt-0">
+            <span className="block sm:inline mt-1 sm:mt-0 text-accent">
               WE FINANCE WITH OVER 300 LENDERS AND ALL LOAN OPTIONS
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base lg:text-lg text-gray-200 font-light leading-relaxed max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-200 font-normal leading-relaxed max-w-3xl mx-auto">
             Explore our full range of loan programs. Review each category and its options to find what may be a fit for your needs.
           </p>
 
           {/* Key Institutional Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-3xl mx-auto">
             <div className="p-3 rounded-xl bg-black/50 border border-gold-400/30 text-center">
-              <div className="text-xl sm:text-2xl font-serif font-bold text-gold-300">300+</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-gray-300">Wholesale Lenders</div>
+              <div className="text-xl sm:text-2xl font-serif font-semibold text-gold-300">300+</div>
+              <div className="text-xs text-gray-300">Wholesale Lenders</div>
             </div>
             <div className="p-3 rounded-xl bg-black/50 border border-gold-400/30 text-center">
-              <div className="text-xl sm:text-2xl font-serif font-bold text-white">{totalProgramsCount}+</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-gray-300">Specialized Programs</div>
+              <div className="text-xl sm:text-2xl font-serif font-semibold text-white">{totalProgramsCount}+</div>
+              <div className="text-xs text-gray-300">Specialized Programs</div>
             </div>
             <div className="p-3 rounded-xl bg-black/50 border border-gold-400/30 text-center">
-              <div className="text-xl sm:text-2xl font-serif font-bold text-emerald-400">4 Core</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-gray-300">Lending Categories</div>
+              <div className="text-xl sm:text-2xl font-serif font-semibold text-emerald-400">4 Core</div>
+              <div className="text-xs text-gray-300">Lending Categories</div>
             </div>
             <div className="p-3 rounded-xl bg-black/50 border border-gold-400/30 text-center">
-              <div className="text-xl sm:text-2xl font-serif font-bold text-amber-300">All Options</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-gray-300">Custom Underwriting</div>
+              <div className="text-xl sm:text-2xl font-serif font-semibold text-amber-300">All Options</div>
+              <div className="text-xs text-gray-300">Custom Underwriting</div>
             </div>
           </div>
         </div>
 
         {/* ================================================================= */}
-        {/* PART 1: A LOAN FOR EVERY JOURNEY — OUR LOAN PROGRAMS (8 FEATURED) */}
+        {/* PART 1: A LOAN FOR EVERY JOURNEY, OUR LOAN PROGRAMS (8 FEATURED) */}
         {/* ================================================================= */}
         <div className="relative z-10 pt-10 space-y-8 border-b border-white/10 pb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-gold-400 uppercase tracking-widest font-bold">
+              <div className="inline-flex items-center gap-2 text-xs text-gold-400 font-semibold">
                 <Layers className="w-4 h-4 text-gold-400" />
                 <span>A Loan For Every Journey</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-serif text-white font-semibold">
                 Our Loan Programs
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 max-w-2xl font-light">
+              <p className="text-xs sm:text-sm text-gray-300 max-w-2xl font-normal">
                 With a wide variety of options, we'll find the perfect fit for your financial goals and lifestyle.
               </p>
             </div>
@@ -567,7 +565,7 @@ export default function YonasLoanProgramsCatalog({
             <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
               <a
                 href="#compare-loan-programs"
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-gold-500/20 text-gold-300 border border-gold-400/40 font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-gold-500/20 text-gold-300 border border-gold-400/40 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-2 cursor-pointer"
               >
                 <Scale className="w-4 h-4 text-gold-400" />
                 <span>
@@ -579,7 +577,7 @@ export default function YonasLoanProgramsCatalog({
               <button
                 type="button"
                 onClick={() => onAction("YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT - Full Loan Options Inquiry")}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-gold-500/20 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl text-navy-950 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] shadow-lg flex items-center gap-2 cursor-pointer bg-accent"
               >
                 <span>Compare All 300+ Lenders</span>
                 <ArrowRight className="w-4 h-4" />
@@ -595,36 +593,36 @@ export default function YonasLoanProgramsCatalog({
               return (
                 <div
                   key={program.id}
-                  className={`p-5 rounded-2xl bg-gradient-to-b from-white/[0.05] via-[#060C1E] to-[#030611] border transition-all duration-300 flex flex-col justify-between group shadow-xl hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] interactive-card-hover ${
+                  className={`p-5 rounded-2xl border transition-[color,background-color,border-color,opacity,transform] duration-300 flex flex-col justify-between group interactive-card-hover bg-paper-2 ${
                     isComparing
-                      ? "border-gold-400/75 shadow-[0_0_25px_rgba(212,175,55,0.18)]"
+                      ? "border-gold-400/75"
                       : "border-white/10 hover:border-gold-400/60"
                   }`}
                 >
                   <div className="space-y-4">
                     {/* Top Icon & Badge */}
                     <div className="flex items-center justify-between gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-300 group-hover:scale-110 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-300 transition-transform">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-gold-300 uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-gold-300">
                         {program.badge}
                       </span>
                     </div>
 
                     {/* Title & Description */}
                     <div>
-                      <h4 className="text-lg font-serif font-bold text-white group-hover:text-gold-300 transition-colors">
+                      <h4 className="text-lg font-serif font-semibold text-white group-hover:text-gold-300 transition-colors">
                         {program.title}
                       </h4>
-                      <p className="text-xs text-gray-300 mt-1.5 leading-relaxed font-light">
+                      <p className="text-xs text-gray-300 mt-1.5 leading-relaxed font-normal">
                         {program.description}
                       </p>
                     </div>
 
                     {/* Best For Callout Box */}
                     <div className="p-3 rounded-xl bg-gold-500/10 border border-gold-400/25 space-y-1">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-gold-400 font-bold block">
+                      <span className="text-xs text-gold-400 font-semibold block">
                         Best For
                       </span>
                       <p className="text-xs font-semibold text-white leading-snug">
@@ -650,7 +648,7 @@ export default function YonasLoanProgramsCatalog({
                       onClick={() =>
                         onAction(`YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT - ${program.title} Inquiry`)
                       }
-                      className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/30 hover:border-gold-400 font-mono text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/30 hover:border-gold-400 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Explore {program.title}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -661,7 +659,7 @@ export default function YonasLoanProgramsCatalog({
                         <button
                           type="button"
                           onClick={() => onToggleCompare(program.compareId)}
-                          className={`flex-1 py-1.5 px-2.5 rounded-lg font-mono text-[10px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer border ${
+                          className={`flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center gap-1 cursor-pointer border ${
                             isComparing
                               ? "bg-gold-500 text-navy-950 border-gold-300"
                               : "bg-black/40 hover:bg-white/10 text-gray-300 hover:text-gold-300 border-white/10"
@@ -682,7 +680,7 @@ export default function YonasLoanProgramsCatalog({
                         {isComparing && (
                           <a
                             href="#compare-loan-programs"
-                            className="py-1.5 px-2 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold"
+                            className="py-1.5 px-2 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold"
                           >
                             View ↓
                           </a>
@@ -707,9 +705,9 @@ export default function YonasLoanProgramsCatalog({
               <button
                 type="button"
                 onClick={() => setSelectedCategoryId("all")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer ${
                   selectedCategoryId === "all"
-                    ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
+                    ? "text-navy-950 font-semibold shadow-md bg-accent"
                     : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
                 }`}
               >
@@ -720,16 +718,16 @@ export default function YonasLoanProgramsCatalog({
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategoryId(cat.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 rounded-xl text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer flex items-center gap-1.5 ${
                     selectedCategoryId === cat.id
-                      ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
+                      ? "text-navy-950 font-semibold shadow-md bg-accent"
                       : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
                   }`}
                 >
-                  <span className="font-extrabold">{cat.code}</span>
-                  <span className="hidden sm:inline">—</span>
+                  <span className="font-semibold">{cat.code}</span>
+                  <span className="hidden sm:inline">, </span>
                   <span className="truncate max-w-[180px] sm:max-w-none">
-                    {cat.title.replace(/^\d+\s*—\s*/, "")}
+                    {cat.title.replace(/^\d+\s*, \s*/, "")}
                   </span>
                 </button>
               ))}
@@ -742,8 +740,8 @@ export default function YonasLoanProgramsCatalog({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter programs (e.g. VA, DSCR, 203k, ITIN)..."
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
+                placeholder="Filter programs (e.g. VA, DSCR, 203k, ITIN)…"
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-paper border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -761,7 +759,7 @@ export default function YonasLoanProgramsCatalog({
           {/* Categories & Loan Programs List */}
           {filteredCategories.length === 0 ? (
             <div className="p-12 text-center rounded-2xl bg-black/40 border border-white/10 space-y-3">
-              <p className="text-sm text-gray-300 font-mono">
+              <p className="text-sm text-gray-300">
                 No loan programs matched "{searchQuery}".
               </p>
               <button
@@ -770,7 +768,7 @@ export default function YonasLoanProgramsCatalog({
                   setSearchQuery("");
                   setSelectedCategoryId("all");
                 }}
-                className="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-mono text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -782,10 +780,10 @@ export default function YonasLoanProgramsCatalog({
                 return (
                   <div
                     key={category.id}
-                    className="rounded-2xl bg-[#071226]/90 border border-white/10 overflow-hidden shadow-xl"
+                    className="rounded-2xl bg-paper-2/90 border border-white/10 overflow-hidden"
                   >
                     {/* Bespoke Twilight Architectural Category Header Banner */}
-                    <div className="relative min-h-[168px] sm:min-h-[188px] border-b border-white/10 overflow-hidden bg-gradient-to-br from-[#0B1A36] to-[#040813]">
+                    <div className="relative min-h-[168px] sm:min-h-[188px] border-b border-white/10 overflow-hidden bg-paper-2">
                       {CATEGORY_BANNER_IMAGES[category.id] && (
                         <img
                           src={CATEGORY_BANNER_IMAGES[category.id].src}
@@ -794,23 +792,23 @@ export default function YonasLoanProgramsCatalog({
                           className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-r from-[#050C1D]/96 via-[#050C1D]/82 to-[#050C1D]/45" />
+                      <div className="absolute inset-0 bg-paper-2" />
                       <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 h-full">
                         <div className="flex items-start sm:items-center gap-4 max-w-3xl">
                           <div
-                            className={`w-12 h-12 rounded-xl bg-gradient-to-br ${category.accentColor} flex items-center justify-center text-navy-950 font-bold shrink-0 shadow-lg`}
+                            className={`w-12 h-12 rounded-xl bg-paper-2 ${category.accentColor} flex items-center justify-center text-navy-950 font-semibold shrink-0 shadow-lg`}
                           >
                             <CatIcon className="w-6 h-6" />
                           </div>
                           <div>
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gold-300">
+                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gold-300">
                               <span className="font-semibold">Category {category.code}</span>
-                              <span className="text-white/30" aria-hidden="true">·</span>
+                              <span aria-hidden="true" className="inline-block h-3 w-px bg-rule" />
                               <span className="text-gray-300 tabular-nums">
                                 {category.programs.length} Available Programs
                               </span>
                             </div>
-                            <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-white tracking-wide mt-1">
+                            <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-white mt-1">
                               {category.title}
                             </h3>
                             <p className="text-xs sm:text-sm text-gray-200 mt-1 leading-relaxed">
@@ -819,7 +817,7 @@ export default function YonasLoanProgramsCatalog({
                           </div>
                         </div>
 
-                        <div className="shrink-0 text-xs font-mono text-gold-200">
+                        <div className="shrink-0 text-xs text-gold-200">
                           300+ Wholesale Lenders
                         </div>
                       </div>
@@ -834,20 +832,20 @@ export default function YonasLoanProgramsCatalog({
                         return (
                           <div
                             key={prog.id}
-                            className={`p-5 rounded-xl bg-gradient-to-b from-[#09132C] to-[#040917] border transition-all flex flex-col justify-between group shadow-md hover:shadow-xl ${
+                            className={`p-5 rounded-xl border transition-[color,background-color,border-color,opacity,transform] flex flex-col justify-between group shadow-md hover:shadow-xl bg-paper-2 ${
                               isComparing
-                                ? "border-gold-400/70 shadow-[0_0_25px_rgba(212,175,55,0.15)]"
+                                ? "border-gold-400/70"
                                 : "border-white/10 hover:border-gold-400/50"
                             }`}
                           >
                             <div className="space-y-3">
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="text-base sm:text-lg font-serif font-bold text-white group-hover:text-gold-300 transition-colors">
+                                <h4 className="text-base sm:text-lg font-serif font-semibold text-white group-hover:text-gold-300 transition-colors">
                                   {prog.name}
                                 </h4>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   {prog.badge && (
-                                    <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-gold-300 shrink-0">
+                                    <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-xs text-gold-300 shrink-0">
                                       {prog.badge}
                                     </span>
                                   )}
@@ -860,7 +858,7 @@ export default function YonasLoanProgramsCatalog({
                                           ? "Remove from side-by-side comparison"
                                           : "Add to side-by-side comparison"
                                       }
-                                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                                      className={`px-2 py-0.5 rounded text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-1 cursor-pointer ${
                                         isComparing
                                           ? "bg-gold-500 text-navy-950 border border-gold-300 shadow"
                                           : "bg-white/5 hover:bg-gold-500/20 text-gray-300 hover:text-gold-300 border border-white/15 hover:border-gold-400/40"
@@ -882,12 +880,12 @@ export default function YonasLoanProgramsCatalog({
                                 </div>
                               </div>
 
-                              <p className="text-xs text-gray-300 leading-relaxed font-light">
+                              <p className="text-xs text-gray-300 leading-relaxed font-normal">
                                 {prog.description}
                               </p>
 
                               {prog.extraDescription && (
-                                <p className="text-xs text-gray-400 leading-relaxed font-light pt-2 border-t border-white/5">
+                                <p className="text-xs text-gray-400 leading-relaxed font-normal pt-2 border-t border-white/5">
                                   {prog.extraDescription}
                                 </p>
                               )}
@@ -898,20 +896,19 @@ export default function YonasLoanProgramsCatalog({
                                 type="button"
                                 onClick={() =>
                                   onAction(
-                                    `YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT — ${prog.name} (${category.title})`
+                                    `YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT, ${prog.name} (${category.title})`
                                   )
                                 }
-                                className="flex-1 py-2.5 px-3.5 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 hover:border-gold-400 font-mono text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer group/btn"
+                                className="flex-1 py-2.5 px-3.5 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 hover:border-gold-400 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center justify-between gap-2 cursor-pointer group/btn"
                               >
                                 <span className="truncate">{prog.ctaText.replace(/\s*→$/, "")}</span>
                                 <span className="font-sans text-sm group-hover/btn:translate-x-1 transition-transform shrink-0">
-                                  →
                                 </span>
                               </button>
                               {isComparing && (
                                 <a
                                   href="#compare-loan-programs"
-                                  className="px-2.5 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold shrink-0 transition-all"
+                                  className="px-2.5 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-semibold shrink-0 transition-[color,background-color,border-color,opacity,transform]"
                                   title="Jump to Side-by-Side Comparison Matrix"
                                 >
                                   Matrix ↓
@@ -931,14 +928,14 @@ export default function YonasLoanProgramsCatalog({
         </div>
 
         {/* Bottom Executive Advisory Spotlight CTA Bar */}
-        <div className="relative z-10 mt-12 rounded-2xl overflow-hidden border border-gold-400/35 shadow-2xl bg-[#071226]">
+        <div className="relative z-10 mt-12 rounded-2xl overflow-hidden border border-gold-400/35 bg-paper-2">
           <img
             src={executiveAdvisoryVault}
             alt="Yonas Capital executive advisory suite"
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#040916]/95 via-[#071226]/85 to-[#040916]/75" />
+          <div className="absolute inset-0 bg-paper-2" />
           <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
               <img
@@ -948,8 +945,8 @@ export default function YonasLoanProgramsCatalog({
                 className="w-14 h-14 rounded-full object-cover border border-gold-400/50 shadow-lg shrink-0"
               />
               <div className="space-y-1">
-                <div className="text-xs font-mono text-gold-300 tracking-wide">
-                  Yonas Global Lending and Capital Management · NMLS ID: 2643979
+                <div className="text-xs text-gold-300">
+                  Yonas Global Lending and Capital Management, NMLS ID: 2643979
                 </div>
                 <h4 className="text-xl sm:text-2xl font-serif text-white font-semibold">
                   Not sure which of our 300+ wholesale lender programs fits your scenario?
@@ -965,9 +962,9 @@ export default function YonasLoanProgramsCatalog({
               onClick={() =>
                 onAction("YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT - Speak With a Loan Officer (300+ Lenders)")
               }
-              className="px-6 py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/20 shrink-0 whitespace-nowrap cursor-pointer"
+              className="px-6 py-3.5 rounded-lg text-navy-950 font-semibold text-xs transition-transform duration-200 shrink-0 whitespace-nowrap cursor-pointer bg-accent"
             >
-              Talk to a Loan Officer →
+              Talk to a Loan Officer
             </button>
           </div>
         </div>

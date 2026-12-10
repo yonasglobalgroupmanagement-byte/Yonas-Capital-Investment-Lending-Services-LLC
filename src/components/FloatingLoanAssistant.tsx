@@ -36,7 +36,7 @@ export default function FloatingLoanAssistant({ onOpenContact }: FloatingLoanAss
             onClick={handleOpen}
             aria-label="Ask Yonas's Loan Assistant"
             aria-haspopup="dialog"
-            className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-40 inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2.5 min-h-[48px] rounded-full bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-xs sm:text-sm shadow-[0_12px_35px_rgba(200,159,82,0.45)] border border-gold-200/70 transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-40 inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2.5 min-h-[48px] rounded-full text-navy-950 font-semibold text-xs sm:text-sm border border-gold-200/70 transition-transform cursor-pointer bg-accent"
           >
             <img
               src={BRAND_CREST_URL}
@@ -60,10 +60,10 @@ export default function FloatingLoanAssistant({ onOpenContact }: FloatingLoanAss
               <div
                 role="status"
                 aria-label="Loading Yonas's Loan Assistant"
-                className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-50 px-5 py-4 rounded-2xl bg-[#060E20] border border-gold-400/45 shadow-2xl flex items-center gap-2.5 text-xs font-mono text-gold-300"
+                className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-50 px-5 py-4 rounded-2xl bg-paper-2 border border-gold-400/45 flex items-center gap-2.5 text-xs text-gold-300"
               >
-                <Loader2 className="w-4 h-4 animate-spin text-gold-400" aria-hidden="true" />
-                <span>Opening Yonas&apos;s Loan Assistant...</span>
+                <Loader2 className="w-4 h-4 text-gold-400" aria-hidden="true" />
+                <span>Opening Yonas&apos;s Loan Assistant…</span>
               </div>
             }
           >

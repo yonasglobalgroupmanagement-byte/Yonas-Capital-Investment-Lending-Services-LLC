@@ -62,7 +62,7 @@ function FitBadge({
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs font-bold whitespace-nowrap shrink-0 ${styles}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 ${styles}`}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" />
       <span>{fitLabel}</span>
@@ -88,6 +88,7 @@ export default function EligibilityCalculator({
   const [sortBy, setSortBy] = useState<"fit" | "creditFloor" | "category">("fit");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [includeNeedsReview, setIncludeNeedsReview] = useState<boolean>(false);
+  const [showAllFits, setShowAllFits] = useState<boolean>(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const effectiveScore = noFicoMode ? 300 : creditScore;
@@ -175,25 +176,15 @@ export default function EligibilityCalculator({
     <section
       id="eligibility-calculator"
       aria-labelledby="eligibility-calculator-heading"
-      className="rounded-3xl bg-gradient-to-b from-[#0A142E] via-[#060C1D] to-[#030712] border border-gold-400/40 p-6 sm:p-8 lg:p-10 shadow-2xl space-y-8"
+      className="space-y-8"
     >
       {/* Header Row */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-rule">
         <div className="space-y-2 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gold-300">
-            <Calculator className="w-4 h-4 text-gold-400 shrink-0" />
-            <span>Wholesale Guideline Fit Matcher</span>
-            <span aria-hidden="true" className="text-white/30">·</span>
-            <span className="text-gray-300">Synced with Qualification Estimator Inputs</span>
-          </div>
-          <h2
-            id="eligibility-calculator-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight"
-            style={{ textWrap: "balance" }}
-          >
+          <h3 id="eligibility-calculator-heading" className="text-ink">
             Program Fit Estimator
-          </h2>
-          <p className="text-sm text-gray-300 font-light leading-relaxed">
+          </h3>
+          <p className="mt-2 max-w-[65ch] text-ink-2">
             Uses your estimated credit range, property type, and target loan amount to classify programs as Strong fit, Possible fit, or Needs review across our 300+ wholesale lenders.
           </p>
         </div>
@@ -211,14 +202,14 @@ export default function EligibilityCalculator({
                   onSetCompareIds(topCompareIds);
                 }
                 onAction(
-                  `Compare Top Matches — ${topAssessments
+                  `Compare Top Matches, ${topAssessments
                     .map((a) => `${a.program.name} (${a.fitLabel})`)
                     .join(", ")} | Credit: ${
                     noFicoMode ? "No FICO" : creditScore
                   } | Property: ${activePropertyLabel} | Loan: $${loanAmount.toLocaleString()}`
                 );
               }}
-              className="px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Scale className="w-3.5 h-3.5" />
               <span>Compare Top Matches</span>
@@ -227,7 +218,7 @@ export default function EligibilityCalculator({
           <button
             type="button"
             onClick={handleResetInputs}
-            className="px-3.5 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white border border-white/10 font-mono text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3.5 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white border border-white/10 text-xs transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -242,11 +233,11 @@ export default function EligibilityCalculator({
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="elig-credit-score"
-              className="text-xs font-mono text-gold-300 font-semibold"
+              className="text-xs text-gold-300 font-semibold"
             >
               Estimated Credit Score
             </label>
-            <span className="text-base font-mono font-bold text-white tabular-nums">
+            <span className="text-base font-semibold text-white tabular-nums">
               {noFicoMode ? "No FICO / Alt" : `${creditScore} FICO`}
             </span>
           </div>
@@ -261,14 +252,14 @@ export default function EligibilityCalculator({
             onChange={(e) => onCreditScoreChange(Number(e.target.value))}
             className="w-full accent-amber-400 cursor-pointer h-2 rounded-lg bg-white/10 disabled:opacity-40"
           />
-          <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-gray-400">
+          <div className="flex items-center justify-between gap-2 text-xs text-gray-400">
             <span className="tabular-nums">500</span>
             <button
               type="button"
               onClick={() => onNoFicoModeChange(!noFicoMode)}
-              className={`px-2.5 py-1 rounded border text-[11px] font-mono transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded border text-xs transition-colors cursor-pointer ${
                 noFicoMode
-                  ? "bg-gold-500 text-navy-950 border-gold-400 font-bold"
+                  ? "bg-gold-500 text-navy-950 border-gold-400 font-semibold"
                   : "bg-white/5 text-gray-300 border-white/10 hover:text-white"
               }`}
             >
@@ -283,11 +274,11 @@ export default function EligibilityCalculator({
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="elig-property-type"
-              className="text-xs font-mono text-gold-300 font-semibold"
+              className="text-xs text-gold-300 font-semibold"
             >
               Property Type
             </label>
-            <span className="text-xs font-mono text-gray-400 truncate max-w-[160px]">
+            <span className="text-xs text-gray-400 truncate max-w-[160px]">
               {activePropertyLabel}
             </span>
           </div>
@@ -295,15 +286,15 @@ export default function EligibilityCalculator({
             id="elig-property-type"
             value={propertyType}
             onChange={(e) => onPropertyTypeChange(e.target.value as EstimatorPropertyType)}
-            className="w-full px-3.5 py-2.5 rounded-lg bg-[#040814] border border-white/15 focus:border-gold-400 text-sm text-white focus:outline-none cursor-pointer"
+            className="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-white/15 focus:border-gold-400 text-sm text-white focus:outline-none cursor-pointer"
           >
             {PROPERTY_TYPE_CHOICES.map((prop) => (
               <option key={prop.id} value={prop.id}>
-                {prop.label} — {prop.sublabel}
+                {prop.label}, {prop.sublabel}
               </option>
             ))}
           </select>
-          <p className="text-[11px] text-gray-400">
+          <p className="text-xs text-gray-400">
             Determines eligible loan categories and guideline alignment.
           </p>
         </div>
@@ -313,11 +304,11 @@ export default function EligibilityCalculator({
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="elig-loan-amount"
-              className="text-xs font-mono text-gold-300 font-semibold"
+              className="text-xs text-gold-300 font-semibold"
             >
               Target Loan Amount
             </label>
-            <span className="text-base font-mono font-bold text-gold-300 tabular-nums">
+            <span className="text-base font-semibold text-gold-300 tabular-nums">
               ${loanAmount.toLocaleString()}
             </span>
           </div>
@@ -337,9 +328,9 @@ export default function EligibilityCalculator({
                 key={amt}
                 type="button"
                 onClick={() => onLoanAmountChange(amt)}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono tabular-nums transition-colors cursor-pointer border ${
+                className={`px-2 py-0.5 rounded text-xs tabular-nums transition-colors cursor-pointer border ${
                   loanAmount === amt
-                    ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                    ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                     : "bg-white/5 text-gray-300 border-white/10 hover:text-white"
                 }`}
               >
@@ -350,11 +341,11 @@ export default function EligibilityCalculator({
         </div>
       </div>
 
-      {/* Qualitative Fit Summary Strip (4-column KPI row — zero percentages) */}
+      {/* Qualitative Fit Summary Strip (4-column KPI row, zero percentages) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-6 border-b border-white/10">
         <div className="space-y-1">
           <div className="text-xs text-gray-400">Strong Fit Programs</div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-300 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-emerald-300 tabular-nums">
             {summaryStats.strongFitCount}
           </div>
           <div className="text-xs text-gray-400 truncate">
@@ -364,7 +355,7 @@ export default function EligibilityCalculator({
 
         <div className="space-y-1">
           <div className="text-xs text-gray-400">Possible Fit Programs</div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-gold-300 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-gold-300 tabular-nums">
             {summaryStats.possibleFitCount}
           </div>
           <div className="text-xs text-gray-400">Worth reviewing with Yonas</div>
@@ -372,7 +363,7 @@ export default function EligibilityCalculator({
 
         <div className="space-y-1">
           <div className="text-xs text-gray-400">Needs Review</div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-amber-300 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-semibold text-amber-300 tabular-nums">
             {summaryStats.needsReviewCount}
           </div>
           <div className="text-xs text-gray-400">Specialty or custom guidelines</div>
@@ -380,8 +371,8 @@ export default function EligibilityCalculator({
 
         <div className="space-y-1">
           <div className="text-xs text-gray-400">Active Input Profile</div>
-          <div className="text-sm sm:text-base font-mono font-bold text-white tabular-nums pt-1">
-            {noFicoMode ? "No FICO" : `${creditScore} FICO`} · ${(loanAmount / 1000).toFixed(0)}K
+          <div className="text-sm sm:text-base font-semibold text-white tabular-nums pt-1">
+            {noFicoMode ? "No FICO" : `${creditScore} FICO`}, ${(loanAmount / 1000).toFixed(0)}K
           </div>
           <div className="text-xs text-gray-400 truncate">{activePropertyLabel}</div>
         </div>
@@ -401,9 +392,9 @@ export default function EligibilityCalculator({
               key={cat.code}
               type="button"
               onClick={() => setCategoryFilter(cat.code)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-lg text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                 categoryFilter === cat.code
-                  ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                  ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                   : "bg-white/5 text-gray-300 hover:text-white border-white/10"
               }`}
             >
@@ -416,7 +407,7 @@ export default function EligibilityCalculator({
           <button
             type="button"
             onClick={() => setIncludeNeedsReview((prev) => !prev)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+            className={`px-3 py-1.5 rounded-lg text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
               includeNeedsReview
                 ? "bg-amber-500/20 text-amber-200 border-amber-400/50 font-semibold"
                 : "bg-white/5 text-gray-300 hover:text-white border-white/10"
@@ -426,18 +417,18 @@ export default function EligibilityCalculator({
           </button>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="elig-sort-select" className="text-xs font-mono text-gray-400 whitespace-nowrap">
+            <label htmlFor="elig-sort-select" className="text-xs text-gray-400 whitespace-nowrap">
               Sort by:
             </label>
             <select
               id="elig-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "fit" | "creditFloor" | "category")}
-              className="px-3 py-1.5 rounded-lg bg-[#040814] border border-white/15 focus:border-gold-400 text-xs font-mono text-white focus:outline-none cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-paper border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
               <option value="fit">Best Program Fit</option>
               <option value="creditFloor">Lowest Credit Guideline</option>
-              <option value="category">Program Category (01–07)</option>
+              <option value="category">Program Category (01 to 07)</option>
             </select>
           </div>
         </div>
@@ -448,11 +439,11 @@ export default function EligibilityCalculator({
         <div className="py-12 px-6 text-center rounded-2xl bg-black/40 border border-white/10 space-y-4">
           <p className="text-sm text-gray-200 max-w-lg mx-auto">
             No loan programs meet every threshold for your current combination of{" "}
-            <span className="font-mono text-gold-300 tabular-nums">
+            <span className="text-gold-300 tabular-nums">
               {noFicoMode ? "No FICO" : `${creditScore} FICO`}
             </span>
             , <span className="text-white">{activePropertyLabel}</span>, and{" "}
-            <span className="font-mono text-gold-300 tabular-nums">
+            <span className="text-gold-300 tabular-nums">
               ${loanAmount.toLocaleString()}
             </span>
             .
@@ -461,14 +452,14 @@ export default function EligibilityCalculator({
             <button
               type="button"
               onClick={() => setIncludeNeedsReview(true)}
-              className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold cursor-pointer"
             >
               Show Needs Review Programs
             </button>
             <button
               type="button"
               onClick={handleResetInputs}
-              className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-mono text-xs cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 text-xs cursor-pointer"
             >
               Reset Estimator Inputs
             </button>
@@ -476,7 +467,7 @@ export default function EligibilityCalculator({
         </div>
       ) : (
         <div className="divide-y divide-white/10 border-t border-b border-white/10">
-          {assessments.map((item) => {
+          {(showAllFits ? assessments : assessments.slice(0, 6)).map((item) => {
             const { program, fitLabel, fitTone } = item;
             const compareId = ESTIMATOR_TO_COMPARE_ID_MAP[program.id];
             const isComparing = compareId ? selectedCompareIds.includes(compareId) : false;
@@ -493,15 +484,15 @@ export default function EligibilityCalculator({
                     <FitBadge fitLabel={fitLabel} tone={fitTone} />
 
                     <div className="space-y-1.5 min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-gray-400">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-400">
                         <span className="text-gold-300 font-semibold">
                           Category {program.categoryCode}
                         </span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="inline-block h-3 w-px bg-rule" />
                         <span className="tabular-nums">
                           Min FICO: {program.minCreditScore <= 300 ? "No FICO" : program.minCreditScore}
                         </span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="inline-block h-3 w-px bg-rule" />
                         <span className="tabular-nums">
                           Max: $
                           {program.maxLoanAmount / 1000000 >= 1
@@ -512,18 +503,18 @@ export default function EligibilityCalculator({
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-serif font-bold text-white leading-snug">
+                      <h3 className="text-lg font-serif font-semibold text-white leading-snug">
                         {program.name}
                       </h3>
 
                       <p className="text-xs text-gray-300 leading-relaxed max-w-2xl">
-                        {program.bestFor} — {item.underwritingNote}
+                        {program.bestFor}, {item.underwritingNote}
                       </p>
                     </div>
                   </div>
 
                   {/* Middle: Qualitative Guideline Summary */}
-                  <div className="w-full lg:w-56 shrink-0 space-y-1 text-[11px] font-mono text-gray-300">
+                  <div className="w-full lg:w-56 shrink-0 space-y-1 text-xs text-gray-300">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-gray-400">Credit:</span>
                       <span className="text-white">{item.creditAlignmentLabel}</span>
@@ -543,7 +534,7 @@ export default function EligibilityCalculator({
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : program.id)}
-                      className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 font-mono text-xs transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                       aria-expanded={isExpanded}
                     >
                       <span>Details</span>
@@ -558,7 +549,7 @@ export default function EligibilityCalculator({
                       <button
                         type="button"
                         onClick={() => onToggleCompare(compareId)}
-                        className={`px-3 py-2 rounded-lg font-mono text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border ${
+                        className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border ${
                           isComparing
                             ? "bg-gold-500 text-navy-950 border-gold-400"
                             : "bg-white/5 hover:bg-white/10 text-gray-200 border-white/10"
@@ -582,14 +573,14 @@ export default function EligibilityCalculator({
                       type="button"
                       onClick={() =>
                         onAction(
-                          `Verify Rate (${fitLabel}) — ${program.name} | Credit: ${
+                          `Verify Rate (${fitLabel}), ${program.name} | Credit: ${
                             noFicoMode ? "No FICO" : creditScore
                           } | Property: ${activePropertyLabel} | Loan: $${loanAmount.toLocaleString()}`
                         )
                       }
-                      className="px-4 py-2 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 font-mono text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Verify Rate →
+                      Verify rate
                     </button>
                   </div>
                 </div>
@@ -598,8 +589,8 @@ export default function EligibilityCalculator({
                 {isExpanded && (
                   <div className="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
                     <div className="space-y-1.5">
-                      <div className="font-mono text-gold-300 font-semibold">
-                        1. Credit Guideline — <span className="text-white">{item.creditAlignmentLabel}</span>
+                      <div className="text-gold-300 font-semibold">
+                        1. Credit Guideline, <span className="text-white">{item.creditAlignmentLabel}</span>
                       </div>
                       <p className="text-gray-300 leading-relaxed">
                         {noFicoMode
@@ -611,18 +602,18 @@ export default function EligibilityCalculator({
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="font-mono text-gold-300 font-semibold">
-                        2. Property &amp; Loan Sizing —{" "}
+                      <div className="text-gold-300 font-semibold">
+                        2. Property &amp; Loan Sizing , {" "}
                         <span className="text-white">{item.sizingAlignmentLabel}</span>
                       </div>
                       <p className="text-gray-300 leading-relaxed">
                         Target loan of{" "}
-                        <span className="font-mono text-white tabular-nums">
+                        <span className="text-white tabular-nums">
                           ${loanAmount.toLocaleString()}
                         </span>{" "}
                         checked against general program range (
-                        <span className="font-mono tabular-nums">
-                          ${program.minLoanAmount.toLocaleString()} – $
+                        <span className="tabular-nums">
+                          ${program.minLoanAmount.toLocaleString()}, $
                           {program.maxLoanAmount.toLocaleString()}
                         </span>
                         ) for {activePropertyLabel}.
@@ -630,7 +621,7 @@ export default function EligibilityCalculator({
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="font-mono text-emerald-300 font-semibold">
+                      <div className="text-emerald-300 font-semibold">
                         3. Next Step Note
                       </div>
                       <p className="text-gray-300 leading-relaxed">{item.improvementTip}</p>
@@ -640,6 +631,18 @@ export default function EligibilityCalculator({
               </div>
             );
           })}
+          {assessments.length > 6 && (
+            <div className="py-4">
+              <button
+                type="button"
+                aria-expanded={showAllFits}
+                onClick={() => setShowAllFits((prev) => !prev)}
+                className="btn btn-quiet"
+              >
+                {showAllFits ? "Show the top 6 only" : `Show all ${assessments.length} programs`}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -651,7 +654,7 @@ export default function EligibilityCalculator({
           (Strong fit, Possible fit, Needs review) are preliminary guides based strictly on your
           self-reported credit range, property type, and target loan amount across{" "}
           <strong className="text-white">
-            Yonas Capital Investment &amp; Lending Services LLC (NMLS #2643979 · NEXA Lending LLC NMLS #1660690)
+            Yonas Capital Investment &amp; Lending Services LLC (NMLS #2643979, NEXA Lending LLC NMLS #1660690)
           </strong>
           . Final pre-approval requires a full application, credit review, documentation, and appraisal and is not a commitment to lend.
         </p>

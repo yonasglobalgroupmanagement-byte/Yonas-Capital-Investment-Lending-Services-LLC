@@ -13,7 +13,7 @@ interface ExecutiveInquiryAccordionProps {
   onAction?: (serviceName: string) => void;
 }
 
-const FAQ_DATABASE: Record<string, FAQItem[]> = {
+export const FAQ_DATABASE: Record<string, FAQItem[]> = {
   "lending-services": [
     {
       question: "What is the minimum Debt Service Coverage Ratio (DSCR) typically required?",
@@ -21,7 +21,7 @@ const FAQ_DATABASE: Record<string, FAQItem[]> = {
     },
     {
       question: "How does a private construction bridge loan differ from a traditional bank loan?",
-      answer: "Traditional banks often take 60 to 90 days to close construction loans and process draws. Our wholesale private lending partners can fund acquisitions and release renovation draws much faster—often within 10 to 14 business days—using clear draw schedules and prompt inspections."
+      answer: "Traditional banks often take 60 to 90 days to close construction loans and process draws. Our wholesale private lending partners can fund acquisitions and release renovation draws much faster, often within 10 to 14 business days, using clear draw schedules and prompt inspections."
     },
     {
       question: "Are interest rates on commercial and investor bridge loans fixed or adjustable?",
@@ -33,7 +33,7 @@ const FAQ_DATABASE: Record<string, FAQItem[]> = {
     },
     {
       question: "What paperwork helps start a DSCR or commercial loan review?",
-      answer: "To review terms quickly, we typically look at current leases or market rent estimates, recent property expenses, estimated credit range, and your purchase price or current property value—no personal tax returns required for standard DSCR options."
+      answer: "To review terms quickly, we typically look at current leases or market rent estimates, recent property expenses, estimated credit range, and your purchase price or current property value, no personal tax returns required for standard DSCR options."
     }
   ]
 };
@@ -52,10 +52,10 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
     <div className="mt-12 w-full">
       {/* Section Anchor Header */}
       <div className="flex items-center gap-2 mb-6">
-        <HelpCircle className="w-4 h-4 text-[#bf9c4e]" aria-hidden="true" />
-        <h2 className="text-xs font-mono tracking-widest text-gold-300 uppercase font-bold">
+        <HelpCircle className="w-4 h-4 text-accent" aria-hidden="true" />
+        <h3 className="text-sm text-gold-300 font-semibold">
           Investor &amp; Commercial Loan Quick Answers
-        </h2>
+        </h3>
         <div className="h-[1px] bg-white/10 flex-grow" />
       </div>
 
@@ -69,9 +69,9 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
             <div
               key={index}
               id={`faq-${divisionId}-${index}`}
-              className={`rounded-lg border transition-all duration-300 relative overflow-hidden backdrop-blur-md ${
+              className={`rounded-lg border transition-[color,background-color,border-color,opacity,transform] duration-300 relative overflow-hidden ${
                 isOpen
-                  ? "bg-navy-950/90 border-[#bf9c4e]/40 shadow-lg shadow-[#bf9c4e]/5"
+                  ? "bg-navy-950/90 border-accent/40 shadow-lg shadow-accent/5"
                   : "bg-navy-950/20 border-white/10 hover:border-white/20 hover:bg-navy-950/40"
               }`}
             >
@@ -85,7 +85,7 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
                   className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none min-h-[48px] group"
                 >
                   <span className="flex items-start gap-3">
-                    <span className={`text-xs font-mono font-bold mt-0.5 shrink-0 ${
+                    <span className={`text-xs font-semibold mt-0.5 shrink-0 ${
                       isOpen ? "text-gold-300" : "text-gray-400"
                     }`}>
                       0{index + 1}
@@ -98,7 +98,7 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
                   </span>
                   <span
                     className={`p-1.5 rounded-full bg-white/5 transition-transform duration-300 shrink-0 ${
-                      isOpen ? "rotate-180 text-gold-300 bg-[#bf9c4e]/15" : "text-gray-300 group-hover:text-white"
+                      isOpen ? "rotate-180 text-gold-300 bg-accent/15" : "text-gray-300 group-hover:text-white"
                     }`}
                     aria-hidden="true"
                   >

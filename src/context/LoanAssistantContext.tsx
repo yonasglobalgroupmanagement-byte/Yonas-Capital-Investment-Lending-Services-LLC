@@ -37,7 +37,7 @@ const INITIAL_WELCOME_MESSAGE: AssistantMessage = {
   role: "model",
   content: `Hi! I'm the AI Loan Assistant for **Yonas Ayalew Mengistu** (Licensed Mortgage Loan Originator, **NMLS #2643979**, brokering through **NEXA Lending LLC, NMLS #1660690** with access to **300+ wholesale lenders**).
 
-I can explain any loan program on this site in plain language—from **Conventional, FHA, VA, USDA, Jumbo, Refinance, Cash-Out & HELOC** to **DSCR, Bank Statement, Non-QM, Construction, Fix-and-Flip, SBA & Commercial**—and walk you through pre-approval steps or help narrow down 2–3 programs worth discussing with Yonas.
+I can explain any loan program on this site in plain language, from **Conventional, FHA, VA, USDA, Jumbo, Refinance, Cash-Out & HELOC** to **DSCR, Bank Statement, Non-QM, Construction, Fix-and-Flip, SBA & Commercial**, and walk you through pre-approval steps or help narrow down 2 to 3 programs worth discussing with Yonas.
 
 Tap a starter question below or tell me what you're looking to do! *(Note: I'm an AI assistant, not a loan commitment.)*`,
   timestamp: "Ready",
@@ -72,8 +72,8 @@ export function LoanAssistantProvider({ children }: { children: React.ReactNode 
   const [isFloatingOpen, setIsFloatingOpen] = useState(false);
   const [clientProfile, setClientProfile] = useState<ClientGoalProfile>({
     goal: "Primary Home Purchase",
-    creditTier: "680–739 Good",
-    downPaymentTarget: "Low Down Payment (3% – 3.5%)",
+    creditTier: "680 to 739 Good",
+    downPaymentTarget: "Low Down Payment (3% to 3.5%)",
     docPreference: "Open to All Options"
   });
 
@@ -158,7 +158,7 @@ export function LoanAssistantProvider({ children }: { children: React.ReactNode 
           .replace(/\s+/g, " ")
           .trim()
           .slice(0, 260);
-        return `${prefix}: ${clean}${m.content.length > 260 ? "..." : ""}`;
+        return `${prefix}: ${clean}${m.content.length > 260 ? "…" : ""}`;
       })
       .join("\n");
   }, [messages]);

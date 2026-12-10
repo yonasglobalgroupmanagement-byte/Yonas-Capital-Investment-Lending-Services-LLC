@@ -3,6 +3,7 @@ export const YONAS_TEL_HREF = "tel:+17208626380";
 export const YONAS_SMS_HREF = "sms:+17208626380";
 export const HOME_LOANS_EMAIL = "ymengistu@nexalending.com";
 export const BUSINESS_COMMERCIAL_EMAIL = "yonas@ygglobal.us";
+/** Yonas's secure loan application and inquiry pages on the NEXA (my1003app) portal */
 export const APPLY_URL = "https://1660690.my1003app.com/2643979/register?lang=en";
 export const INQUIRY_URL = "https://1660690.my1003app.com/2643979/inquiry";
 
