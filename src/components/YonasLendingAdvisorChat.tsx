@@ -36,7 +36,8 @@ import {
   YONAS_SMS_HREF,
   YONAS_TEL_HREF,
   buildMailtoHref,
-  openMailtoLink
+  openMailtoLink,
+  APPLY_URL
 } from "../utils/contactRouting";
 
 export interface YonasLendingAdvisorChatProps {
@@ -561,6 +562,14 @@ export default function YonasLendingAdvisorChat({
                     {/* Inline Call / Text / Email Steering inside Chat */}
                     {!isUser && msg.showContactSteering && (
                       <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+                        <a
+                          href={APPLY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-accent px-3 py-2 text-xs font-semibold text-accent-ink transition-colors hover:bg-gold-300"
+                        >
+                          Apply now
+                        </a>
                         <a
                           href={YONAS_TEL_HREF}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors"
