@@ -69,7 +69,7 @@ import EligibilityCalculator from "./EligibilityCalculator";
 import CompareLoanPrograms, { ALL_COMPARABLE_LOAN_PROGRAMS } from "./CompareLoanPrograms";
 import YonasLendingAdvisorChat from "./YonasLendingAdvisorChat";
 import AmortizationSchedulePreview from "./AmortizationSchedulePreview";
-import { ContactContext, YONAS_PHONE_DISPLAY, YONAS_TEL_HREF } from "../utils/contactRouting";
+import { APPLY_URL, ContactContext, INQUIRY_URL, YONAS_PHONE_DISPLAY, YONAS_TEL_HREF } from "../utils/contactRouting";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import heroTwilightEstate from "../assets/images/hero_twilight_estate_1796864693725.jpg";
 import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
@@ -865,20 +865,20 @@ export default function YonasCapitalLendingSection({
                 Home, investment and business loans, compared for you by a licensed broker.
               </p>
               <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-[var(--space-sm)]">
-                <button
-                  type="button"
-                  onClick={() => handleCta("Get Pre-Approved - Start in Minutes", { mode: "preapproval", goal: "buy" })}
-                  className="btn btn-primary"
-                >
-                  Get pre-approved
-                </button>
+                <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Apply now
+                </a>
                 <a href={YONAS_TEL_HREF} className="btn btn-quiet">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call {YONAS_PHONE_DISPLAY}
                 </a>
               </div>
               <p className="mt-[var(--space-md)] text-sm text-muted">
-                Starting takes minutes. Final pre-approval requires a credit review and documentation.
+                Secure application on the NEXA Lending portal. Not ready?{" "}
+                <a href={INQUIRY_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4 hover:text-gold-200">
+                  Send a quick inquiry
+                </a>
+                .
               </p>
             </div>
 

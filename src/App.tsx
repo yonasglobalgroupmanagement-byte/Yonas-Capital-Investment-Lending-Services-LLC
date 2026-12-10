@@ -26,7 +26,9 @@ import {
   HOME_LOANS_EMAIL,
   YONAS_PHONE_DISPLAY,
   YONAS_SMS_HREF,
-  YONAS_TEL_HREF
+  YONAS_TEL_HREF,
+  APPLY_URL,
+  INQUIRY_URL
 } from "./utils/contactRouting";
 
 const BRAND_CREST_URL =
@@ -138,9 +140,9 @@ function AppShell() {
             <a href={YONAS_TEL_HREF} className="hidden whitespace-nowrap tabular-nums text-ink hover:text-gold-200 xl:inline">
               {YONAS_PHONE_DISPLAY}
             </a>
-            <button type="button" onClick={handleOpenPreApproval} className="btn btn-primary hidden sm:inline-flex">
-              Get pre-approved
-            </button>
+            <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden sm:inline-flex">
+              Apply now
+            </a>
           </div>
         </div>
 
@@ -164,15 +166,18 @@ function AppShell() {
                     {link.label}
                   </a>
                 ))}
+                <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-[var(--space-sm)]">
+                  Apply now
+                </a>
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     handleOpenPreApproval();
                   }}
-                  className="btn btn-primary mt-[var(--space-sm)]"
+                  className="btn btn-quiet"
                 >
-                  Get pre-approved
+                  Get pre-approved by email
                 </button>
                 <a href={YONAS_TEL_HREF} className="btn btn-quiet">
                   <Phone className="h-4 w-4" aria-hidden="true" />
@@ -202,9 +207,12 @@ function AppShell() {
               Mortgage Loan Originator, Yonas Capital Investment &amp; Lending Services LLC
             </p>
             <div className="mt-[var(--space-xl)] flex flex-wrap gap-[var(--space-sm)]">
-              <button type="button" onClick={handleOpenPreApproval} className="btn btn-primary">
-                Get pre-approved
-              </button>
+              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Apply now
+              </a>
+              <a href={INQUIRY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+                Send an inquiry
+              </a>
               <a href={YONAS_SMS_HREF} className="btn btn-quiet">
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 Text {YONAS_PHONE_DISPLAY}

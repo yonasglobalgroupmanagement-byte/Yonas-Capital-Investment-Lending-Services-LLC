@@ -23,7 +23,9 @@ import {
   formatLoanAmountDisplay,
   inferGoalFromContext,
   openMailtoLink,
-  resolveRecipientEmail
+  resolveRecipientEmail,
+  APPLY_URL,
+  INQUIRY_URL
 } from "../utils/contactRouting";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
@@ -223,6 +225,16 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
                   <div className="text-xs font-semibold text-white">Email Yonas</div>
                   <div className="text-xs text-gold-300 truncate">{activeRecipient}</div>
                 </div>
+              </a>
+            </div>
+
+            {/* Secure application and inquiry on the NEXA portal */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Start your secure application
+              </a>
+              <a href={INQUIRY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+                Send a quick inquiry
               </a>
             </div>
 

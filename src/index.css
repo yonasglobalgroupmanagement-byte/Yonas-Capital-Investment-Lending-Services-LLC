@@ -12,6 +12,7 @@
 /* Hallmark · dropped 12 fields with no name, Amortization Schedule, YONAS GLOBAL LENDING, handleOpenContact · the unnamed fields and the payment handlers render behind the Qualification, Monthly payment and Ask tabs, the old program catalog gave way to the 28-program index the owner approved, and the email button lives in the mobile contact bar */
 /* Hallmark · dismissed 49 · the long labels sit in buttons with room to wrap only on phones, where two lines keep the tap target whole; the nav and hero actions are nowrap */
 /* Hallmark · answered F25 · the comparison table pins its criteria column and scrolls sideways on phones, which the table says in its own hint */
+/* Hallmark · dropped handleOpenPreApproval · the nav and hero actions now open the owner's secure application on the NEXA portal; the email pre-approval stays in the phone menu and the contact popup */
 /* Hallmark · dismissed 74 · gray, emerald, amber and rose utilities are re-pointed at brand tokens in tokens.css, so no stock swatch renders on the loan pages */
 /* Hallmark · dismissed 28a · the crest inside the contact popup and chat drawer is never the LCP; the hero photograph of the house carries fetchpriority high */
 @import "@fontsource/cormorant-garamond/600.css";
