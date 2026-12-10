@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold-50: #FCF9F2;
+  --color-gold-100: #F7F0DF;
+  --color-gold-200: #EFE1BF;
+  --color-gold-300: #E2CD95;
+  --color-gold-400: #D2B26A;
+  --color-gold-550: #C49F57;
+  --color-gold-500: #BF9C4E;
+  --color-gold-600: #A67E36;
+  --color-gold-700: #855F26;
+  --color-gold-800: #64451D;
+  --color-gold-900: #493117;
+  
+  --color-navy-950: #040711;
+  --color-navy-900: #080F25;
+  --color-navy-800: #0F1A3B;
+  --color-navy-700: #1B2B5D;
+  --color-navy-600: #2C427E;
+  
+  --color-electric-blue: #00F0FF;
+  --color-electric-neon: #3B82F6;
+}
+
+/* Custom visual components & scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2B5D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BF9C4E;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(8, 15, 37, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-gold {
+  background: rgba(8, 15, 37, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(191, 156, 78, 0.15);
+}
+
+.neon-glow-gold {
+  box-shadow: 0 0 25px rgba(191, 156, 78, 0.15);
+}
+
+.neon-glow-electric {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #02040b;
+  color: #F3F4F6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.mesh-primary {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(19, 30, 68, 0.22) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(191, 156, 78, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(4, 7, 17, 0.35) 0px, transparent 75%);
+  background-color: transparent;
+}
+
+/* ========================================================= */
+/* Step-by-Step Progress Indicator CSS Animations on Hover */
+/* ========================================================= */
+@keyframes stepPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(226, 205, 149, 0.4), 0 0 20px rgba(191, 156, 78, 0.35);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(226, 205, 149, 0), 0 0 32px rgba(191, 156, 78, 0.65);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes stepBeamSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes stepRipplePing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  60% {
+    transform: scale(1.75);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes stepShimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes stepProgressBarGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(226, 205, 149, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(226, 205, 149, 0.85));
+  }
+}
+
+.step-node-active-anim {
+  animation: stepPulseGlow 2.2s infinite ease-in-out;
+}
+
+.step-ripple-anim {
+  animation: stepRipplePing 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.step-beam-active {
+  background: linear-gradient(90deg, #A67E36 0%, #E2CD95 25%, #FFF6D6 50%, #E2CD95 75%, #10B981 100%);
+  background-size: 200% 100%;
+  animation: stepBeamSweep 2.2s linear infinite;
+}
+
+.step-progress-bar-anim {
+  animation: stepProgressBarGlow 2.4s ease-in-out infinite;
+}
+
+.step-shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.step-shimmer-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(226, 205, 149, 0.09) 50%, transparent 100%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.step-shimmer-card:hover::after,
+.step-shimmer-card.is-step-active::after {
+  animation: stepShimmerSweep 1.3s ease-in-out infinite;
+}
+
+.step-card-hover-feedback {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card-hover-feedback:hover {
+  transform: translateY(-4px);
+  border-color: rgba(226, 205, 149, 0.65);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7), 0 0 24px rgba(191, 156, 78, 0.22);
+}
+
+.step-node-hover-bounce {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.step-node-hover-bounce:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 24px rgba(226, 205, 149, 0.7);
+}
+
+.step-rail-hover-glow {
+  box-shadow: 0 0 20px rgba(226, 205, 149, 0.4), inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ========================================================= */
+/* Compliance & Regulatory Gold-Trimmed Glass-Panel Styling */
+/* ========================================================= */
+@keyframes goldTrimGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(191, 156, 78, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    border-color: rgba(226, 205, 149, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(191, 156, 78, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    border-color: rgba(226, 205, 149, 0.85);
+  }
+}
+
+@keyframes goldBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.gold-glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(191, 156, 78, 0.05) 40%, rgba(4, 8, 19, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 205, 149, 0.35);
+  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.15), inset 0 0 16px 0 rgba(191, 156, 78, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-glass-panel:hover {
+  border-color: rgba(226, 205, 149, 0.75);
+  box-shadow: 0 18px 40px -4px rgba(0, 0, 0, 0.6), 0 0 30px rgba(191, 156, 78, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.gold-glass-icon-wrapper {
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22) 0%, rgba(191, 156, 78, 0.32) 50%, rgba(6, 12, 28, 0.85) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(226, 205, 149, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 22px rgba(191, 156, 78, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transition: all 0.35s ease;
+}
+
+.gold-glass-icon-wrapper:hover {
+  animation: goldTrimGlow 2.4s infinite ease-in-out;
+  transform: scale(1.05);
+}
+
+.gold-glass-chip {
+  background: rgba(191, 156, 78, 0.12);
+  border: 1px solid rgba(226, 205, 149, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ========================================================= */
+/* Universal Sophisticated Interactive Hover Animations */
+/* ========================================================= */
+
+/* Card elevation & lighting feedback */
+.interactive-card-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s ease, 
+              box-shadow 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.interactive-card-hover:hover {
+  transform: translateY(-5px);
+  border-color: rgba(210, 178, 106, 0.65);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.75), 
+              0 0 28px rgba(191, 156, 78, 0.22);
+}
+
+/* Micro-scale feedback for stat pills and metric badges */
+.interactive-stat-hover {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.interactive-stat-hover:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(226, 205, 149, 0.7);
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.6), 
+              0 0 18px rgba(191, 156, 78, 0.35);
+}
+
+/* Icon rotation and scale on card hover */
+.interactive-card-hover:hover .interactive-icon-bounce,
+.group:hover .interactive-icon-bounce {
+  transform: scale(1.15) rotate(4deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hover light sweep beam effect */
+.interactive-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-beam::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  transform: translateX(-100%);
+  pointer-events: none;
+  transition: transform 0.8s ease;
+}
+
+.interactive-beam:hover::after {
+  transform: translateX(100%);
+}
+
+/* Button interactive shine on hover */
+.interactive-btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.interactive-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(191, 156, 78, 0.4), 
+              0 0 15px rgba(226, 205, 149, 0.3);
+}
+
+.interactive-btn-glow:active {
+  transform: translateY(0.5px);
+}
+
+/* Row hover highlight for data sheets and rates terminal */
+.interactive-row-hover {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.interactive-row-hover:hover {
+  background-color: rgba(226, 205, 149, 0.06);
+  border-color: rgba(226, 205, 149, 0.35);
+  transform: translateX(4px);
+}
+
+/* ========================================================= */
+/* Real-Time Compliance Monitoring Verified Badge Animations */
+/* ========================================================= */
+@keyframes complianceRadarBeacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7), 0 0 8px rgba(16, 185, 129, 0.4);
+    transform: scale(0.96);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 0 16px rgba(16, 185, 129, 0.7);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 0 8px rgba(16, 185, 129, 0.4);
+    transform: scale(0.96);
+  }
+}
+
+@keyframes complianceBadgeGlow {
+  0%, 100% {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.15), inset 0 0 8px rgba(16, 185, 129, 0.05);
+  }
+  50% {
+    border-color: rgba(16, 185, 129, 0.75);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.35), inset 0 0 12px rgba(16, 185, 129, 0.15);
+  }
+}
+
+.compliance-beacon-pulse {
+  animation: complianceRadarBeacon 2.2s infinite ease-in-out;
+}
+
+.compliance-verified-chip {
+  animation: complianceBadgeGlow 3s infinite ease-in-out;
+}
+
+/* Subtle Animated Floating Label Effect */
+@keyframes subtleFloatingLabel {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-floating-label {
+  animation: subtleFloatingLabel 3.2s ease-in-out infinite;
+}
+
+/* YONAS GLOBAL GROUP LLC Title & Hub Animations */
+@keyframes titleShimmerSweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes goldBreathingGlow {
+  0%, 100% {
+    filter: drop-shadow(0 4px 25px rgba(212, 175, 55, 0.45));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 4px 55px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 25px rgba(212, 175, 55, 0.7));
+    transform: scale(1.02);
+  }
+}
+
+@keyframes tickerBadgePulse {
+  0%, 100% {
+    opacity: 0.8;
+    color: #9CA3AF;
+    text-shadow: none;
+  }
+  50% {
+    opacity: 1;
+    color: #FDE68A;
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.animate-title-shimmer-glow {
+  background-size: 250% auto;
+  animation: titleShimmerSweep 5s linear infinite, goldBreathingGlow 4s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  /* On mobile, avoid dual 55px/25px drop-shadow animations which cause mobile GPU stutter */
+  .animate-title-shimmer-glow {
+    animation: titleShimmerSweep 5s linear infinite !important;
+    filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.45)) !important;
+  }
+}
+
+.animate-hub-pulse {
+  animation: tickerBadgePulse 2.8s ease-in-out infinite;
+}

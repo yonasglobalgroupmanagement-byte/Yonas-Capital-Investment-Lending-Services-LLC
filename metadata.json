@@ -1,0 +1,8 @@
+{
+  "name": "Remix Yonas Global Group LLC",
+  "description": "Official enterprise portal for Yonas Global Group LLC, overseeing global subsidiaries in management, lending strategy, brand systems, and AI-driven business intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
