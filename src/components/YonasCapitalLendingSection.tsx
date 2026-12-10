@@ -848,7 +848,7 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
   return (
     <section 
       id="yonas-capital-lending" 
-      className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#040813] text-white border-b border-white/5 overflow-hidden"
+      className="relative min-h-screen py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040813] text-white overflow-hidden"
     >
       {/* Background ambient lighting */}
       <div className="absolute inset-0 pointer-events-none">
@@ -867,16 +867,11 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-500/15 via-amber-500/20 to-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono tracking-wider shadow-lg">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <BadgeCheck className="w-4 h-4 text-gold-400" />
-            <span className="font-bold text-white uppercase tracking-wider">Licensed Independent Mortgage Lending Officer</span>
+            <span className="font-bold text-white uppercase tracking-wider">LICENSED EXECUTIVE MORTGAGE LENDING OFFICER &amp; FINANCIER</span>
             <span className="text-gold-400 font-bold">•</span>
             <span className="px-2.5 py-0.5 rounded bg-black/70 border border-gold-400/60 font-mono font-bold text-gold-300 tracking-widest text-[11px]">
               NMLS ID: 2643979
             </span>
-          </div>
-
-          <div className="flex items-center justify-center gap-2 text-xs font-mono text-gray-400 uppercase tracking-widest">
-            <Coins className="w-3.5 h-3.5 text-gold-400" />
-            <span>Division 04 // Sovereign Lending &amp; Capital Services</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-white leading-[1.12]">
@@ -888,6 +883,10 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
 
           {/* Subtitle Badge Row */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <span className="text-xs sm:text-sm font-mono tracking-wide text-gold-300 px-3 py-1 rounded bg-gold-500/10 border border-gold-400/30 font-semibold">
+              Capital Allocation
+            </span>
+            <span className="text-gold-400 font-mono">•</span>
             <span className="text-xs sm:text-sm font-mono tracking-wide text-gray-300 px-3 py-1 rounded bg-white/5 border border-white/10">
               Borrower Readiness
             </span>
@@ -931,17 +930,25 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
           </p>
 
           <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            We help business owners, real estate investors, and prospective borrowers organize their financial information, explain their funding needs, and prepare for productive conversations with financing providers.
+            We help business owners, real estate investors, and prospective borrowers acquire capital and allocate capital strategically—organizing their financial information, clarifying their funding needs, through bespoke structuring of their loans with our lending partners.
           </p>
 
           {/* Primary CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <button
-              onClick={() => handleCta("Financing Readiness Consultation")}
+              onClick={() => handleCta("Applying for Financing — Capital Acquisition & Allocation")}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-gold-500 to-amber-600 text-navy-950 font-semibold tracking-wide hover:from-gold-400 hover:to-amber-500 transition-all shadow-lg shadow-gold-500/20 group cursor-pointer"
             >
-              <span>Schedule a Financing Readiness Consultation</span>
+              <span>Apply for Financing</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
+
+            <button
+              onClick={() => handleCta("Financing Readiness Consultation")}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-gold-400/40 font-semibold tracking-wide transition-all shadow-lg group cursor-pointer"
+            >
+              <span>Schedule a Financing Readiness Consultation</span>
+              <ArrowUpRight className="w-4 h-4 text-gold-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
 
             <a

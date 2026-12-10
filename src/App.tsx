@@ -3,155 +3,272 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import UmbrellaChart from "./components/UmbrellaChart";
-import YonasManagementSection from "./components/YonasManagementSection";
-import YonasEnterpriseSection from "./components/YonasEnterpriseSection";
-import ServicesGrid from "./components/ServicesGrid";
-import WhyYonas from "./components/WhyYonas";
-import YonaAnalytica from "./components/YonaAnalytica";
-import RatesTerminal from "./components/RatesTerminal";
-import RatesComparisonChart from "./components/RatesComparisonChart";
-import Markets from "./components/Markets";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import FinancialSkylineBackdrop from "./components/FinancialSkylineBackdrop";
-import ActionOutcomesPortal from "./components/ActionOutcomesPortal";
-import ClientReviews from "./components/ClientReviews";
-import VideoSpotlight from "./components/VideoSpotlight";
+import { useState, FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  X,
+  Send,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  Mail,
+  Phone,
+  BadgeCheck
+} from "lucide-react";
 import YonasCapitalLendingSection from "./components/YonasCapitalLendingSection";
-import InteractiveIntro from "./components/InteractiveIntro";
 
 export default function App() {
-  const [contactService, setContactService] = useState<string>("");
-  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    service: "Yonas Capital Investment & Lending Services LLC - Financing Readiness Consultation",
+    message: ""
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ success?: boolean; message?: string } | null>(null);
 
-  const triggerScroll = (targetId: string) => {
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+  const handleOpenInquiry = (serviceName: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      service: serviceName || "Financing Readiness Consultation"
+    }));
+    setStatus(null);
+    setInquiryOpen(true);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim()) {
+      setStatus({
+        success: false,
+        message: "Please provide both your full name and email address."
+      });
+      return;
     }
-  };
 
-  const handleOutcomesAction = (serviceName: string) => {
-    setContactService(serviceName);
-    triggerScroll("contact");
-  };
+    setSubmitting(true);
+    setStatus(null);
 
-  const handleIntroComplete = (targetDivision?: string) => {
-    setShowIntro(false);
-    if (targetDivision) {
-      setTimeout(() => {
-        triggerScroll(targetDivision);
-      }, 250);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setStatus({
+          success: true,
+          message:
+            data.message ||
+            "Your lending inquiry has been received. A licensed officer will follow up promptly."
+        });
+        setFormData((prev) => ({
+          ...prev,
+          name: "",
+          company: "",
+          email: "",
+          phone: "",
+          message: ""
+        }));
+      } else {
+        setStatus({
+          success: false,
+          message: data.error || "Unable to submit inquiry. Please try again."
+        });
+      }
+    } catch {
+      setStatus({
+        success: false,
+        message: "Unable to reach the intake server. Please try again or call directly."
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div id="app-root" className="mesh-primary min-h-screen text-gray-100 selection:bg-gold-550 selection:text-navy-950">
-      
-      {/* Interactive Site Intro Sequence */}
-      <InteractiveIntro 
-        isOpen={showIntro} 
-        onComplete={handleIntroComplete} 
-      />
-
-      {/* Global Addis Ababa & World Financial Hub Skyscraper Skyline & Financial Hum Backdrop */}
-      <FinancialSkylineBackdrop isPaused={showIntro} />
-
-      {/* Structural Global Background Ambient Sheen */}
-      <div className="absolute top-0 left-0 w-full h-[600px] pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-gold-500/5 to-transparent rounded-full blur-[160px] animate-pulse" />
-        <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-electric-blue/3 to-transparent rounded-full blur-[140px]" />
-      </div>
-
-      {/* Corporate Fixed Navigation header */}
-      <Navbar 
-        onContactClick={() => triggerScroll("contact")}
-        onExploreClick={() => triggerScroll("structure")}
-        onReplayIntro={() => setShowIntro(true)}
-      />
-
-      {/* Main Core View Modules */}
+    <div
+      id="app-root"
+      className="min-h-screen bg-[#040813] text-gray-100 selection:bg-gold-550 selection:text-navy-950"
+    >
       <main className="relative z-10">
-        
-        {/* Module 1: Premium Narrative Hero */}
-        <Hero 
-          onExploreClick={() => triggerScroll("structure")}
-          onContactClick={() => triggerScroll("contact")}
-        />
-
-        {/* Module 2: Connected Umbrella Architecture Chart */}
-        <UmbrellaChart />
-
-        {/* Module 2.5: Interactive Yonas Management Operations */}
-        <YonasManagementSection onAction={handleOutcomesAction} />
-        <ClientReviews 
-          division="Yonas Management Inc."
-          title="Verified Intake & Dealership Audits"
-          subtitle="Real-world compliance, velocity, and operations performance records for Yonas Management Inc. dealership pipelines."
-        />
-
-        {/* Module 2.6: Interactive Yonas Enterprise Capital Strategy */}
-        <YonasEnterpriseSection onAction={handleOutcomesAction} />
-        <ClientReviews 
-          division="Yonas Enterprise LLC"
-          title="Verified Corporate Reserves & Risk Audits"
-          subtitle="Sovereign asset protection, capital allocations, and corporate audits of operations under Yonas Enterprise LLC."
-        />
-
-        {/* Module 5: YonaAnalytica AI Reporting Suite (Division 03 // Intellectual Performance Systems) */}
-        <YonaAnalytica onAction={handleOutcomesAction} />
-        <ClientReviews 
-          division="YonaAnalytica Inc."
-          title="Verified P&L & Operational Margin Audits"
-          subtitle="Analytical deconstructions and intelligence outputs verifying real-world operational margin recovery under YonaAnalytica."
-        />
-
-        {/* Module 5.4: Interactive Yonas Capital Investment & Lending Services LLC (Division 04) */}
-        <YonasCapitalLendingSection onAction={handleOutcomesAction} />
-        <ClientReviews 
-          division="Yonas Capital Investment & Lending Services LLC"
-          title="Verified Borrower Readiness & Lending Coordination Audits"
-          subtitle="Empirical proof of organized financial packaging, borrower readiness, and lending coordination under Yonas Capital Investment & Lending Services LLC."
-        />
-
-        {/* Module 3: Interactive Services Deck */}
-        <ServicesGrid onAction={handleOutcomesAction} />
-
-        {/* Module 4: Why Yonas Section */}
-        <WhyYonas />
-
-        {/* Module 5.5: Real-Time Corporate rates terminal */}
-        <RatesTerminal />
-
-        {/* Module 5.6: Comparative Amortization Bar Chart Section */}
-        <RatesComparisonChart onAction={handleOutcomesAction} />
-        <ClientReviews 
-          division="Yonas Capital Investment & Lending Services LLC"
-          title="Verified Real Estate & DSCR Lending Audits"
-          subtitle="Empirical proof of custom Debt Service Coverage Ratio (DSCR) underwriting schedules and asset-backed construction bridges."
-        />
-
-        {/* Video Spotlight Interactive Testimonials */}
-        <VideoSpotlight onAction={handleOutcomesAction} />
-
-        {/* Module 6: Global Presence Hub Network Map */}
-        <Markets />
-
-        {/* Interactive Fiduciary Outcomes and Action Pathways */}
-        <ActionOutcomesPortal onNavigationAction={handleOutcomesAction} />
-
-        {/* Module 7: Consultation Onboarding Intake */}
-        <Contact selectedService={contactService} />
-
+        <YonasCapitalLendingSection onAction={handleOpenInquiry} />
       </main>
 
-      {/* Unified Regulatory Footer */}
-      <Footer />
+      {/* Consultation Intake Modal triggered by Lending Section CTAs */}
+      <AnimatePresence>
+        {inquiryOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              className="w-full max-w-xl bg-[#070D1E] border border-gold-400/35 rounded-2xl shadow-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto"
+            >
+              <button
+                type="button"
+                onClick={() => setInquiryOpen(false)}
+                aria-label="Close inquiry modal"
+                className="absolute top-5 right-5 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
+              <div className="space-y-1.5 mb-6 pr-8">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono text-gold-400 uppercase tracking-widest">
+                  <BadgeCheck className="w-4 h-4 text-gold-400" />
+                  <span>Yonas Capital Investment &amp; Lending Services LLC • NMLS ID: 2643979</span>
+                </div>
+                <h2 className="text-2xl font-serif text-white">
+                  Request a Lending Consultation
+                </h2>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Share your financing goal and preferred contact details. Yonas M. AyAlew (NMLS ID: 2643979) will respond with tailored wholesale options.
+                </p>
+              </div>
+
+              {status && (
+                <div
+                  className={`p-3.5 mb-5 rounded-lg text-xs flex items-start gap-2.5 ${
+                    status.success
+                      ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+                      : "bg-rose-500/10 border border-rose-500/30 text-rose-300"
+                  }`}
+                >
+                  {status.success ? (
+                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                  )}
+                  <p className="leading-relaxed">{status.message}</p>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="text-[10px] font-mono text-gold-300 uppercase tracking-wider block mb-1">
+                    Selected Topic / Loan Program
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.service}
+                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                    className="w-full bg-[#050915] border border-gold-400/30 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-gold-200 focus:outline-none transition-all"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
+                      Full Name *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Your full name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-[#050915] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
+                      Email Address *
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      placeholder="you@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-[#050915] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+1 (555) 000-0000"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full bg-[#050915] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
+                      Entity / Company (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="LLC or Business Name"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      className="w-full bg-[#050915] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono text-gray-400 uppercase block mb-1">
+                    Financing Goal &amp; Notes
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Target loan amount, property type, timeline, or questions..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-[#050915] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none transition-all resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-bold text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Submitting Inquiry...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Submit Lending Inquiry</span>
+                    </>
+                  )}
+                </button>
+              </form>
+
+              <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-gray-400">
+                <a
+                  href="mailto:Yonas@YGGlobal.us"
+                  className="inline-flex items-center gap-1.5 text-gold-300 hover:text-gold-200 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Yonas@YGGlobal.us</span>
+                </a>
+                <a
+                  href="tel:+17208626380"
+                  className="inline-flex items-center gap-1.5 text-white hover:text-gold-300 transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-gold-400" />
+                  <span>+1 (720) 862-6380</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
