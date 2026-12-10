@@ -108,7 +108,7 @@ export default function YonasLendingAdvisorChat({
   }, [messages, isLoading, showEmailCollector]);
 
   const handleProfileRecommendClick = () => {
-    const prompt = `Based on my profile — Goal: ${clientProfile.goal}, Estimated Credit: ${clientProfile.creditTier}, Down Payment: ${clientProfile.downPaymentTarget}, Income Documentation: ${clientProfile.docPreference} — which 2 to 3 loan programs are worth discussing with Yonas and why?`;
+    const prompt = `Based on my profile, Goal: ${clientProfile.goal}, Estimated Credit: ${clientProfile.creditTier}, Down Payment: ${clientProfile.downPaymentTarget}, Income Documentation: ${clientProfile.docPreference}, which 2 to 3 loan programs are worth discussing with Yonas and why?`;
     sendMessage(prompt, clientProfile);
   };
 
@@ -116,7 +116,7 @@ export default function YonasLendingAdvisorChat({
     e.preventDefault();
     const href = buildMailtoHref({
       to: inferredEmail,
-      subject: `Loan Assistant Conversation Summary — ${leadName.trim() || "Prospective Borrower"}`,
+      subject: `Loan Assistant Conversation Summary, ${leadName.trim() || "Prospective Borrower"}`,
       name: leadName.trim() || undefined,
       phone: leadPhone.trim() || undefined,
       email: leadEmail.trim() || undefined,
@@ -155,7 +155,7 @@ export default function YonasLendingAdvisorChat({
             return (
               <h4
                 key={idx}
-                className="text-sm sm:text-base font-serif font-bold text-gold-300 pt-1"
+                className="text-sm sm:text-base font-serif font-semibold text-gold-300 pt-1"
               >
                 {renderInlineBold(trimmed.replace(/^###\s+/, ""))}
               </h4>
@@ -164,7 +164,7 @@ export default function YonasLendingAdvisorChat({
 
           if (trimmed.startsWith("#### ")) {
             return (
-              <h5 key={idx} className="text-xs sm:text-sm font-serif font-bold text-white pt-1">
+              <h5 key={idx} className="text-xs sm:text-sm font-serif font-semibold text-white pt-1">
                 {renderInlineBold(trimmed.replace(/^####\s+/, ""))}
               </h5>
             );
@@ -176,7 +176,7 @@ export default function YonasLendingAdvisorChat({
                 key={idx}
                 className="font-semibold text-white pl-1 pt-1 flex items-start gap-2"
               >
-                <span className="text-gold-400 font-mono text-xs mt-0.5">
+                <span className="text-gold-400 text-xs mt-0.5">
                   {trimmed.match(/^\d+\./)?.[0]}
                 </span>
                 <span>{renderInlineBold(trimmed.replace(/^\d+\.\s+/, ""))}</span>
@@ -202,23 +202,17 @@ export default function YonasLendingAdvisorChat({
   return (
     <div
       id="lending-advisor-chat"
-      className="rounded-3xl bg-gradient-to-b from-[#0C1838] via-[#070F24] to-[#040814] border-2 border-gold-400/55 p-6 sm:p-8 lg:p-10 shadow-[0_0_70px_rgba(212,175,55,0.18)] relative overflow-hidden space-y-8"
+      className="space-y-8"
     >
       {/* Ambient Background Glows */}
-      <div className="absolute -top-24 left-1/4 w-96 h-96 bg-gold-500/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Header */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-rule">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono uppercase tracking-widest font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>Yonas&apos;s AI Loan Assistant • 300+ Wholesale Lenders</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight">
+          <h3 className="text-ink">
             Find the Best Loan Options for Your Needs &amp; Goals
-          </h2>
-          <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+          </h3>
+          <p className="mt-2 max-w-[65ch] text-ink-2">
             Connected live with the floating Loan Assistant. Ask plain-language questions about any loan program, pre-approval steps, or documents needed, and send your summary straight to Yonas.
           </p>
         </div>
@@ -232,17 +226,17 @@ export default function YonasLendingAdvisorChat({
                 key={mode.id}
                 type="button"
                 onClick={() => setAdvisorMode(mode.id)}
-                className={`px-3.5 py-2 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl border text-left transition-[color,background-color,border-color,opacity,transform] cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 border-gold-300 font-bold shadow-lg shadow-gold-500/20"
+                    ? "text-navy-950 border-gold-300 font-semibold shadow-lg bg-accent"
                     : "bg-black/45 text-gray-300 hover:text-white border-white/10"
                 }`}
               >
-                <div className="text-xs font-mono font-bold flex items-center gap-1.5">
+                <div className="text-xs font-semibold flex items-center gap-1.5">
                   <Zap className="w-3 h-3" />
                   <span>{mode.label}</span>
                 </div>
-                <div className={`text-[10px] ${isActive ? "text-navy-950/80" : "text-gray-400"}`}>
+                <div className={`text-xs ${isActive ? "text-navy-950/80" : "text-gray-400"}`}>
                   {mode.sublabel}
                 </div>
               </button>
@@ -258,17 +252,17 @@ export default function YonasLendingAdvisorChat({
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <Target className="w-4 h-4 text-gold-400" />
-              <h3 className="text-sm font-serif font-bold text-white">
+              <h3 className="text-sm font-serif font-semibold text-white">
                 Your Needs &amp; Goals Profile
               </h3>
             </div>
-            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+            <span className="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-2 py-0.5 rounded-full">
               Synced Live
             </span>
           </div>
 
           <div className="space-y-2">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               1. Primary Financing Goal
             </label>
             <div className="grid grid-cols-1 gap-1.5">
@@ -280,7 +274,7 @@ export default function YonasLendingAdvisorChat({
                     key={item.id}
                     type="button"
                     onClick={() => setClientProfile((prev) => ({ ...prev, goal: item.id }))}
-                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
+                    className={`p-2.5 rounded-xl border text-left transition-[color,background-color,border-color,opacity,transform] cursor-pointer flex items-center gap-2.5 ${
                       isSelected
                         ? "bg-gold-500/20 border-gold-400 text-white font-semibold"
                         : "bg-white/[0.03] border-white/10 text-gray-300 hover:border-white/25 hover:text-white"
@@ -299,7 +293,7 @@ export default function YonasLendingAdvisorChat({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               2. Estimated Credit Range
             </label>
             <select
@@ -307,19 +301,19 @@ export default function YonasLendingAdvisorChat({
               onChange={(e) =>
                 setClientProfile((prev) => ({ ...prev, creditTier: e.target.value }))
               }
-              className="w-full px-3 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
               <option value="740+ Excellent">740+ Excellent</option>
-              <option value="680–739 Good">680–739 Good</option>
-              <option value="620–679 Fair">620–679 Fair</option>
-              <option value="580–619 Flexible">580–619 Flexible</option>
-              <option value="500–579 / Credit Recovery">500–579 or Recent Bankruptcy / Foreclosure</option>
+              <option value="680 to 739 Good">680 to 739 Good</option>
+              <option value="620 to 679 Fair">620 to 679 Fair</option>
+              <option value="580 to 619 Flexible">580 to 619 Flexible</option>
+              <option value="500 to 579 / Credit Recovery">500 to 579 or Recent Bankruptcy / Foreclosure</option>
               <option value="No FICO / International / ITIN">No FICO / ITIN / Foreign National</option>
             </select>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               3. Down Payment / Equity Priority
             </label>
             <select
@@ -330,18 +324,18 @@ export default function YonasLendingAdvisorChat({
                   downPaymentTarget: e.target.value
                 }))
               }
-              className="w-full px-3 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
               <option value="0% Down Payment (VA / USDA)">0% Down Payment (VA / USDA)</option>
-              <option value="Low Down Payment (3% – 3.5%)">Low Down Payment (3% – 3.5% FHA/Conv)</option>
-              <option value="10% – 15% Down">10% – 15% Down</option>
+              <option value="Low Down Payment (3% to 3.5%)">Low Down Payment (3% to 3.5% FHA/Conv)</option>
+              <option value="10% to 15% Down">10% to 15% Down</option>
               <option value="20%+ Down Payment">20%+ Down Payment</option>
               <option value="Use Existing Property Equity">Use Existing Property Equity (HELOC / Cross-Collateral)</option>
             </select>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               4. How Income Is Earned
             </label>
             <select
@@ -352,11 +346,11 @@ export default function YonasLendingAdvisorChat({
                   docPreference: e.target.value
                 }))
               }
-              className="w-full px-3 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-paper border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
               <option value="Open to All Options">Open to All Options</option>
               <option value="Standard W-2 / Full Tax Returns">W-2 Employee / Full Tax Returns</option>
-              <option value="Self-Employed / 12–24 Mo. Bank Statements">Self-Employed / Bank Statements / 1099</option>
+              <option value="Self-Employed / 12 to 24 Mo. Bank Statements">Self-Employed / Bank Statements / 1099</option>
               <option value="Property Rental Cash Flow Only (DSCR)">Rental Property Cash Flow (DSCR)</option>
               <option value="Liquid Assets / Asset Depletion / No Ratio">Liquid Assets / Asset Depletion / No Ratio</option>
             </select>
@@ -366,7 +360,7 @@ export default function YonasLendingAdvisorChat({
             type="button"
             onClick={handleProfileRecommendClick}
             disabled={isLoading}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 via-amber-400 to-gold-500 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3 px-4 rounded-xl text-navy-950 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 bg-accent"
           >
             <Sparkles className="w-4 h-4" />
             <span>Match Best Loan Options</span>
@@ -374,19 +368,19 @@ export default function YonasLendingAdvisorChat({
         </div>
 
         {/* RIGHT COLUMN (8 Cols): MULTI-TURN SCROLLABLE CHAT INTERFACE */}
-        <div className="lg:col-span-8 bg-[#040917]/95 rounded-2xl border border-gold-400/35 shadow-2xl flex flex-col overflow-hidden">
+        <div className="lg:col-span-8 bg-paper/95 rounded-2xl border border-gold-400/35 flex flex-col overflow-hidden">
           {/* Chat Top Bar */}
-          <div className="p-4 bg-gradient-to-r from-[#0C1838] via-[#09122A] to-[#0C1838] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div className="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-paper-2">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-300">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm font-serif font-bold text-white">
+                <div className="text-xs sm:text-sm font-serif font-semibold text-white">
                   Ask Yonas&apos;s Loan Assistant
                 </div>
-                <div className="text-[10px] font-mono text-gray-400">
-                  300+ Wholesale Lenders • NMLS #2643979 • NEXA Lending LLC NMLS #1660690
+                <div className="text-xs text-gray-400">
+                  300+ Wholesale Lenders, NMLS #2643979, NEXA Lending LLC NMLS #1660690
                 </div>
               </div>
             </div>
@@ -394,7 +388,7 @@ export default function YonasLendingAdvisorChat({
             <div className="flex items-center gap-2">
               <a
                 href="#compare-loan-programs"
-                className="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-gold-300 font-mono text-[10px] font-bold flex items-center gap-1.5 transition-all"
+                className="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-gold-300 text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,opacity,transform]"
               >
                 <Scale className="w-3.5 h-3.5" />
                 <span>Compare ({selectedCompareIds.length})</span>
@@ -413,7 +407,7 @@ export default function YonasLendingAdvisorChat({
 
           {/* 4 Required Starter Chips */}
           <div className="px-4 py-2.5 bg-black/50 border-b border-white/10 flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400 font-bold shrink-0">
+            <span className="text-xs text-gold-400 font-semibold shrink-0">
               Quick Start:
             </span>
             {ASSISTANT_STARTER_CHIPS.map((chip) => (
@@ -422,7 +416,7 @@ export default function YonasLendingAdvisorChat({
                 type="button"
                 onClick={() => sendMessage(chip)}
                 disabled={isLoading}
-                className="px-3 py-1 rounded-full bg-white/5 hover:bg-gold-500/20 text-gray-200 hover:text-gold-200 border border-white/10 hover:border-gold-400/40 text-xs transition-all cursor-pointer disabled:opacity-50"
+                className="px-3 py-1 rounded-full bg-white/5 hover:bg-gold-500/20 text-gray-200 hover:text-gold-200 border border-white/10 hover:border-gold-400/40 text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer disabled:opacity-50"
               >
                 {chip}
               </button>
@@ -458,11 +452,11 @@ export default function YonasLendingAdvisorChat({
                   <div
                     className={`max-w-[88%] rounded-2xl p-4 space-y-4 border ${
                       isUser
-                        ? "bg-gradient-to-r from-amber-950/60 to-[#0E1C3D] border-gold-400/40 text-white"
-                        : "bg-gradient-to-b from-[#0A142E] to-[#050A18] border-white/10 text-gray-200 shadow-lg"
+                        ? "border-gold-400/40 bg-paper-3"
+                        : "border-white/10 text-gray-200 shadow-lg bg-paper-2"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3 text-[10px] font-mono text-gray-400 border-b border-white/5 pb-1.5">
+                    <div className="flex items-center justify-between gap-3 text-xs text-gray-400 border-b border-white/5 pb-1.5">
                       <span className="text-gold-300 font-semibold">
                         {isUser ? "You" : msg.advisorRoleLabel || "Yonas's AI Loan Assistant"}
                       </span>
@@ -475,7 +469,7 @@ export default function YonasLendingAdvisorChat({
                     {!isUser && matchedSpecs.length > 0 && (
                       <div className="pt-3 border-t border-white/10 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold flex items-center gap-1.5">
+                          <span className="text-xs text-emerald-300 font-semibold flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Programs Worth Discussing ({matchedSpecs.length})</span>
                           </span>
@@ -484,7 +478,7 @@ export default function YonasLendingAdvisorChat({
                             <a
                               href="#compare-loan-programs"
                               onClick={() => onSetCompareIds(matchedSpecs.map((s) => s.id))}
-                              className="px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1 transition-all shadow"
+                              className="px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold flex items-center gap-1 transition-[color,background-color,border-color,opacity,transform] shadow"
                             >
                               <Scale className="w-3 h-3" />
                               <span>Compare These {matchedSpecs.length} Side-by-Side ↓</span>
@@ -498,7 +492,7 @@ export default function YonasLendingAdvisorChat({
                             return (
                               <div
                                 key={spec.id}
-                                className={`p-3 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
+                                className={`p-3 rounded-xl border transition-[color,background-color,border-color,opacity,transform] flex flex-col justify-between gap-2.5 ${
                                   isComparing
                                     ? "bg-gold-500/10 border-gold-400/70"
                                     : "bg-black/45 border-white/10 hover:border-gold-400/40"
@@ -506,13 +500,13 @@ export default function YonasLendingAdvisorChat({
                               >
                                 <div>
                                   <div className="flex items-center justify-between gap-1.5">
-                                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/5 text-gold-300 border border-white/10">
+                                    <span className="text-xs px-1.5 py-0.5 rounded bg-white/5 text-gold-300 border border-white/10">
                                       Cat {spec.categoryCode}
                                     </span>
                                     <button
                                       type="button"
                                       onClick={() => onToggleCompare(spec.id)}
-                                      className={`px-2 py-0.5 rounded text-[9px] font-mono font-bold flex items-center gap-1 cursor-pointer border ${
+                                      className={`px-2 py-0.5 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer border ${
                                         isComparing
                                           ? "bg-gold-500 text-navy-950 border-gold-300"
                                           : "bg-white/5 hover:bg-gold-500/20 text-gray-300 border-white/15"
@@ -532,14 +526,14 @@ export default function YonasLendingAdvisorChat({
                                     </button>
                                   </div>
 
-                                  <div className="text-xs font-serif font-bold text-white mt-1.5">
+                                  <div className="text-xs font-serif font-semibold text-white mt-1.5">
                                     {spec.name}
                                   </div>
-                                  <div className="text-[10px] text-gray-300 line-clamp-2 mt-0.5">
+                                  <div className="text-xs text-gray-300 line-clamp-2 mt-0.5">
                                     {spec.bestFor}
                                   </div>
-                                  <div className="text-[10px] font-mono text-emerald-300 mt-1">
-                                    {spec.downPaymentLtv} • {spec.minCreditScore}
+                                  <div className="text-xs text-emerald-300 mt-1">
+                                    {spec.downPaymentLtv}, {spec.minCreditScore}
                                   </div>
                                 </div>
 
@@ -547,10 +541,10 @@ export default function YonasLendingAdvisorChat({
                                   type="button"
                                   onClick={() =>
                                     onAction(
-                                      `Loan Assistant Match — ${spec.name} (${spec.categoryName})`
+                                      `Loan Assistant Match, ${spec.name} (${spec.categoryName})`
                                     )
                                   }
-                                  className="w-full py-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/30 font-mono text-[10px] font-bold transition-all flex items-center justify-between cursor-pointer"
+                                  className="w-full py-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/30 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center justify-between cursor-pointer"
                                 >
                                   <span className="truncate">
                                     {spec.ctaText.replace(/\s*→$/, "")}
@@ -569,14 +563,14 @@ export default function YonasLendingAdvisorChat({
                       <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
                         <a
                           href={YONAS_TEL_HREF}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-[11px] font-bold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>Call {YONAS_PHONE_DISPLAY}</span>
                         </a>
                         <a
                           href={YONAS_SMS_HREF}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-[11px] font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-semibold transition-colors"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           <span>Text Yonas</span>
@@ -587,7 +581,7 @@ export default function YonasLendingAdvisorChat({
                             setEmailSentNotice(null);
                             setShowEmailCollector(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-400/35 text-gold-200 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-400/35 text-gold-200 text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <Mail className="w-3.5 h-3.5" />
                           <span>Email Chat Summary to Yonas</span>
@@ -600,9 +594,9 @@ export default function YonasLendingAdvisorChat({
             })}
 
             {isLoading && (
-              <div className="flex items-center gap-3 text-xs font-mono text-gold-300 p-3 rounded-xl bg-black/40 border border-gold-400/30 max-w-md">
-                <Loader2 className="w-4 h-4 animate-spin text-gold-400 shrink-0" />
-                <span>Reviewing 300+ wholesale lender guidelines...</span>
+              <div className="flex items-center gap-3 text-xs text-gold-300 p-3 rounded-xl bg-black/40 border border-gold-400/30 max-w-md">
+                <Loader2 className="w-4 h-4 text-gold-400 shrink-0" />
+                <span>Reviewing 300+ wholesale lender guidelines…</span>
               </div>
             )}
 
@@ -614,7 +608,7 @@ export default function YonasLendingAdvisorChat({
                 </div>
                 <a
                   href={YONAS_TEL_HREF}
-                  className="px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 font-mono text-[11px] font-bold"
+                  className="px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold"
                 >
                   Call {YONAS_PHONE_DISPLAY}
                 </a>
@@ -631,10 +625,10 @@ export default function YonasLendingAdvisorChat({
             {showEmailCollector && (
               <form
                 onSubmit={handleSendSummaryEmail}
-                className="p-4 rounded-xl bg-[#071124] border border-gold-400/40 space-y-3"
+                className="p-4 rounded-xl bg-paper-2 border border-gold-400/40 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-mono text-gold-300 font-semibold">
+                  <div className="text-xs text-gold-300 font-semibold">
                     Send Conversation Summary to {inferredEmail}
                   </div>
                   <button
@@ -653,7 +647,7 @@ export default function YonasLendingAdvisorChat({
                     placeholder="Your Name"
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="px-3 py-2 rounded-lg bg-paper border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
                   />
                   <input
                     type="tel"
@@ -661,7 +655,7 @@ export default function YonasLendingAdvisorChat({
                     placeholder="Phone Number"
                     value={leadPhone}
                     onChange={(e) => setLeadPhone(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="px-3 py-2 rounded-lg bg-paper border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
                   />
                   <input
                     type="email"
@@ -669,16 +663,16 @@ export default function YonasLendingAdvisorChat({
                     placeholder="Email Address"
                     value={leadEmail}
                     onChange={(e) => setLeadEmail(e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="px-3 py-2 rounded-lg bg-paper border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] text-gray-400">
+                  <span className="text-xs text-gray-400">
                     Opens your email app with a summary of this chat. Never include SSN or DOB.
                   </span>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Open Prefilled Email
                   </button>
@@ -702,13 +696,13 @@ export default function YonasLendingAdvisorChat({
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Ask about any loan program, pre-approval steps, or how programs compare..."
-              className="flex-1 px-4 py-3 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition-colors"
+              placeholder="Ask about any loan program, pre-approval steps, or how programs compare…"
+              className="flex-1 px-4 py-3 rounded-xl bg-paper border border-white/15 focus:border-gold-400 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={isLoading || !inputText.trim()}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 shadow-lg shadow-gold-500/20"
+              className="px-5 py-3 rounded-xl text-navy-950 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 shadow-lg bg-accent"
             >
               <span>Ask Assistant</span>
               <Send className="w-3.5 h-3.5" />
@@ -716,7 +710,7 @@ export default function YonasLendingAdvisorChat({
           </form>
 
           {/* Required AI Assistant Footer Disclosure */}
-          <div className="px-4 py-2.5 bg-[#030712] border-t border-white/5 text-[11px] font-mono text-gray-400 text-center">
+          <div className="px-4 py-2.5 bg-paper border-t border-white/5 text-xs text-gray-400 text-center">
             {ASSISTANT_FOOTER_TEXT}
           </div>
         </div>

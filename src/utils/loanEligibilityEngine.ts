@@ -45,7 +45,7 @@ const PROGRAM_CONDITION_NOTES: Record<string, string> = {
   "prog-fha-203k": "Requires HUD-approved renovation scope and licensed contractor bid.",
   "prog-one-time-close": "Requires builder approval, fixed-price contract, and plans/specs review.",
   "prog-dscr": "Qualified on subject property rental income vs. mortgage payment (no personal tax returns).",
-  "prog-bank-statement": "Underwritten on 12–24 months of verifiable personal or business bank deposits.",
+  "prog-bank-statement": "Underwritten on 12 to 24 months of verifiable personal or business bank deposits.",
   "prog-asset-depletion": "Requires verifiable seasoned liquid or retirement account balances.",
   "prog-itin": "Designed specifically for IRS ITIN holders without an SSN.",
   "prog-foreign-national": "Designed for non-U.S. citizens with valid passport/visa and international reserves.",

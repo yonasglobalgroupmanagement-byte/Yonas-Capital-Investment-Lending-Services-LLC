@@ -84,15 +84,15 @@ export interface CatalogLoanProgram {
 
 // Complete list of all loan programs from YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT
 export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
-  // 01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES
+  // 01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES
   {
     id: "prog-va",
     name: "VA",
     categoryCode: "01",
-    categoryLabel: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    categoryLabel: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     description:
       "A VA loan is a mortgage loan in the United States guaranteed by the U.S. Department of Veterans Affairs (VA). The loan may be issued by qualified lenders. The VA loan was designed to offer long-term financing to eligible American veterans or their qualifying surviving spouses.",
-    ctaText: "Get my free VA loan quote →",
+    ctaText: "Get my free VA loan quote",
     minCreditScore: 580,
     minLoanAmount: 50000,
     maxLoanAmount: 3000000,
@@ -105,10 +105,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-fha",
     name: "FHA",
     categoryCode: "01",
-    categoryLabel: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    categoryLabel: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     description:
       "An FHA loan is a mortgage loan insured by the Federal Housing Administration (FHA). The federal government insures loans for FHA-approved lenders to reduce their risk of loss if a borrower defaults on mortgage payments. The FHA program was created in response to the foreclosures and defaults of the 1930s to provide mortgage lenders with adequate insurance and help stimulate the housing market by making loans accessible and affordable.",
-    ctaText: "Get my free FHA loan quote →",
+    ctaText: "Get my free FHA loan quote",
     minCreditScore: 580,
     minLoanAmount: 50000,
     maxLoanAmount: 1249125,
@@ -121,10 +121,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-usda",
     name: "USDA",
     categoryCode: "01",
-    categoryLabel: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    categoryLabel: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     description:
       "The United States Department of Agriculture (USDA) gives eligible borrowers the opportunity to own a home in qualifying rural and suburban areas. Benefits may include flexible credit underwriting requirements and no down payment required.",
-    ctaText: "Check if I qualify for a USDA loan →",
+    ctaText: "Check if I qualify for a USDA loan",
     minCreditScore: 620,
     minLoanAmount: 50000,
     maxLoanAmount: 832750,
@@ -137,10 +137,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-conventional",
     name: "Conventional",
     categoryCode: "01",
-    categoryLabel: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    categoryLabel: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a conventional loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 50000,
     maxLoanAmount: 1249125,
@@ -153,10 +153,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-jumbo",
     name: "Jumbo Loans",
     categoryCode: "01",
-    categoryLabel: "01 — GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
+    categoryLabel: "01, GOVERNMENT-BACKED & CONVENTIONAL MORTGAGES",
     description:
       "Financing for luxury properties and high-value homes that exceed conventional loan limits.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 680,
     minLoanAmount: 832751,
     maxLoanAmount: 10000000,
@@ -166,15 +166,15 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     highlights: ["Loan amounts above conforming limits", "Competitive jumbo rates", "Primary, secondary & investment"]
   },
 
-  // 03 — CONSTRUCTION & HOME RENOVATION
+  // 03, CONSTRUCTION & HOME RENOVATION
   {
     id: "prog-construction",
     name: "Construction",
     categoryCode: "03",
-    categoryLabel: "03 — CONSTRUCTION & HOME RENOVATION",
+    categoryLabel: "03, CONSTRUCTION & HOME RENOVATION",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a construction loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 640,
     minLoanAmount: 100000,
     maxLoanAmount: 5000000,
@@ -187,10 +187,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-one-time-close",
     name: "One-Time Close Construction",
     categoryCode: "03",
-    categoryLabel: "03 — CONSTRUCTION & HOME RENOVATION",
+    categoryLabel: "03, CONSTRUCTION & HOME RENOVATION",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers One-Time Close Construction loans.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 3500000,
@@ -203,10 +203,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-renovation",
     name: "Renovation",
     categoryCode: "03",
-    categoryLabel: "03 — CONSTRUCTION & HOME RENOVATION",
+    categoryLabel: "03, CONSTRUCTION & HOME RENOVATION",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a renovation loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 75000,
     maxLoanAmount: 3000000,
@@ -219,10 +219,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-fha-203k",
     name: "FHA 203(k)",
     categoryCode: "03",
-    categoryLabel: "03 — CONSTRUCTION & HOME RENOVATION",
+    categoryLabel: "03, CONSTRUCTION & HOME RENOVATION",
     description:
       "An FHA 203(k) loan is backed by the federal government and available to eligible buyers who want to renovate a home. It allows the borrower to finance the home purchase and qualifying renovations through one loan.",
-    ctaText: "Get my free 203(k) loan quote →",
+    ctaText: "Get my free 203(k) loan quote",
     minCreditScore: 580,
     minLoanAmount: 50000,
     maxLoanAmount: 1249125,
@@ -232,15 +232,15 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     highlights: ["3.5% down payment on purchase + rehab", "Federal government-backed insurance", "Standard & Limited 203(k) tracks"]
   },
 
-  // 05 — INVESTMENT & BUSINESS FINANCING
+  // 05, INVESTMENT & BUSINESS FINANCING
   {
     id: "prog-investor",
     name: "Investor",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers NO DOC programs for investors.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 600,
     minLoanAmount: 75000,
     maxLoanAmount: 5000000,
@@ -253,10 +253,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-fix-and-flip",
     name: "Fix-and-Flip",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Hard Money and Fix-and-Flip programs.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 550,
     minLoanAmount: 75000,
     maxLoanAmount: 5000000,
@@ -269,10 +269,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-hard-money",
     name: "Hard Money",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Hard Money and Fix-and-Flip programs.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 500,
     minLoanAmount: 75000,
     maxLoanAmount: 7500000,
@@ -285,26 +285,26 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-dscr",
     name: "DSCR",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a DSCR loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 5000000,
     eligiblePropertyTypes: ["investment-rental", "commercial-business"],
     borrowerTags: ["investor-entity", "self-employed", "standard"],
     bestFor: "Long-term & short-term rental property investors",
-    highlights: ["Qualified on property rental cash flow (DSCR)", "No personal income or DTI calculation", "1–4 unit & multi-family"]
+    highlights: ["Qualified on property rental cash flow (DSCR)", "No personal income or DTI calculation", "1 to 4 unit & multi-family"]
   },
   {
     id: "prog-close-in-llc",
     name: "Close in LLC",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether closing in an LLC fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 600,
     minLoanAmount: 100000,
     maxLoanAmount: 7500000,
@@ -317,10 +317,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-cross-collateral",
     name: "Cross-Collateral",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a cross-collateral loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 600,
     minLoanAmount: 150000,
     maxLoanAmount: 10000000,
@@ -333,10 +333,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-sba",
     name: "SBA",
     categoryCode: "05",
-    categoryLabel: "05 — INVESTMENT & BUSINESS FINANCING",
+    categoryLabel: "05, INVESTMENT & BUSINESS FINANCING",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an SBA loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 640,
     minLoanAmount: 150000,
     maxLoanAmount: 5000000,
@@ -346,15 +346,15 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     highlights: ["SBA 7(a) and SBA 504 structures", "Low down payment (10%) with long amortizations", "Working capital, equipment & real estate"]
   },
 
-  // 07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS
+  // 07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS
   {
     id: "prog-non-qm",
     name: "Non-QM",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a Non-QM loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 580,
     minLoanAmount: 100000,
     maxLoanAmount: 5000000,
@@ -367,10 +367,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-self-employed",
     name: "Self-Employed",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Bank Statement programs for self-employed borrowers.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 600,
     minLoanAmount: 100000,
     maxLoanAmount: 4000000,
@@ -383,10 +383,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-bank-statement",
     name: "Bank Statement",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT offers Bank Statement programs for self-employed borrowers.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 600,
     minLoanAmount: 100000,
     maxLoanAmount: 4000000,
@@ -399,10 +399,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-asset-depletion",
     name: "Asset Depletion",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an asset depletion loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 660,
     minLoanAmount: 150000,
     maxLoanAmount: 5000000,
@@ -415,10 +415,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-stated-income",
     name: "Stated Income",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a stated income loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 3500000,
@@ -431,10 +431,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-no-income",
     name: "No Income",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-income program fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 3500000,
@@ -447,10 +447,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-no-ratio",
     name: "No Ratio",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-ratio loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 3500000,
@@ -463,10 +463,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-verified-employment",
     name: "Verified Employment",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a verified employment program fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 620,
     minLoanAmount: 100000,
     maxLoanAmount: 3000000,
@@ -479,10 +479,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-no-fico",
     name: "No FICO",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a no-FICO program fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 300,
     minLoanAmount: 75000,
     maxLoanAmount: 2500000,
@@ -495,10 +495,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-itin",
     name: "ITIN",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an ITIN loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 580,
     minLoanAmount: 75000,
     maxLoanAmount: 2500000,
@@ -511,10 +511,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-foreign-national",
     name: "Foreign National",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a foreign national loan fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 300,
     minLoanAmount: 100000,
     maxLoanAmount: 5000000,
@@ -527,10 +527,10 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     id: "prog-bankruptcy-foreclosure",
     name: "Bankruptcy & Foreclosure",
     categoryCode: "07",
-    categoryLabel: "07 — FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
+    categoryLabel: "07, FLEXIBLE QUALIFICATION & SPECIALIZED BORROWERS",
     description:
       "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether a loan after bankruptcy or foreclosure fits your goals and how it compares with your other options.",
-    ctaText: "Talk to a Loan Officer →",
+    ctaText: "Talk to a Loan Officer",
     minCreditScore: 500,
     minLoanAmount: 75000,
     maxLoanAmount: 2500000,
@@ -550,7 +550,7 @@ export const PROPERTY_TYPE_CHOICES: {
   {
     id: "single-family-primary",
     label: "Primary Residence",
-    sublabel: "Single-Family, Condo, Townhome (1–4 Units)",
+    sublabel: "Single-Family, Condo, Townhome (1 to 4 Units)",
     icon: Home
   },
   {
@@ -668,9 +668,9 @@ export default function QualificationEstimator({
   const creditTierBadge = useMemo(() => {
     if (noFicoMode) return { label: "No FICO / International / Recovery", color: "text-cyan-300 border-cyan-400/40 bg-cyan-500/15" };
     if (creditScore >= 740) return { label: "740+ Excellent (Tier-1 Wholesale Pricing)", color: "text-emerald-300 border-emerald-400/40 bg-emerald-500/15" };
-    if (creditScore >= 680) return { label: "680–739 Good (Strong Wholesale Access)", color: "text-gold-300 border-gold-400/40 bg-gold-500/15" };
-    if (creditScore >= 620) return { label: "620–679 Fair (Gov, DSCR & Non-QM Eligible)", color: "text-amber-300 border-amber-400/40 bg-amber-500/15" };
-    if (creditScore >= 580) return { label: "580–619 Flexible (FHA, VA, 203k & Non-QM)", color: "text-amber-300 border-amber-400/40 bg-amber-500/15" };
+    if (creditScore >= 680) return { label: "680 to 739 Good (Strong Wholesale Access)", color: "text-gold-300 border-gold-400/40 bg-gold-500/15" };
+    if (creditScore >= 620) return { label: "620 to 679 Fair (Gov, DSCR & Non-QM Eligible)", color: "text-amber-300 border-amber-400/40 bg-amber-500/15" };
+    if (creditScore >= 580) return { label: "580 to 619 Flexible (FHA, VA, 203k & Non-QM)", color: "text-amber-300 border-amber-400/40 bg-amber-500/15" };
     return { label: "Below 580 (Hard Money, Recovery & Specialized)", color: "text-cyan-300 border-cyan-400/40 bg-cyan-500/15" };
   }, [creditScore, noFicoMode]);
 
@@ -789,49 +789,43 @@ export default function QualificationEstimator({
   return (
     <div
       id="qualification-estimator"
-      className="rounded-3xl bg-gradient-to-b from-[#0A132C] via-[#060C1D] to-[#030712] border-2 border-gold-400/45 p-6 sm:p-8 lg:p-10 shadow-[0_0_60px_rgba(212,175,55,0.16)] relative overflow-hidden space-y-8"
+      className="space-y-8"
     >
       {/* Ambient Background Lighting */}
-      <div className="absolute -top-24 left-1/3 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Header */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-rule">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono uppercase tracking-widest font-bold">
-            <Sliders className="w-3.5 h-3.5 text-gold-400" />
-            <span>Interactive Qualification Estimator • 300+ Wholesale Lenders</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight">
+          <h3 className="text-ink">
             Qualification Estimator
-          </h2>
-          <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+          </h3>
+          <p className="mt-2 max-w-[65ch] text-ink-2">
             Enter your estimated credit score, property type, and target loan amount to view a non-binding assessment of the recommended loan programs from our full lending catalog (Categories 01, 03, 05 &amp; 07).
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 self-start lg:self-center">
-          <div className="px-3.5 py-2 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-mono text-xs flex items-center gap-2">
+          <div className="px-3.5 py-2 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Non-Binding • Zero Credit Impact</span>
+            <span>Non-binding, no credit check</span>
           </div>
           <button
             type="button"
             onClick={handleExportPdf}
             disabled={isExportingPdf}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 disabled:opacity-60 text-navy-950 font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+            className="px-3.5 py-2 rounded-xl disabled:opacity-60 text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,opacity,transform] shadow-md cursor-pointer bg-accent"
           >
             {isExportingPdf ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5" />
             ) : (
               <FileDown className="w-3.5 h-3.5 stroke-[2.5]" />
             )}
-            <span>{isExportingPdf ? "Generating PDF..." : "Export to PDF"}</span>
+            <span>{isExportingPdf ? "Generating PDF…" : "Export to PDF"}</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 font-mono text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs flex items-center gap-1.5 transition-[color,background-color,border-color,opacity,transform] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Inputs</span>
@@ -846,10 +840,10 @@ export default function QualificationEstimator({
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
             <div className="text-emerald-100 leading-relaxed">
               <strong className="text-white">PDF Report Downloaded:</strong>{" "}
-              <span className="font-mono text-emerald-300">{exportConfirmation.fileName}</span>{" "}
+              <span className="text-emerald-300">{exportConfirmation.fileName}</span>{" "}
               <span className="text-emerald-200/80">
                 ({exportConfirmation.pageCount}{" "}
-                {exportConfirmation.pageCount === 1 ? "page" : "pages"} • Ref:{" "}
+                {exportConfirmation.pageCount === 1 ? "page" : "pages"}, Ref:{" "}
                 {exportConfirmation.reportId})
               </span>
             </div>
@@ -872,15 +866,15 @@ export default function QualificationEstimator({
           {/* 1. Credit Score Input */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold">
+              <label className="text-xs text-gold-400 font-semibold">
                 1. Estimated Credit Score
               </label>
-              <span className="text-lg font-serif font-bold text-white tabular-nums">
+              <span className="text-lg font-serif font-semibold text-white tabular-nums">
                 {noFicoMode ? "No FICO / Alt" : `${creditScore} FICO`}
               </span>
             </div>
 
-            <div className={`px-3 py-1.5 rounded-lg border text-[11px] font-mono ${creditTierBadge.color}`}>
+            <div className={`px-3 py-1.5 rounded-lg border text-xs ${creditTierBadge.color}`}>
               ● {creditTierBadge.label}
             </div>
 
@@ -919,9 +913,9 @@ export default function QualificationEstimator({
                         setBorrowerProfile("specialized-credit");
                       }
                     }}
-                    className={`py-1.5 px-2 rounded-lg text-[10px] font-mono transition-all cursor-pointer border text-center ${
+                    className={`py-1.5 px-2 rounded-lg text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer border text-center ${
                       isSelected
-                        ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                        ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                         : "bg-white/5 text-gray-300 hover:text-white border-white/10"
                     }`}
                   >
@@ -934,7 +928,7 @@ export default function QualificationEstimator({
 
           {/* 2. Property Type Selection */}
           <div className="space-y-2.5">
-            <label className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               2. Property Type
             </label>
             <div className="space-y-2">
@@ -946,9 +940,9 @@ export default function QualificationEstimator({
                     key={prop.id}
                     type="button"
                     onClick={() => setPropertyType(prop.id)}
-                    className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
+                    className={`w-full p-3 rounded-xl border text-left transition-[color,background-color,border-color,opacity,transform] cursor-pointer flex items-center gap-3 ${
                       isSelected
-                        ? "bg-gradient-to-r from-gold-500/25 to-amber-500/10 border-gold-400 text-white shadow-md"
+                        ? "border-gold-400 shadow-md bg-paper-3"
                         : "bg-white/[0.03] border-white/10 text-gray-300 hover:border-white/25 hover:text-white"
                     }`}
                   >
@@ -960,8 +954,8 @@ export default function QualificationEstimator({
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-white truncate">{prop.label}</div>
-                      <div className="text-[10px] text-gray-400 truncate">{prop.sublabel}</div>
+                      <div className="text-xs font-semibold text-white truncate">{prop.label}</div>
+                      <div className="text-xs text-gray-400 truncate">{prop.sublabel}</div>
                     </div>
                   </button>
                 );
@@ -972,10 +966,10 @@ export default function QualificationEstimator({
           {/* 3. Target Loan Amount */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold">
+              <label className="text-xs text-gold-400 font-semibold">
                 3. Target Loan Amount
               </label>
-              <span className="text-lg font-serif font-bold text-gold-300 tabular-nums">
+              <span className="text-lg font-serif font-semibold text-gold-300 tabular-nums">
                 ${loanAmount.toLocaleString()}
               </span>
             </div>
@@ -996,9 +990,9 @@ export default function QualificationEstimator({
                   key={amt}
                   type="button"
                   onClick={() => setLoanAmount(amt)}
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all cursor-pointer border ${
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer border ${
                     loanAmount === amt
-                      ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                      ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                       : "bg-white/5 text-gray-300 hover:text-white border-white/10"
                   }`}
                 >
@@ -1010,7 +1004,7 @@ export default function QualificationEstimator({
 
           {/* 4. Optional Borrower Qualification Filter */}
           <div className="space-y-2.5">
-            <label className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold block">
+            <label className="text-xs text-gold-400 font-semibold block">
               4. Borrower Qualification Focus (Optional)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -1021,9 +1015,9 @@ export default function QualificationEstimator({
                     key={tag.id}
                     type="button"
                     onClick={() => setBorrowerProfile(tag.id)}
-                    className={`px-3 py-1.5 rounded-lg text-[11px] font-mono transition-all cursor-pointer border ${
+                    className={`px-3 py-1.5 rounded-lg text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer border ${
                       isSelected
-                        ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                        ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                         : "bg-white/5 text-gray-300 hover:text-white border-white/10"
                     }`}
                   >
@@ -1038,46 +1032,46 @@ export default function QualificationEstimator({
         {/* RIGHT PANEL (7 Cols): RECOMMENDED LOAN PROGRAMS FROM CURRENT LIST */}
         <div className="lg:col-span-7 space-y-6">
           {/* Assessment Summary Bar */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0F1E45] via-[#09132C] to-[#0B1736] border-2 border-gold-400/50 shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl border-2 border-gold-400/50 space-y-4 bg-paper-2">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                <span className="text-xs font-mono uppercase tracking-widest text-emerald-300 font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <span className="text-xs text-emerald-300 font-semibold">
                   Non-Binding Program Match Results
                 </span>
               </div>
-              <span className="text-xs font-mono text-gold-300">
-                300+ Wholesale Lenders • NMLS #2643979
+              <span className="text-xs text-gold-300">
+                300+ Wholesale Lenders, NMLS #2643979
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-black/45 border border-white/10">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
+                <span className="text-xs text-gray-400 block">
                   Recommended Programs
                 </span>
-                <div className="text-2xl font-serif font-bold text-white mt-0.5">
+                <div className="text-2xl font-serif font-semibold text-white mt-0.5">
                   {recommendedPrograms.length}{" "}
-                  <span className="text-xs font-mono text-gold-300 font-normal">Matched</span>
+                  <span className="text-xs text-gold-300 font-normal">Matched</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-black/45 border border-white/10">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
+                <span className="text-xs text-gray-400 block">
                   Target Loan Sizing
                 </span>
-                <div className="text-2xl font-serif font-bold text-gold-300 mt-0.5 tabular-nums">
+                <div className="text-2xl font-serif font-semibold text-gold-300 mt-0.5 tabular-nums">
                   ${loanAmount.toLocaleString()}
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-black/45 border border-white/10">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
+                <span className="text-xs text-gray-400 block">
                   Est. Monthly P&amp;I
                 </span>
-                <div className="text-2xl font-serif font-bold text-white mt-0.5 tabular-nums">
+                <div className="text-2xl font-serif font-semibold text-white mt-0.5 tabular-nums">
                   ${estimatedMonthlyPayment.toLocaleString()}
-                  <span className="text-xs font-mono text-gray-400 font-normal">/mo</span>
+                  <span className="text-xs text-gray-400 font-normal">/mo</span>
                 </div>
               </div>
             </div>
@@ -1085,24 +1079,24 @@ export default function QualificationEstimator({
             {/* Category Quick Filter inside Results */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono text-gray-400 uppercase mr-1 flex items-center gap-1">
+                <span className="text-xs text-gray-400 mr-1 flex items-center gap-1">
                   <Filter className="w-3 h-3 text-gold-400" />
                   <span>Category:</span>
                 </span>
                 {[
                   { code: "all", label: "All Matched" },
-                  { code: "01", label: "01 — Gov & Conventional" },
-                  { code: "03", label: "03 — Construction & Rehab" },
-                  { code: "05", label: "05 — Investment & Business" },
-                  { code: "07", label: "07 — Flexible / Non-QM" }
+                  { code: "01", label: "01, Gov & Conventional" },
+                  { code: "03", label: "03, Construction & Rehab" },
+                  { code: "05", label: "05, Investment & Business" },
+                  { code: "07", label: "07, Flexible / Non-QM" }
                 ].map((cat) => (
                   <button
                     key={cat.code}
                     type="button"
                     onClick={() => setCategoryFilter(cat.code)}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all cursor-pointer border ${
+                    className={`px-2.5 py-1 rounded-lg text-xs transition-[color,background-color,border-color,opacity,transform] cursor-pointer border ${
                       categoryFilter === cat.code
-                        ? "bg-gold-500 text-navy-950 font-bold border-gold-400"
+                        ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
                         : "bg-black/40 text-gray-300 hover:text-white border-white/10"
                     }`}
                   >
@@ -1116,10 +1110,10 @@ export default function QualificationEstimator({
                   type="button"
                   onClick={handleExportPdf}
                   disabled={isExportingPdf}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-400/50 font-mono text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-400/50 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 >
                   {isExportingPdf ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5" />
                   ) : (
                     <FileDown className="w-3.5 h-3.5" />
                   )}
@@ -1138,14 +1132,14 @@ export default function QualificationEstimator({
                         onSetCompareIds(topIds);
                       }
                       onAction(
-                        `Compare Top Matches — ${topItems
+                        `Compare Top Matches, ${topItems
                           .map((item) => `${item.program.name} (${item.fitLabel})`)
                           .join(", ")} | Credit: ${
                           noFicoMode ? "No FICO" : creditScore
                         } | Loan: $${loanAmount.toLocaleString()}`
                       );
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/50 font-mono text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/50 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-1.5 cursor-pointer"
                   >
                     <Scale className="w-3.5 h-3.5" />
                     <span>Compare Top Matches</span>
@@ -1158,7 +1152,7 @@ export default function QualificationEstimator({
           {/* Recommended Programs List */}
           {recommendedPrograms.length === 0 ? (
             <div className="p-8 rounded-2xl bg-black/45 border border-white/10 text-center space-y-3">
-              <p className="text-sm text-gray-300 font-mono">
+              <p className="text-sm text-gray-300">
                 No programs matched that exact filter combination. Try selecting "All Matched" or adjusting your loan amount / property type.
               </p>
               <button
@@ -1167,7 +1161,7 @@ export default function QualificationEstimator({
                   setCategoryFilter("all");
                   setBorrowerProfile("all");
                 }}
-                className="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-mono text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold cursor-pointer"
               >
                 Show All Eligible Programs
               </button>
@@ -1188,20 +1182,20 @@ export default function QualificationEstimator({
                 return (
                   <div
                     key={prog.id}
-                    className={`p-5 rounded-2xl bg-gradient-to-b from-[#09132B] to-[#040917] border transition-all shadow-lg flex flex-col justify-between space-y-4 ${
+                    className={`p-5 rounded-2xl border transition-[color,background-color,border-color,opacity,transform] shadow-lg flex flex-col justify-between space-y-4 bg-paper-2 ${
                       isComparing
-                        ? "border-gold-400 shadow-[0_0_25px_rgba(212,175,55,0.18)]"
+                        ? "border-gold-400"
                         : "border-gold-400/35 hover:border-gold-400"
                     }`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-                        <span className="px-2 py-0.5 rounded bg-gold-500/20 border border-gold-400/40 text-gold-300 font-mono text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-semibold">
                           Category {prog.categoryCode}
                         </span>
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold ${fitBadgeStyle}`}
+                            className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold ${fitBadgeStyle}`}
                           >
                             {assessment.fitLabel}
                           </span>
@@ -1209,7 +1203,7 @@ export default function QualificationEstimator({
                             <button
                               type="button"
                               onClick={() => onToggleCompare(compareId)}
-                              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer border ${
+                              className={`px-2 py-0.5 rounded text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] flex items-center gap-1 cursor-pointer border ${
                                 isComparing
                                   ? "bg-gold-500 text-navy-950 border-gold-300"
                                   : "bg-white/5 hover:bg-gold-500/20 text-gray-300 hover:text-gold-300 border-white/15"
@@ -1232,22 +1226,22 @@ export default function QualificationEstimator({
                       </div>
 
                       {/* Qualitative Alignment Line (No Percentages) */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-gray-400">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
                         <span>{assessment.creditAlignmentLabel}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="inline-block h-3 w-px bg-rule" />
                         <span>{assessment.sizingAlignmentLabel}</span>
                       </div>
 
                       <div>
-                        <h3 className="text-lg font-serif font-bold text-white">
+                        <h3 className="text-lg font-serif font-semibold text-white">
                           {prog.name}
                         </h3>
-                        <p className="text-[11px] font-mono text-gold-300 mt-0.5">
+                        <p className="text-xs text-gold-300 mt-0.5">
                           Best For: {prog.bestFor}
                         </p>
                       </div>
 
-                      <p className="text-xs text-gray-300 font-light leading-relaxed">
+                      <p className="text-xs text-gray-300 font-normal leading-relaxed">
                         {prog.description}
                       </p>
 
@@ -1266,15 +1260,15 @@ export default function QualificationEstimator({
                         type="button"
                         onClick={() =>
                           onAction(
-                            `Qualification Estimator — ${prog.name} (${prog.categoryLabel}) | Score: ${
+                            `Qualification Estimator, ${prog.name} (${prog.categoryLabel}) | Score: ${
                               noFicoMode ? "No FICO" : creditScore
                             } | Loan: $${loanAmount.toLocaleString()}`
                           )
                         }
-                        className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all shadow-md flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full py-2.5 px-3.5 rounded-xl text-navy-950 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] shadow-md flex items-center justify-between gap-2 cursor-pointer bg-accent"
                       >
                         <span className="truncate">{prog.ctaText.replace(/\s*→$/, "")}</span>
-                        <span>→</span>
+                        <span></span>
                       </button>
                     </div>
                   </div>
@@ -1284,7 +1278,7 @@ export default function QualificationEstimator({
           )}
 
           {/* Non-Binding Regulatory Disclaimer */}
-          <div className="p-4 rounded-xl bg-black/50 border border-white/10 flex items-start gap-3 text-[11px] text-gray-400 leading-relaxed">
+          <div className="p-4 rounded-xl bg-black/50 border border-white/10 flex items-start gap-3 text-xs text-gray-400 leading-relaxed">
             <Info className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
             <div>
               <strong className="text-gray-200">Non-Binding Preliminary Assessment:</strong> This Qualification Estimator provides an educational preview of recommended programs from{" "}

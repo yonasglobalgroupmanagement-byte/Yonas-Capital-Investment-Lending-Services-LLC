@@ -222,7 +222,7 @@ export function buildMailtoHref(input: MailtoSummaryInput): string {
     "",
     "---",
     "Sent via Yonas Capital Investment & Lending Services LLC",
-    "Yonas M. AyAlew, NMLS #2643979 | NEXA Lending LLC, NMLS #1660690"
+    "Yonas Ayalew Mengistu, NMLS #2643979 | NEXA Lending LLC, NMLS #1660690"
   );
 
   const body = lines.join("\n");

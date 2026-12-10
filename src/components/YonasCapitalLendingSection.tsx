@@ -39,7 +39,9 @@ import {
   Download,
   Loader2,
   FileDown,
-  Calculator
+  Calculator,
+  Phone,
+  Plus
 } from "lucide-react";
 import { generateCompliancePdf } from "../utils/generateCompliancePdf";
 import { 
@@ -67,7 +69,7 @@ import EligibilityCalculator from "./EligibilityCalculator";
 import CompareLoanPrograms, { ALL_COMPARABLE_LOAN_PROGRAMS } from "./CompareLoanPrograms";
 import YonasLendingAdvisorChat from "./YonasLendingAdvisorChat";
 import AmortizationSchedulePreview from "./AmortizationSchedulePreview";
-import { ContactContext } from "../utils/contactRouting";
+import { ContactContext, YONAS_PHONE_DISPLAY, YONAS_TEL_HREF } from "../utils/contactRouting";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import heroTwilightEstate from "../assets/images/hero_twilight_estate_1796864693725.jpg";
 import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
@@ -495,7 +497,7 @@ export interface ComplianceBadgeItem {
   };
 }
 
-const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
+export const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
   {
     id: "safe-act",
     codeName: "SAFE_ACT",
@@ -780,9 +782,9 @@ export default function YonasCapitalLendingSection({
   const getCurrentCreditRangeLabel = (): string => {
     if (estNoFicoMode) return "No FICO / Alternative Credit";
     if (estCreditScore >= 740) return "740+ (Excellent)";
-    if (estCreditScore >= 680) return "680–739 (Good)";
-    if (estCreditScore >= 620) return "620–679 (Fair)";
-    if (estCreditScore >= 580) return "580–619 (Flexible)";
+    if (estCreditScore >= 680) return "680 to 739 (Good)";
+    if (estCreditScore >= 620) return "620 to 679 (Fair)";
+    if (estCreditScore >= 580) return "580 to 619 (Flexible)";
     return "Below 580";
   };
 
@@ -819,2460 +821,410 @@ export default function YonasCapitalLendingSection({
     }
   };
 
+  // Page composition state (Hallmark redesign)
+  const [programFamily, setProgramFamily] = useState<"01" | "03" | "05" | "07">("01");
+  const [compareView, setCompareView] = useState<"compare" | "ask">("compare");
+  const [calculatorView, setCalculatorView] = useState<"fit" | "qualify" | "payment">("fit");
+
+  const PROGRAM_FAMILIES: { code: "01" | "03" | "05" | "07"; label: string }[] = [
+    { code: "01", label: "Home loans" },
+    { code: "03", label: "Build and renovate" },
+    { code: "05", label: "Investment and business" },
+    { code: "07", label: "Flexible qualification" }
+  ];
+  const familyPrograms = ALL_COMPARABLE_LOAN_PROGRAMS.filter((p) => p.categoryCode === programFamily);
+  const goToTool = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <section 
-      id="yonas-capital-lending" 
-      className="relative min-h-screen pb-24 px-4 sm:px-6 lg:px-8 bg-[#040813] text-white overflow-hidden"
-    >
-      {/* Atmospheric Twilight Architectural Hero Backdrop */}
-      <div className="absolute inset-x-0 top-0 h-[980px] pointer-events-none overflow-hidden">
+    <>
+      {/* HERO, Ledge: the twilight house as the field, the head resting at its base */}
+      <section
+        id="yonas-capital-lending"
+        aria-labelledby="hero-heading"
+        className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden"
+      >
         <img
           src={heroTwilightEstate}
-          alt="Twilight view of modern luxury residential homes"
+          alt="A two-storey family home lit from inside at dusk"
+          fetchPriority="high"
           decoding="async"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-35 scale-[1.02]"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040813]/80 via-[#040813]/72 to-[#040813]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040813]/85 via-transparent to-[#040813]/85" />
-      </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-paper via-paper/80 to-paper/10" />
 
-      {/* Subtle ambient glow accents */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-gold-550/10 via-amber-900/5 to-transparent blur-[140px] rounded-full" />
-        <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-navy-700/20 blur-[120px] rounded-full" />
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10 space-y-24 pt-12 sm:pt-16">
-
-        {/* ========================================================= */}
-        {/* HERO HEADER & OFFICIAL BRAND SHOWCASE */}
-        {/* ========================================================= */}
-        <div className="text-center max-w-5xl mx-auto space-y-7">
-          {/* Clean Unboxed Licensure Metadata Line */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono tracking-wider text-gold-300">
-            <span className="font-semibold text-white uppercase tracking-[0.14em]">
-              LICENSED EXECUTIVE MORTGAGE LENDING OFFICER &amp; FINANCIER
-            </span>
-            <span className="text-gold-400/70" aria-hidden="true">·</span>
-            <span className="font-mono font-semibold text-gold-300 tracking-widest tabular-nums">
-              NMLS ID: 2643979
-            </span>
-            <span className="text-gold-400/70 hidden sm:inline" aria-hidden="true">·</span>
-            <span className="text-gray-200 font-sans hidden sm:inline">
-              Powered by NEXA Lending
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
-            Yonas Capital Investment &amp;{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-300 to-gold-500">
-              Lending Services LLC
-            </span>
-          </h1>
-
-          {/* Clean Unboxed Capabilities Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-gray-200">
-            <span className="text-gold-200 font-medium">Smart Loan Structuring</span>
-            <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span>Borrower Readiness</span>
-            <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span>Financial Planning</span>
-            <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span>Lending Guidance</span>
-            <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span className="text-gold-300 font-medium">Wholesale Rate Negotiation</span>
-          </div>
-
-          {/* Signature Uploaded Brand Banner Showcase */}
-          <div className="relative rounded-2xl overflow-hidden border border-gold-400/35 bg-[#061126] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] max-w-5xl mx-auto">
-            <div className="aspect-[16/9] w-full relative overflow-hidden bg-gradient-to-br from-[#07142B] via-[#040B1A] to-[#0B1B36]">
-              <img
-                src={UPLOADED_BRAND_BANNER_URL}
-                alt="Yonas Capital Lending Powered by NEXA Lending — Home, Refinance, HELOC, HELOAN, DSCR, Investment, Commercial, and SBA Business Loans"
-                fetchPriority="high"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 ring-1 ring-inset ring-gold-300/20 pointer-events-none rounded-2xl" />
-            </div>
-          </div>
-
-          {/* Master Wholesale Advantage Headline */}
-          <div className="p-5 sm:p-8 rounded-2xl bg-[#071226]/90 border border-gold-400/30 text-center shadow-2xl space-y-3 max-w-4xl mx-auto">
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono text-gold-300 tracking-wider uppercase">
-              <span className="font-semibold">300+ Wholesale Lenders</span>
-              <span className="text-gold-400/50" aria-hidden="true">·</span>
-              <span>Yonas Global Lending and Capital Management</span>
-              <span className="text-gold-400/50" aria-hidden="true">·</span>
-              <span>All Loan Options</span>
-            </div>
-            <div className="text-lg sm:text-xl md:text-2xl font-serif font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-100 to-gold-400 [text-wrap:balance]">
-              We Are Able to Negotiate Rates With Our Multiple Banking Partners
-            </div>
-            <p className="text-xs sm:text-sm text-gray-200 font-sans max-w-3xl mx-auto leading-relaxed">
-              An independent licensed Mortgage Loan Originator (MLO)—operating as a mortgage broker through an independent brokerage—works with multiple wholesale lenders rather than a single bank to find, compare, and structure competitive financing.
-            </p>
-          </div>
-
-          {/* Master Tagline & Plain-English Value Proposition */}
-          <div className="max-w-3xl mx-auto space-y-3 pt-1">
-            <p className="text-lg sm:text-xl text-gray-100 font-light leading-relaxed [text-wrap:balance]">
-              Bring clarity to your next financing move. Buying a home, growing a business, or purchasing an investment property starts with a clear plan.
-            </p>
-            <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl mx-auto">
-              We help homebuyers, business owners, and real estate investors secure financing and put their money to work wisely—organizing your financial details, clarifying what you need, and tailoring the right loan with our lending partners.
-            </p>
-          </div>
-
-          {/* Primary Decision Actions (Centered & Balanced 3-Button Row) */}
-          <div className="space-y-3 pt-2">
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 max-w-3xl mx-auto">
-              <button
-                type="button"
-                onClick={() =>
-                  handleCta("Get Pre-Approved - Start in Minutes", {
-                    mode: "preapproval",
-                    goal: "buy"
-                  })
-                }
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-sm tracking-wide hover:from-gold-200 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/30 sm:whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-gold-200/60"
-              >
-                <span>Get Pre-Approved - Start in Minutes</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleCta("Applying for Financing — Home, Investment & Business Loans")}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-[#0D1C3A] hover:bg-[#13264D] text-gold-200 border border-gold-400/50 font-semibold text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Apply for Financing</span>
-                <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleCta("Schedule Readiness Consultation")}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-lg bg-[#0A1730] hover:bg-[#102246] text-white border border-white/15 hover:border-gold-400/35 font-medium text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Schedule Readiness Consultation</span>
-                <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
-              </button>
-            </div>
-
-            <p className="text-xs text-gray-300 text-center">
-              Starting takes minutes. Final pre-approval requires a credit review and documentation.
-            </p>
-          </div>
-
-          {/* Clean Quick-Jump Interactive Tool Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-white/10 max-w-4xl mx-auto">
-            <a
-              href="#yonas-all-loan-categories"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              All Loan Categories
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#lending-advisor-chat"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              Loan Options Advisor
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#compare-loan-programs"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 tabular-nums"
-            >
-              Compare Programs ({compareProgramIds.length})
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#qualification-estimator"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              Qualification Estimator
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#eligibility-calculator"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              Program Fit Estimator
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#amortization-schedule-preview"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              Amortization Preview
-            </a>
-            <span className="text-white/15" aria-hidden="true">·</span>
-            <a
-              href="#compliance-regulatory-section"
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gold-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-            >
-              SAFE · TILA · RESPA · ECOA
-            </a>
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* ALL LOAN CATEGORIES & 300+ LENDERS FULL PROGRAM CATALOG */}
-        {/* ========================================================= */}
-        <YonasLoanProgramsCatalog
-          onAction={handleCta}
-          selectedCompareIds={compareProgramIds}
-          onToggleCompare={handleToggleCompareProgram}
-        />
-
-        {/* ========================================================= */}
-        {/* MULTI-TURN LENDING OPTIONS ADVISOR CHAT (NEEDS & GOALS) */}
-        {/* ========================================================= */}
-        <YonasLendingAdvisorChat
-          selectedCompareIds={compareProgramIds}
-          onToggleCompare={handleToggleCompareProgram}
-          onSetCompareIds={setCompareProgramIds}
-          onAction={handleCta}
-        />
-
-        {/* ========================================================= */}
-        {/* SIDE-BY-SIDE LOAN PROGRAM COMPARISON MATRIX */}
-        {/* ========================================================= */}
-        <CompareLoanPrograms
-          selectedIds={compareProgramIds}
-          onToggleProgram={handleToggleCompareProgram}
-          onSetSelectedIds={setCompareProgramIds}
-          onAction={handleCta}
-        />
-
-        {/* ========================================================= */}
-        {/* INTERACTIVE LOAN QUALIFICATION ESTIMATOR TOOL */}
-        {/* ========================================================= */}
-        <QualificationEstimator
-          onAction={handleCta}
-          selectedCompareIds={compareProgramIds}
-          onToggleCompare={handleToggleCompareProgram}
-          onSetCompareIds={setCompareProgramIds}
-          creditScore={estCreditScore}
-          onCreditScoreChange={setEstCreditScore}
-          noFicoMode={estNoFicoMode}
-          onNoFicoModeChange={setEstNoFicoMode}
-          propertyType={estPropertyType}
-          onPropertyTypeChange={setEstPropertyType}
-          loanAmount={estLoanAmount}
-          onLoanAmountChange={setEstLoanAmount}
-          borrowerProfile={estBorrowerProfile}
-          onBorrowerProfileChange={setEstBorrowerProfile}
-        />
-
-        {/* ========================================================= */}
-        {/* AUTOMATED ELIGIBILITY CALCULATOR & APPROVAL PROBABILITY */}
-        {/* ========================================================= */}
-        <EligibilityCalculator
-          creditScore={estCreditScore}
-          onCreditScoreChange={setEstCreditScore}
-          noFicoMode={estNoFicoMode}
-          onNoFicoModeChange={setEstNoFicoMode}
-          propertyType={estPropertyType}
-          onPropertyTypeChange={setEstPropertyType}
-          loanAmount={estLoanAmount}
-          onLoanAmountChange={setEstLoanAmount}
-          borrowerProfile={estBorrowerProfile}
-          onAction={handleCta}
-          selectedCompareIds={compareProgramIds}
-          onToggleCompare={handleToggleCompareProgram}
-          onSetCompareIds={setCompareProgramIds}
-        />
-
-        {/* ========================================================= */}
-        {/* INTERACTIVE AMORTIZATION SCHEDULE & CASH FLOW PREVIEW */}
-        {/* ========================================================= */}
-        <AmortizationSchedulePreview
-          loanAmount={estLoanAmount}
-          onLoanAmountChange={setEstLoanAmount}
-          creditScore={estCreditScore}
-          noFicoMode={estNoFicoMode}
-          onAction={handleCta}
-        />
-
-        {/* ========================================================= */}
-        {/* NEW FEATURE: SUCCESS METRICS COMPONENT WITH DYNAMIC CHARTS */}
-        {/* ========================================================= */}
-        <div className="rounded-2xl bg-gradient-to-b from-[#091024] to-[#050A17] border border-gold-400/25 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden">
-          {/* Subtle top indicator */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-gold-400 uppercase tracking-widest mb-1.5">
-                <Activity className="w-3.5 h-3.5 text-gold-400 animate-pulse" />
-                <span>Empirical Benchmarks &amp; Performance Metrics</span>
+        <div className="container pb-[var(--space-3xl)] pt-[var(--space-4xl)]">
+          <div className="grid grid-cols-1 items-end gap-[var(--space-xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+            <div className="lg:col-span-7">
+              <h1 id="hero-heading" className="text-ink">
+                Your loan, shopped across 300+ lenders.
+              </h1>
+              <p className="lead mt-[var(--space-lg)] text-ink-2">
+                Home, investment and business loans, compared for you by a licensed broker.
+              </p>
+              <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-[var(--space-sm)]">
+                <button
+                  type="button"
+                  onClick={() => handleCta("Get Pre-Approved - Start in Minutes", { mode: "preapproval", goal: "buy" })}
+                  className="btn btn-primary"
+                >
+                  Get pre-approved
+                </button>
+                <a href={YONAS_TEL_HREF} className="btn btn-quiet">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call {YONAS_PHONE_DISPLAY}
+                </a>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif text-white">
-                Capital Coordination Success Metrics
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-xl">
-                Quantified impact of structured borrower readiness, disciplined documentation preparation, and pre-underwriting coordination compared to standard unstructured borrowing.
+              <p className="mt-[var(--space-md)] text-sm text-muted">
+                Starting takes minutes. Final pre-approval requires a credit review and documentation.
               </p>
             </div>
 
-            {/* Metric Switcher Tabs */}
-            <div className="flex items-center gap-1.5 p-1 rounded-lg bg-black/40 border border-white/10">
-              <button
-                onClick={() => setActiveMetricTab("approvalTime")}
-                className={`px-3 py-1.5 rounded text-xs font-mono transition-all cursor-pointer ${
-                  activeMetricTab === "approvalTime"
-                    ? "bg-gold-500 text-navy-950 font-semibold shadow"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Approval Velocity
-              </button>
-              <button
-                onClick={() => setActiveMetricTab("completionRate")}
-                className={`px-3 py-1.5 rounded text-xs font-mono transition-all cursor-pointer ${
-                  activeMetricTab === "completionRate"
-                    ? "bg-gold-500 text-navy-950 font-semibold shadow"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Package Completion
-              </button>
-              <button
-                onClick={() => setActiveMetricTab("satisfaction")}
-                className={`px-3 py-1.5 rounded text-xs font-mono transition-all cursor-pointer ${
-                  activeMetricTab === "satisfaction"
-                    ? "bg-gold-500 text-navy-950 font-semibold shadow"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                Client Satisfaction
-              </button>
-            </div>
-          </div>
-
-          {/* 3 Key Metric Hero Cards with Hover CSS Animations */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 pb-8">
-            {/* Card 1: Average Loan Approval Time */}
-            <div 
-              onClick={() => setActiveMetricTab("approvalTime")}
-              className={`p-5 rounded-xl border transition-all cursor-pointer step-shimmer-card step-card-hover-feedback interactive-card-hover group ${
-                activeMetricTab === "approvalTime"
-                  ? "bg-gradient-to-b from-gold-500/20 via-[#0a122e] to-black border-gold-400 shadow-xl shadow-gold-900/30 ring-2 ring-gold-400/30 is-step-active"
-                  : "bg-white/[0.02] border-white/10 hover:border-gold-400/50 hover:bg-white/[0.04]"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 group-hover:text-gold-300 transition-colors">
-                  Key Metric 01
-                </span>
-                <div className="w-8 h-8 rounded-lg bg-gold-400/10 flex items-center justify-center border border-gold-400/20 group-hover:border-gold-400/50 transition-colors">
-                  <Clock className="w-4 h-4 text-gold-400 interactive-icon-bounce" />
-                </div>
-              </div>
-              <div className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors">Average Loan Approval Time</div>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl sm:text-4xl font-serif font-bold text-white group-hover:text-gold-200 transition-colors">14.2</span>
-                <span className="text-sm font-mono text-gold-300 font-semibold">Days</span>
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-xs text-emerald-400 font-medium">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>-73% turnaround time vs 52.6d industry avg</span>
-              </div>
-              <div className="mt-2 text-[11px] text-gray-400 leading-relaxed font-light">
-                Streamlined by standardized documentation and pre-underwritten debt schedules.
-              </div>
-            </div>
-
-            {/* Card 2: Readiness Package Completion Rate */}
-            <div 
-              onClick={() => setActiveMetricTab("completionRate")}
-              className={`p-5 rounded-xl border transition-all cursor-pointer step-shimmer-card step-card-hover-feedback interactive-card-hover group ${
-                activeMetricTab === "completionRate"
-                  ? "bg-gradient-to-b from-emerald-500/20 via-[#0a122e] to-black border-emerald-400 shadow-xl shadow-emerald-900/30 ring-2 ring-emerald-400/30 is-step-active"
-                  : "bg-white/[0.02] border-white/10 hover:border-emerald-400/50 hover:bg-white/[0.04]"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 group-hover:text-emerald-300 transition-colors">
-                  Key Metric 02
-                </span>
-                <div className="w-8 h-8 rounded-lg bg-emerald-400/10 flex items-center justify-center border border-emerald-400/20 group-hover:border-emerald-400/50 transition-colors">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 interactive-icon-bounce" />
-                </div>
-              </div>
-              <div className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors">Readiness Package Completion Rate</div>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl sm:text-4xl font-serif font-bold text-white group-hover:text-emerald-200 transition-colors">98.4%</span>
-                <span className="text-sm font-mono text-emerald-300 font-semibold">First-Pass</span>
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-xs text-emerald-400 font-medium">
-                <Award className="w-3.5 h-3.5" />
-                <span>+37.2% vs 61.2% unassisted submission baseline</span>
-              </div>
-              <div className="mt-2 text-[11px] text-gray-400 leading-relaxed font-light">
-                Audited package clearance before submission to credit committee or lenders.
-              </div>
-            </div>
-
-            {/* Card 3: Client Satisfaction Index */}
-            <div 
-              onClick={() => setActiveMetricTab("satisfaction")}
-              className={`p-5 rounded-xl border transition-all cursor-pointer step-shimmer-card step-card-hover-feedback interactive-card-hover group ${
-                activeMetricTab === "satisfaction"
-                  ? "bg-gradient-to-b from-amber-500/20 via-[#0a122e] to-black border-amber-400 shadow-xl shadow-amber-900/30 ring-2 ring-amber-400/30 is-step-active"
-                  : "bg-white/[0.02] border-white/10 hover:border-amber-400/50 hover:bg-white/[0.04]"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 group-hover:text-amber-300 transition-colors">
-                  Key Metric 03
-                </span>
-                <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center border border-amber-400/20 group-hover:border-amber-400/50 transition-colors">
-                  <Sparkles className="w-4 h-4 text-amber-400 interactive-icon-bounce" />
-                </div>
-              </div>
-              <div className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors">Client Satisfaction Index</div>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl sm:text-4xl font-serif font-bold text-white group-hover:text-amber-200 transition-colors">4.97</span>
-                <span className="text-sm font-mono text-amber-300 font-semibold">/ 5.0 (99.2%)</span>
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-xs text-amber-400 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>98 verified clients</span>
-              </div>
-              <div className="mt-2 text-[11px] text-gray-400 leading-relaxed font-light">
-                Measured across borrower clarity, transparent cost analysis, and coordination ease.
-              </div>
-            </div>
-          </div>
-
-          {/* DYNAMIC CHART VISUALIZATION CONTAINER */}
-          <div className="p-5 sm:p-6 rounded-xl bg-black/40 border border-white/10">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <dl className="grid grid-cols-1 gap-[var(--space-sm)] sm:grid-cols-3 sm:gap-[var(--space-md)] border-t border-rule pt-[var(--space-md)] text-sm lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-[var(--space-lg)] lg:pt-0">
               <div>
-                <h3 className="text-lg font-serif text-white flex items-center gap-2">
-                  {activeMetricTab === "approvalTime" && "Dynamic Underwriting Turnaround Velocity (Days to Term Sheet)"}
-                  {activeMetricTab === "completionRate" && "Readiness Package Completion Rate by Due Diligence Stage"}
-                  {activeMetricTab === "satisfaction" && "Audited Client Satisfaction & Intake Volume Index"}
-                </h3>
-                <p className="text-xs text-gray-400">
-                  {activeMetricTab === "approvalTime" && "Comparison between Yonas Capital structured packages and standard unassisted broker applications."}
-                  {activeMetricTab === "completionRate" && "First-pass clearance rate across the 5 core underwriting documentation requirements."}
-                  {activeMetricTab === "satisfaction" && "Rolling quarterly client sentiment scores and verified consultation volumes."}
-                </p>
+                <dt className="text-muted">Licensed in</dt>
+                <dd className="text-ink">South Carolina</dd>
               </div>
-
-              {/* Time Horizon Filter */}
-              <div className="flex items-center gap-1 text-xs font-mono">
-                <span className="text-gray-400 mr-2">Horizon:</span>
-                <button
-                  onClick={() => setMetricsHorizon("t12m")}
-                  className={`px-2.5 py-1 rounded cursor-pointer ${
-                    metricsHorizon === "t12m" ? "bg-white/15 text-white font-medium" : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  Trailing 12M
-                </button>
-                <button
-                  onClick={() => setMetricsHorizon("quarterly")}
-                  className={`px-2.5 py-1 rounded cursor-pointer ${
-                    metricsHorizon === "quarterly" ? "bg-white/15 text-white font-medium" : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  Quarterly Run-Rate
-                </button>
+              <div>
+                <dt className="text-muted">Loan originator</dt>
+                <dd className="text-ink">Yonas Ayalew Mengistu, NMLS #2643979</dd>
               </div>
-            </div>
-
-            {/* Dynamic Animated Chart Display */}
-            <div
-              className="h-[310px] min-h-[280px] sm:h-[340px] w-full min-w-[240px]"
-              key={`chart-container-${activeMetricTab}-${metricsHorizon}`}
-            >
-              <ResponsiveContainer width="100%" height={310} minWidth={200}>
-                {activeMetricTab === "approvalTime" ? (
-                  <AreaChart 
-                    data={APPROVAL_TIME_DATA} 
-                    margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id={areaGradientId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#E5B842" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#E5B842" stopOpacity={0.0} />
-                      </linearGradient>
-                      <linearGradient id="industryGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#64748B" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#64748B" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="period" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                    <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} unit="d" domain={[0, 65]} />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: "#060B18", borderColor: "#D4AF37", borderRadius: "8px", fontSize: "12px" }}
-                      formatter={(value: any, name: any) => {
-                        const v = Number(value);
-                        if (name === "yonasPrepared") return [`${v.toFixed(1)} Days`, "Yonas Capital Prepared"];
-                        if (name === "industryAvg") return [`${v.toFixed(1)} Days`, "Standard Industry Avg"];
-                        return [value, name];
-                      }}
-                    />
-                    <Legend 
-                      verticalAlign="top" 
-                      height={36} 
-                      formatter={(value) => {
-                        if (value === "yonasPrepared") return "Yonas Capital Prepared Package (Days)";
-                        if (value === "industryAvg") return "Standard Industry Avg (Days)";
-                        return value;
-                      }}
-                    />
-                    <Area 
-                      type="monotone" 
-                      dataKey="industryAvg" 
-                      stroke="#64748B" 
-                      strokeDasharray="4 4"
-                      strokeWidth={2} 
-                      fill="url(#industryGrad)" 
-                      name="industryAvg"
-                      isAnimationActive={true}
-                      animationDuration={1300}
-                      animationEasing="ease-out"
-                    />
-                    <Area 
-                      type="monotone" 
-                      dataKey="yonasPrepared" 
-                      stroke="#E5B842" 
-                      strokeWidth={3} 
-                      fill={`url(#${areaGradientId})`} 
-                      name="yonasPrepared"
-                      isAnimationActive={true}
-                      animationDuration={1700}
-                      animationEasing="ease-out"
-                    />
-                  </AreaChart>
-                ) : activeMetricTab === "completionRate" ? (
-                  <BarChart 
-                    data={PACKAGE_COMPLETION_DATA} 
-                    margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id={barGradientId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#E5B842" stopOpacity={1} />
-                        <stop offset="100%" stopColor="#B38622" stopOpacity={0.7} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="stage" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                    <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} unit="%" domain={[0, 100]} />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: "#060B18", borderColor: "#10B981", borderRadius: "8px", fontSize: "12px" }}
-                      formatter={(value: any, name: any) => {
-                        const v = Number(value);
-                        if (name === "yonasPrepared") return [`${v.toFixed(1)}%`, "Yonas Capital Package"];
-                        if (name === "unstructuredBroker") return [`${v.toFixed(1)}%`, "Unassisted Baseline"];
-                        return [value, name];
-                      }}
-                    />
-                    <Legend 
-                      verticalAlign="top" 
-                      height={36} 
-                      formatter={(value) => {
-                        if (value === "yonasPrepared") return "Yonas Readiness Clearance (%)";
-                        if (value === "unstructuredBroker") return "Unassisted Baseline Clearance (%)";
-                        return value;
-                      }}
-                    />
-                    <Bar 
-                      dataKey="unstructuredBroker" 
-                      fill="#334155" 
-                      radius={[4, 4, 0, 0]} 
-                      name="unstructuredBroker"
-                      isAnimationActive={true}
-                      animationDuration={1200}
-                      animationEasing="ease-out"
-                    />
-                    <Bar 
-                      dataKey="yonasPrepared" 
-                      fill={`url(#${barGradientId})`} 
-                      radius={[4, 4, 0, 0]} 
-                      name="yonasPrepared"
-                      isAnimationActive={true}
-                      animationDuration={1600}
-                      animationEasing="ease-out"
-                    />
-                  </BarChart>
-                ) : (
-                  <LineChart 
-                    data={SATISFACTION_INDEX_DATA} 
-                    margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
-                  >
-                    <defs>
-                      <linearGradient id={lineGradientId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                    <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} domain={[96, 100]} unit="%" />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: "#060B18", borderColor: "#E5B842", borderRadius: "8px", fontSize: "12px" }}
-                      formatter={(value: any, name: any) => {
-                        const v = Number(value);
-                        if (name === "score") return [`${v.toFixed(1)}%`, "Client Satisfaction Score"];
-                        return [value, name];
-                      }}
-                    />
-                    <Legend 
-                      verticalAlign="top" 
-                      height={36} 
-                      formatter={() => "Audited Borrower Satisfaction Index (%)"}
-                    />
-                    <Line 
-                      type="monotone" 
-                      dataKey="score" 
-                      stroke="#E5B842" 
-                      strokeWidth={3} 
-                      dot={{ r: 5, fill: "#E5B842", stroke: "#040813", strokeWidth: 2 }}
-                      activeDot={{ r: 7 }}
-                      isAnimationActive={true}
-                      animationDuration={1500}
-                      animationEasing="ease-out"
-                    />
-                  </LineChart>
-                )}
-              </ResponsiveContainer>
-            </div>
-
-            {/* Bottom summary bar */}
-            <div className="mt-4 pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400 font-mono">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <span>Audited Underwriting Records: Q4 2025 - Q3 2026</span>
+              <div>
+                <dt className="text-muted">Brokerage</dt>
+                <dd className="text-ink">NEXA Lending LLC, NMLS #1660690</dd>
               </div>
-              <div className="text-gray-200">
-                Quality-checked loan preparation backed by Yonas Global Group LLC
-              </div>
-            </div>
+            </dl>
           </div>
         </div>
+      </section>
 
-        {/* ========================================================= */}
-        {/* TURN YOUR FUNDING GOAL INTO A WELL-PREPARED REQUEST */}
-        {/* ========================================================= */}
-        <div className="space-y-8">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold">
-              Practical Methodology
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-serif text-white">
-              Turn your funding goal into a well-prepared request
+      {/* PROGRAMS, Index: every program, by family */}
+      <section id="yonas-all-loan-categories" aria-labelledby="programs-heading" className="section">
+        <div className="container">
+          <div className="head-block lg:grid-cols-12 lg:items-end lg:gap-[var(--gap-columns)]">
+            <h2 id="programs-heading" className="lg:col-span-6">
+              Twenty-eight ways to finance
             </h2>
-            <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
-              A financing request should explain what you need, how you plan to use the funds, and how repayment fits your financial situation. Yonas helps you bring those details together, identify documentation gaps, and understand the next steps. You gain a clearer picture of what is ready, what needs attention, and which questions to ask before moving forward.
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">
+              Pick a family to see who each program suits, the credit it asks for and the down payment.
             </p>
           </div>
 
-          {/* 3 Practical Highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <FileSpreadsheet className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-serif text-white">Better-Organized Documents</h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                Bring your income records, financial statements, and supporting paperwork into a clean, lender-ready package that underwriters can review right away.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <TrendingUp className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-serif text-white">Clearer Communication</h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                Clearly explain your goals, how you plan to use the funds, and how the monthly payment fits your budget—removing confusion before lender discussions begin.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-serif text-white">A Defined Next Step</h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                Know exactly what documentation is missing, how long underwriting will take, and which questions you should ask financing providers regarding fees, terms, and requirements.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* LICENSED EXECUTIVE MLO & WHOLESALE RATE NEGOTIATION HUB */}
-        {/* ========================================================= */}
-        <div id="mlo-wholesale-hub" className="rounded-2xl bg-[#071226] border border-gold-400/30 shadow-2xl relative overflow-hidden">
-          {/* Cinematic Private Banking Advisory Visual Banner */}
-          <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden border-b border-gold-400/20 bg-gradient-to-br from-[#08152E] to-[#040813]">
-            <img
-              src={executiveAdvisoryVault}
-              alt="Private mortgage and business lending advisory office overlooking twilight skyline"
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071226] via-[#071226]/70 to-[#040813]/45" />
-            <div className="absolute inset-0 p-5 sm:p-8 lg:p-10 flex flex-col justify-end">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-                <div className="flex items-start sm:items-center gap-4 max-w-3xl">
-                  <img
-                    src={UPLOADED_BRAND_CREST_URL}
-                    alt="Yonas Capital crest"
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border border-gold-400/60 shadow-xl shrink-0"
-                  />
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gold-300">
-                      <span className="font-semibold tabular-nums">NMLS ID: 2643979</span>
-                      <span className="text-gold-400/60" aria-hidden="true">·</span>
-                      <span>Executive Mortgage Lending Officer &amp; Financier</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-white leading-tight [text-wrap:balance]">
-                      Independent Mortgage Origination &amp;{" "}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-300 to-gold-500">
-                        Wholesale Rate Negotiation
-                      </span>
-                    </h2>
-                  </div>
-                </div>
-
-                {/* View Mode Toggle: Roles vs Comparison */}
-                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#040813]/85 backdrop-blur-md border border-white/10 shrink-0 self-start md:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => setMloViewMode("roles")}
-                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
-                      mloViewMode === "roles"
-                        ? "bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-semibold shadow-md"
-                        : "text-gray-300 hover:text-white"
-                    }`}
-                  >
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>5 Core Roles</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMloViewMode("comparison")}
-                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
-                      mloViewMode === "comparison"
-                        ? "bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-semibold shadow-md"
-                        : "text-gray-300 hover:text-white"
-                    }`}
-                  >
-                    <Scale className="w-3.5 h-3.5" />
-                    <span>Wholesale vs. Single Bank</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div role="tablist" aria-label="Program families" className="tabs mb-[var(--space-xl)]">
+            {PROGRAM_FAMILIES.map((family) => (
+              <button
+                key={family.code}
+                type="button"
+                role="tab"
+                aria-selected={programFamily === family.code}
+                onClick={() => setProgramFamily(family.code)}
+                className="tab"
+              >
+                {family.label}
+              </button>
+            ))}
           </div>
 
-          <div className="p-6 sm:p-8 lg:p-10 space-y-8 relative z-10">
-            {/* Wholesale Partner Summary Bar */}
-            <div className="p-4 sm:p-5 rounded-xl bg-[#040A18]/80 border border-gold-400/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
-                  <Network className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="font-semibold text-white block text-sm">
-                    Wholesale Lending Network Advantage
-                  </span>
-                  <span className="text-gray-300 leading-relaxed">
-                    Direct rate, point, and structure negotiation across 300+ wholesale banking partners rather than a single captive retail bank.
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-xs font-mono text-gold-300 shrink-0">
-                <span>Powered by NEXA Lending</span>
-                <span className="text-white/20" aria-hidden="true">·</span>
-                <span className="tabular-nums">NMLS #1660690</span>
-              </div>
+          <div role="tabpanel" className="border-t border-rule">
+            <div className="hidden grid-cols-12 gap-[var(--gap-columns)] py-[var(--space-sm)] text-sm text-muted lg:grid">
+              <span className="col-span-3">Program</span>
+              <span className="col-span-4">Best for</span>
+              <span className="col-span-2">Credit</span>
+              <span className="col-span-2">Down payment</span>
             </div>
-
-          {/* VIEW MODE 1: 5 CORE ROLES & RESPONSIBILITIES */}
-          {mloViewMode === "roles" && (
-            <div className="space-y-6 relative z-10">
-              {/* Role Selection Tabs */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                {MLO_ROLES.map((role, idx) => {
-                  const Icon = role.icon;
-                  const isSelected = selectedMloRole === idx;
-                  return (
-                    <button
-                      key={role.id}
-                      type="button"
-                      onClick={() => setSelectedMloRole(idx)}
-                      className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer relative group ${
-                        isSelected
-                          ? "bg-gradient-to-b from-gold-500/20 to-transparent border-gold-400 shadow-lg shadow-gold-950/40"
-                          : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className={`text-xl font-serif font-bold ${
-                          isSelected ? "text-gold-300" : "text-gray-500 group-hover:text-gray-400"
-                        }`}>
-                          {role.number}
-                        </span>
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center ${
-                          isSelected ? "bg-gold-500 text-navy-950" : "bg-white/5 text-gold-400/70"
-                        }`}>
-                          <Icon className="w-3.5 h-3.5" />
-                        </div>
-                      </div>
-                      <div className={`text-xs font-semibold leading-tight line-clamp-2 ${
-                        isSelected ? "text-white" : "text-gray-300"
-                      }`}>
-                        {role.title}
-                      </div>
-                      <div className="mt-2 text-[10px] font-mono text-gold-400/80 uppercase tracking-wider">
-                        {role.badge}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Selected Role Detailed Drilldown Card */}
-              {(() => {
-                const currentRole = MLO_ROLES[selectedMloRole];
-                const Icon = currentRole.icon;
+            <ul>
+              {familyPrograms.map((program) => {
+                const isComparing = compareProgramIds.includes(program.id);
                 return (
-                  <motion.div
-                    key={currentRole.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 sm:p-8 rounded-2xl bg-black/60 border border-gold-400/40 relative overflow-hidden shadow-2xl"
+                  <li
+                    key={program.id}
+                    className="grid grid-cols-1 gap-[var(--space-xs)] border-t border-rule py-[var(--space-lg)] lg:grid-cols-12 lg:items-center lg:gap-[var(--gap-columns)]"
                   >
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
-                      <div className="flex items-start sm:items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-navy-950 font-bold shadow-lg shadow-gold-500/20 shrink-0">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono font-bold text-gold-400 uppercase tracking-wider">
-                              Role &amp; Responsibility {currentRole.number} of 05
-                            </span>
-                            <span className="text-gray-500">•</span>
-                            <span className="text-[11px] font-mono text-gray-300">
-                              NMLS Verified Standard
-                            </span>
-                          </div>
-                          <h3 className="text-xl sm:text-2xl font-serif text-white font-medium mt-0.5">
-                            {currentRole.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <span className="px-3 py-1 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 font-mono text-xs uppercase tracking-wider self-start md:self-center">
-                        {currentRole.badge}
-                      </span>
+                    <h3 className="text-ink lg:col-span-3">{program.name}</h3>
+                    <p className="text-ink-2 lg:col-span-4">{program.bestFor}</p>
+                    <p className="tabular-nums text-ink-2 lg:col-span-2">
+                      <span className="text-muted lg:hidden">Credit: </span>
+                      {program.minCreditScore}
+                    </p>
+                    <p className="tabular-nums text-ink-2 lg:col-span-2">
+                      <span className="text-muted lg:hidden">Down payment: </span>
+                      {program.downPaymentLtv}
+                    </p>
+                    <div className="flex gap-[var(--space-xs)] lg:col-span-1 lg:justify-end">
+                      <button
+                        type="button"
+                        aria-pressed={isComparing}
+                        aria-label={`${isComparing ? "Remove" : "Add"} ${program.name} ${isComparing ? "from" : "to"} the comparison`}
+                        onClick={() => handleToggleCompareProgram(program.id)}
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-card)] border transition-[color,background-color,border-color] ${
+                          isComparing
+                            ? "border-accent bg-accent text-accent-ink"
+                            : "border-rule text-ink hover:border-accent"
+                        }`}
+                      >
+                        {isComparing ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
+                      </button>
                     </div>
-
-                    <div className="mt-6 space-y-6">
-                      <p className="text-sm text-gray-300 font-light leading-relaxed">
-                        {currentRole.description}
-                      </p>
-
-                      {/* Detailed Task Breakdowns */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {currentRole.responsibilities.map((resp, rIdx) => (
-                          <div 
-                            key={rIdx}
-                            className="p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-400/30 transition-all space-y-1.5"
-                          >
-                            <div className="flex items-center gap-2 text-gold-300 font-medium text-xs font-mono uppercase tracking-wide">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                              <span className="font-bold">{resp.task}</span>
-                            </div>
-                            <p className="text-xs text-gray-300 leading-relaxed font-light pl-5">
-                              {resp.detail}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Wholesale Advantage Highlight Box */}
-                      <div className="p-4 rounded-xl bg-gradient-to-r from-gold-950/40 via-black to-gold-950/40 border border-gold-400/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-gold-400 font-semibold block">
-                            Wholesale Execution Advantage
-                          </span>
-                          <p className="text-xs text-gray-200">
-                            {currentRole.wholesaleAdvantage}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCta(`Licensed MLO Role ${currentRole.number}: ${currentRole.title}`)}
-                          className="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs uppercase tracking-wider font-bold transition-all shrink-0 flex items-center gap-2 cursor-pointer shadow-md shadow-gold-500/20"
-                        >
-                          <span>Consult With Licensed MLO</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
+                  </li>
                 );
-              })()}
-            </div>
-          )}
-
-          {/* VIEW MODE 2: WHOLESALE VS CAPTIVE SINGLE-BANK COMPARISON */}
-          {mloViewMode === "comparison" && (
-            <div className="space-y-6 relative z-10">
-              <div className="p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-gray-300 leading-relaxed">
-                <span className="font-semibold text-white">Why work with an Independent Licensed MLO? </span>
-                A captive retail loan officer works directly for a single bank and can only offer that bank’s specific loan programs and preset rates. An independent licensed Mortgage Loan Originator (MLO) like Yonas (NMLS ID: 2643979) shops across multiple wholesale lenders, giving you access to wholesale pricing, diversified guidelines, and the leverage to negotiate rates and terms on your behalf.
-              </div>
-
-              {/* Comparison Table */}
-              <div className="overflow-x-auto rounded-xl border border-gold-400/30 bg-black/40">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-white/10 bg-white/[0.03]">
-                      <th className="p-4 font-mono uppercase text-gray-400 tracking-wider">Evaluation Dimension</th>
-                      <th className="p-4 font-mono uppercase text-gold-300 tracking-wider bg-gold-500/10 border-x border-gold-400/20">
-                        <div className="flex items-center gap-2">
-                          <BadgeCheck className="w-4 h-4 text-gold-400" />
-                          <span>Independent MLO (Yonas NMLS 2643979)</span>
-                        </div>
-                      </th>
-                      <th className="p-4 font-mono uppercase text-gray-400 tracking-wider">Captive Retail Bank Loan Officer</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5 font-light">
-                    {WHOLESALE_VS_CAPTIVE_COMPARISON.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                        <td className="p-4 font-medium text-white font-mono text-[11px]">
-                          {row.feature}
-                        </td>
-                        <td className="p-4 text-emerald-300 font-medium bg-gold-500/[0.04] border-x border-gold-400/20">
-                          <div className="flex items-center gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                            <span>{row.independentMlo}</span>
-                          </div>
-                          <span className="block mt-1 text-[10px] text-gold-400 font-mono">
-                            ★ {row.advantage}
-                          </span>
-                        </td>
-                        <td className="p-4 text-gray-400">
-                          <div className="flex items-center gap-2">
-                            <X className="w-3.5 h-3.5 text-rose-400/70 shrink-0" />
-                            <span>{row.captiveRetail}</span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Direct Negotiation CTA Banner */}
-              <div className="p-6 rounded-xl bg-gradient-to-r from-gold-950/50 via-navy-900 to-gold-950/50 border border-gold-400/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-                <div className="space-y-1">
-                  <span className="text-xs font-mono uppercase text-gold-400 font-bold tracking-widest block">
-                    Ready to compare wholesale rates?
-                  </span>
-                  <p className="text-sm text-gray-200">
-                    Connect with licensed Independent Mortgage Lending Officer Yonas (NMLS ID: 2643979) to shop loan programs and negotiate pricing across wholesale lenders.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleCta("Independent MLO Wholesale Rate Comparison (NMLS ID: 2643979)")}
-                  className="px-6 py-3 rounded-lg bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-bold font-mono text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold-500/20 shrink-0 flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Request Wholesale Rate Negotiation</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* HOW WE HELP: 4 CORE PILLARS WITH INTERACTIVE DRILLDOWN */}
-        {/* ========================================================= */}
-        <div className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold block mb-2">
-                Operational Support Framework
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-white">
-                How we help
-              </h2>
-            </div>
-            <span className="text-xs font-mono text-gray-400">
-              Select a pillar to inspect specific borrower preparation scope
-            </span>
+              })}
+            </ul>
           </div>
 
-          {/* Pillar Selector Tabs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {HOW_WE_HELP_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              const isActive = pillar.id === activePillar;
-
-              return (
-                <button
-                  key={pillar.id}
-                  onClick={() => setActivePillar(pillar.id)}
-                  className={`p-4 rounded-xl text-left border transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-navy-900 border-gold-400 shadow-lg shadow-gold-950/40"
-                      : "bg-white/[0.02] border-white/5 hover:border-white/15"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className={`w-8 h-8 rounded flex items-center justify-center ${
-                      isActive ? "bg-gold-500 text-navy-950" : "bg-white/5 text-gold-400"
-                    }`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">
-                      {pillar.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-semibold text-white leading-snug">
-                    {pillar.shortTitle}
-                  </h3>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Pillar Full Content Card */}
-          {(() => {
-            const current = HOW_WE_HELP_PILLARS.find(p => p.id === activePillar) || HOW_WE_HELP_PILLARS[0];
-            const Icon = current.icon;
-
-            return (
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#070D1E] via-[#050914] to-black border border-gold-400/30 shadow-xl"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                  <div className="lg:col-span-2 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-gold-400/10 text-gold-400 text-xs font-mono">
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{current.badge} • Core Scope</span>
-                    </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-serif text-white leading-snug">
-                      {current.title}
-                    </h3>
-
-                    <blockquote className="border-l-2 border-gold-400 pl-4 italic text-sm text-gold-200/90 font-sans">
-                      "{current.quote}"
-                    </blockquote>
-
-                    <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-light">
-                      {current.description}
-                    </p>
-
-                    <div className="space-y-3 pt-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-gray-400">
-                        Preparation Actions &amp; Deliverables
-                      </h4>
-                      <ul className="space-y-2">
-                        {current.bulletPoints.map((bp, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                            <span>{bp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Right side metric summary card */}
-                  <div className="p-6 rounded-xl bg-black/40 border border-white/10 flex flex-col justify-between space-y-6">
-                    <div className="space-y-4">
-                      <span className="text-[10px] font-mono tracking-widest text-gold-400 uppercase block">
-                        Underwriting Readiness Metric
-                      </span>
-                      <div>
-                        <div className="text-4xl font-serif font-bold text-white">
-                          {current.metricValue}
-                        </div>
-                        <div className="text-xs font-mono text-gray-400 mt-1">
-                          {current.metricLabel}
-                        </div>
-                      </div>
-
-                      <div className="p-3.5 rounded-lg bg-white/5 border border-white/5 space-y-2 text-xs text-gray-300">
-                        <div className="font-semibold text-white flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-gold-400" />
-                          <span>Standardized Coordination</span>
-                        </div>
-                        <p className="text-gray-300 text-xs leading-relaxed">
-                          Yonas Capital organizes your financial documents into the clear format mortgage underwriters and commercial lenders expect to see.
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleCta(`Readiness Consultation - ${current.shortTitle}`)}
-                      className="w-full py-3 min-h-[44px] rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <span>Inquire About {current.shortTitle}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })()}
-        </div>
-
-        {/* ========================================================= */}
-        {/* SUPPORT FOR DIFFERENT FINANCING GOALS */}
-        {/* ========================================================= */}
-        <div className="space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold">
-              Objective-Driven Coverage
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-serif text-white">
-              Support for your business and property goals
-            </h2>
-            <p className="text-sm sm:text-base text-gray-200">
-              Whether you are buying a home, expanding a business, building a project, or growing a rental portfolio, our loan preparation is tailored to your goal.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {GOAL_AREAS.map((goal) => {
-              const Icon = goal.icon;
-
-              return (
-                <div
-                  key={goal.id}
-                  className="rounded-2xl bg-[#071226] border border-white/10 hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between overflow-hidden group shadow-xl"
-                >
-                  <div>
-                    {/* Bespoke Twilight Architectural Photo Header */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0B1B38] to-[#040813]">
-                      <img
-                        src={goal.image}
-                        alt={goal.imageAlt}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#071226] via-[#071226]/35 to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono text-gold-200 tracking-wide">
-                          {goal.badge}
-                        </span>
-                        <div className="w-8 h-8 rounded-lg bg-[#040813]/80 backdrop-blur-sm border border-gold-400/35 flex items-center justify-center text-gold-300">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-6 space-y-4">
-                      <h3 className="text-xl font-serif font-semibold text-white group-hover:text-gold-200 transition-colors leading-snug">
-                        {goal.title}
-                      </h3>
-
-                      <p className="text-xs text-gray-300 leading-relaxed">
-                        {goal.lead}
-                      </p>
-
-                      <div className="pt-3 border-t border-white/10 space-y-2">
-                        <span className="text-[11px] font-medium text-gold-300 block">
-                          Included Preparation
-                        </span>
-                        <ul className="space-y-1.5">
-                          {goal.items.map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-xs text-gray-400 leading-relaxed">
-                              <span className="text-gold-400 mt-0.5" aria-hidden="true">·</span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="px-6 pb-6">
-                    <button
-                      type="button"
-                      onClick={() => handleCta(`Goal Inquiry - ${goal.title}`)}
-                      className="w-full py-2.5 px-4 rounded-lg bg-white/[0.04] hover:bg-gold-500 text-gold-200 hover:text-navy-950 border border-gold-400/30 hover:border-gold-400 text-xs font-semibold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Prepare Financing Package</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* INTERACTIVE FINANCING READINESS SIMULATOR */}
-        {/* ========================================================= */}
-        <div className="p-6 sm:p-8 lg:p-10 rounded-2xl bg-gradient-to-br from-[#060D1E] to-[#030610] border border-gold-400/20 space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold">
-              Interactive Assessment Tool
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif text-white">
-              Evaluate Your Financing Readiness Score
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
-              Test your financial presentation readiness before scheduling an underwriter discussion. See estimated turnaround velocity and package clearance.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Inputs Column */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Goal Category Selector */}
-              <div className="space-y-2">
-                <label className="text-xs font-mono uppercase text-gray-300 block">
-                  Financing Objective
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[
-                    { id: "business", label: "Business Expansion" },
-                    { id: "commercial", label: "Commercial RE" },
-                    { id: "residential", label: "Residential / HELOC" },
-                    { id: "dscr", label: "DSCR Investment" }
-                  ].map((cat) => (
-                    <button
-                      key={cat.id}
-                      onClick={() => setSimGoal(cat.id)}
-                      className={`px-3 py-2 rounded text-xs font-mono text-center border transition-all cursor-pointer ${
-                        simGoal === cat.id
-                          ? "bg-gold-500 text-navy-950 font-semibold border-gold-400"
-                          : "bg-white/5 text-gray-300 border-white/5 hover:border-white/20"
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Loan Sizing Slider */}
-              <div className="space-y-2">
-                <div className="flex justify-between items-center text-xs font-mono">
-                  <span className="text-gray-300">Target Financing Amount</span>
-                  <span className="text-gold-400 font-bold">${simAmount.toLocaleString()}</span>
-                </div>
-                <input
-                  type="range"
-                  min={250000}
-                  max={15000000}
-                  step={250000}
-                  value={simAmount}
-                  onChange={(e) => setSimAmount(Number(e.target.value))}
-                  className="w-full accent-gold-400 cursor-pointer"
-                />
-                <div className="flex justify-between text-[10px] text-gray-400 font-mono">
-                  <span>$250,000</span>
-                  <span>$7,500,000</span>
-                  <span>$15,000,000+</span>
-                </div>
-              </div>
-
-              {/* Available Documentation Checklist */}
-              <div className="space-y-3">
-                <label className="text-xs font-mono uppercase text-gray-300 block">
-                  Current Document Availability
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/10 cursor-pointer text-xs">
-                    <input 
-                      type="checkbox" 
-                      checked={hasTaxReturns} 
-                      onChange={(e) => setHasTaxReturns(e.target.checked)}
-                      className="accent-gold-500 rounded"
-                    />
-                    <span className="text-gray-300">2-Year Tax Returns &amp; P&amp;L Statements</span>
-                  </label>
-
-                  <label className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/10 cursor-pointer text-xs">
-                    <input 
-                      type="checkbox" 
-                      checked={hasDebtSchedule} 
-                      onChange={(e) => setHasDebtSchedule(e.target.checked)}
-                      className="accent-gold-500 rounded"
-                    />
-                    <span className="text-gray-300">Schedule of Real Estate / Outstanding Debt</span>
-                  </label>
-
-                  <label className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/10 cursor-pointer text-xs">
-                    <input 
-                      type="checkbox" 
-                      checked={hasProForma} 
-                      onChange={(e) => setHasProForma(e.target.checked)}
-                      className="accent-gold-500 rounded"
-                    />
-                    <span className="text-gray-300">Projected Pro-Forma &amp; Use-of-Funds Memo</span>
-                  </label>
-
-                  <label className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/10 cursor-pointer text-xs">
-                    <input 
-                      type="checkbox" 
-                      checked={hasCollateralAudit} 
-                      onChange={(e) => setHasCollateralAudit(e.target.checked)}
-                      className="accent-gold-500 rounded"
-                    />
-                    <span className="text-gray-300">Collateral Valuation or Recent Appraisals</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            {/* Simulated Score Output */}
-            <div className="p-6 rounded-xl bg-black/60 border border-gold-400/30 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="text-[10px] font-mono tracking-widest text-gold-400 uppercase block">
-                  Simulated Readiness Score
-                </span>
-
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-serif font-bold text-white">{readinessScore}</span>
-                  <span className="text-sm font-mono text-gray-400">/ 100</span>
-                </div>
-
-                <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
-                  <div 
-                    className="bg-gradient-to-r from-amber-500 to-emerald-400 h-full rounded-full transition-all duration-500"
-                    style={{ width: `${readinessScore}%` }}
-                  />
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="flex justify-between text-gray-300">
-                    <span>Estimated Underwriting Turnaround:</span>
-                    <span className="font-mono text-gold-400">
-                      {readinessScore > 85 ? "12 - 16 Days" : readinessScore > 65 ? "18 - 25 Days" : "30+ Days"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-gray-300">
-                    <span>Readiness Package Status:</span>
-                    <span className={`font-mono ${readinessScore > 85 ? "text-emerald-400" : "text-amber-400"}`}>
-                      {readinessScore > 85 ? "High-Clearance Ready" : "Document Gaps Identified"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => handleCta(`Readiness Score: ${readinessScore}/100 - ${simGoal.toUpperCase()}`)}
-                className="w-full py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Request Custom Preparation Plan</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* THREE STEPS TO GET STARTED (PROGRESS INDICATOR & HOVER ANIMATIONS) */}
-        {/* ========================================================= */}
-        <div className="space-y-10" id="three-steps-to-get-started">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/10 border border-gold-400/20">
-              <Compass className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
-              Three Simple Steps to Get Started
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-serif text-white">
-              Three Steps to Get Started
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              A straightforward way to get started — Three defined stages from initial objective to an organized, underwriter-ready financing presentation. Hover over or click each step to trigger interactive step-by-step progress animations, milestone tracking, and immediate underwriting feedback.
-            </p>
-          </div>
-
-          {/* ========================================================= */}
-          {/* STEP-BY-STEP PROGRESS INDICATOR HUD */}
-          {/* ========================================================= */}
-          <div className="rounded-2xl bg-gradient-to-br from-[#060D1F] via-[#050A19] to-[#02050E] border border-gold-400/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden space-y-8 backdrop-blur-md">
-            
-            {/* Ambient dynamic glow positioned relative to active step */}
-            <div 
-              className="absolute -top-24 w-80 h-80 bg-gold-400/15 blur-[90px] rounded-full pointer-events-none transition-all duration-700 ease-out"
-              style={{
-                left: activeStep === 0 ? "16%" : activeStep === 1 ? "50%" : "84%",
-                transform: "translateX(-50%)"
-              }}
-            />
-
-            {/* Tracker Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0 shadow-lg shadow-gold-500/10">
-                  <Sparkles className="w-5 h-5 text-gold-400 animate-pulse" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono tracking-widest text-gold-400 uppercase font-semibold flex items-center gap-2">
-                    <span>Preparation Journey Tracker</span>
-                    {hoveredStepIndex !== null && (
-                      <span className="px-2 py-0.2 rounded bg-gold-400/20 text-gold-200 border border-gold-400/40 text-[9px] animate-pulse">
-                        Hover Feedback Active
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-base sm:text-lg font-serif text-white flex items-center gap-2">
-                    <span>{START_STEPS[activeStep].statusBadge}</span>
-                    <span className="text-xs font-mono text-gold-300 bg-gold-400/15 px-2.5 py-0.5 rounded border border-gold-400/30 font-bold">
-                      {START_STEPS[activeStep].completionPercentage}% Ready
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Status, Velocity, and Hover Interactive Mode Chips */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 text-xs font-mono text-gray-300">
-                  <Clock className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Velocity: <strong className="text-white font-medium">{START_STEPS[activeStep].timeline}</strong></span>
-                </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-400/10 border border-gold-400/30 text-xs font-mono text-gold-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span>Step {activeStep + 1} of 3 {hoveredStepIndex !== null ? "Previewed" : "Selected"}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Progress Rail with 3 Interactive Milestones */}
-            <div className="relative pt-6 pb-4 px-3 sm:px-8">
-              
-              {/* Progress Rail Track with Shimmer & Glow */}
-              <div className="relative h-3 sm:h-3.5 w-full bg-black/70 border border-white/15 rounded-full overflow-hidden shadow-inner p-0.5 step-rail-hover-glow">
-                <motion.div
-                  className={`h-full rounded-full relative transition-all duration-300 step-progress-bar-anim ${
-                    hoveredStepIndex !== null ? "step-beam-active shadow-[0_0_12px_rgba(226,205,149,0.9)]" : "bg-gradient-to-r from-amber-500 via-gold-400 to-emerald-400"
-                  }`}
-                  initial={false}
-                  animate={{
-                    width: activeStep === 0 ? "33.33%" : activeStep === 1 ? "66.66%" : "100%"
-                  }}
-                  transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                >
-                  {/* Glowing Leading Edge */}
-                  <div className="absolute right-0 top-0 bottom-0 w-4 bg-white blur-[2px] opacity-90" />
-                  <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#FFF]" />
-                </motion.div>
-              </div>
-
-              {/* 3 Milestone Circular Nodes with CSS Hover Animation */}
-              <div className="relative flex justify-between items-center -mt-4 sm:-mt-4.5">
-                {START_STEPS.map((step, idx) => {
-                  const Icon = step.icon;
-                  const isNodeActive = idx === activeStep;
-                  const isNodeCompleted = idx < activeStep || (activeStep === 2 && idx === 2);
-                  const isHovered = hoveredStepIndex === idx;
-
-                  return (
-                    <div 
-                      key={step.step}
-                      className="flex flex-col items-center group cursor-pointer relative"
-                      onClick={() => setSelectedStepIndex(idx)}
-                      onMouseEnter={() => setHoveredStepIndex(idx)}
-                      onMouseLeave={() => setHoveredStepIndex(null)}
-                    >
-                      {/* Floating Tooltip Bubble on Hover */}
-                      <AnimatePresence>
-                        {isHovered && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 8, scale: 0.9 }}
-                            animate={{ opacity: 1, y: -4, scale: 1 }}
-                            exit={{ opacity: 0, y: 8, scale: 0.9 }}
-                            transition={{ duration: 0.15 }}
-                            className="absolute -top-11 px-2.5 py-1 rounded bg-black/90 border border-gold-400/60 shadow-xl shadow-gold-500/20 text-[10px] font-mono text-gold-200 whitespace-nowrap z-30 pointer-events-none"
-                          >
-                            <span className="text-white font-semibold">Step {step.step}:</span> {step.phase} ({step.completionPercentage}%)
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-
-                      <div className="relative">
-                        {/* CSS Ripple Ring on Hover */}
-                        {(isHovered || isNodeActive) && (
-                          <span className="absolute -inset-2.5 rounded-full border-2 border-gold-400/70 step-ripple-anim pointer-events-none" />
-                        )}
-
-                        <motion.button
-                          type="button"
-                          whileHover={{ scale: 1.22 }}
-                          whileTap={{ scale: 0.92 }}
-                          className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-300 relative z-20 cursor-pointer step-node-hover-bounce ${
-                            isNodeActive
-                              ? "bg-gradient-to-br from-gold-300 via-gold-400 to-amber-500 text-navy-950 font-bold shadow-xl shadow-gold-500/40 ring-4 ring-gold-400/40 step-node-active-anim"
-                              : isNodeCompleted
-                              ? "bg-emerald-500/90 text-navy-950 font-bold shadow-lg shadow-emerald-500/25 border border-emerald-400 hover:ring-2 hover:ring-emerald-300"
-                              : "bg-[#0A1329] border border-white/20 text-gray-400 hover:border-gold-400 hover:text-white"
-                          }`}
-                        >
-                          {isNodeCompleted ? (
-                            <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
-                          ) : (
-                            <span className="text-xs sm:text-sm font-mono font-bold">
-                              {step.step}
-                            </span>
-                          )}
-                        </motion.button>
-                      </div>
-
-                      {/* Milestone Label */}
-                      <span className={`mt-2.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-center transition-colors duration-200 ${
-                        isNodeActive 
-                          ? "text-gold-300 font-bold drop-shadow-[0_0_8px_rgba(226,205,149,0.5)]" 
-                          : isNodeCompleted 
-                          ? "text-emerald-400 font-medium" 
-                          : "text-gray-400 group-hover:text-gold-200"
-                      }`}>
-                        {step.phase}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Dynamic Immediate Feedback & Clarifying HUD Box */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeStep}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="p-5 sm:p-6 rounded-xl bg-black/55 border border-gold-400/25 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center shadow-xl"
-              >
-                {/* Left: Step Overview & Clarifying Guidance */}
-                <div className="lg:col-span-2 space-y-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono uppercase text-gold-400 tracking-wider font-semibold">
-                      Step {START_STEPS[activeStep].step} Focus • {START_STEPS[activeStep].phase}
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-300">
-                      Est. Timeline: {START_STEPS[activeStep].timeline}
-                    </span>
-                    {hoveredStepIndex !== null && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-gold-400/20 text-gold-300 border border-gold-400/30">
-                        Interactive Hover Insight
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-serif text-white">
-                    {START_STEPS[activeStep].title}
-                  </h3>
-
-                  {/* Immediate Feedback Insight */}
-                  <div className="p-3.5 rounded-lg bg-gold-400/5 border border-gold-400/20 flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                    <p className="text-xs text-gold-200/95 leading-relaxed font-light">
-                      <strong className="text-gold-300 font-medium">Underwriting Impact: </strong>
-                      {START_STEPS[activeStep].clarityInsight}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right: Stage Deliverables List */}
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-                      Step {START_STEPS[activeStep].step} Deliverables
-                    </span>
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold">
-                      {START_STEPS[activeStep].completionPercentage}% Prepared
-                    </span>
-                  </div>
-                  <ul className="space-y-1.5">
-                    {START_STEPS[activeStep].deliverables.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-gray-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-          </div>
-
-          {/* ========================================================= */}
-          {/* 3 STEP CARDS WITH REAL-TIME HOVER CSS ANIMATIONS & FEEDBACK */}
-          {/* ========================================================= */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-            {START_STEPS.map((stepItem, idx) => {
-              const Icon = stepItem.icon;
-              const isHoveredOrActive = idx === activeStep;
-              const isCompleted = idx < activeStep;
-              const isHovered = hoveredStepIndex === idx;
-
-              return (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                  onMouseEnter={() => setHoveredStepIndex(idx)}
-                  onMouseLeave={() => setHoveredStepIndex(null)}
-                  onClick={() => setSelectedStepIndex(idx)}
-                  className={`p-6 sm:p-7 rounded-2xl transition-all duration-300 space-y-5 relative cursor-pointer flex flex-col justify-between step-shimmer-card step-card-hover-feedback ${
-                    isHoveredOrActive
-                      ? "bg-gradient-to-b from-[#0E1B40] via-[#09132E] to-[#040815] border-2 border-gold-400 shadow-2xl shadow-gold-500/25 ring-2 ring-gold-400/40 is-step-active"
-                      : "bg-white/[0.02] border border-white/10 hover:border-gold-400/50 hover:bg-white/[0.04] opacity-85 hover:opacity-100"
-                  }`}
-                >
-                  {/* Top CSS Animated Progress Indicator Bar for this Step Card */}
-                  <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div 
-                      className={`h-full rounded-full transition-all duration-500 ease-out ${
-                        isHoveredOrActive 
-                          ? "w-full step-beam-active shadow-[0_0_10px_rgba(226,205,149,0.8)]" 
-                          : isCompleted 
-                          ? "w-full bg-emerald-500" 
-                          : "w-0 bg-gold-400/30"
-                      }`}
-                    />
-                  </div>
-
-                  {/* Active step radial glow backdrop */}
-                  {isHoveredOrActive && (
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(234,179,8,0.15),transparent_70%)] rounded-2xl pointer-events-none" />
-                  )}
-
-                  <div className="space-y-4 relative z-10">
-                    {/* Step Card Header */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <span className={`text-3xl font-serif font-bold transition-colors ${
-                          isHoveredOrActive ? "text-gold-300 drop-shadow-[0_0_8px_rgba(226,205,149,0.4)]" : "text-gold-400/40"
-                        }`}>
-                          {stepItem.step}
-                        </span>
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
-                          isHoveredOrActive
-                            ? "bg-gold-500 text-navy-950 shadow-md shadow-gold-500/40 rotate-3 scale-110"
-                            : "bg-gold-400/10 text-gold-400 border border-gold-400/20"
-                        }`}>
-                          <Icon className="w-4 h-4" />
-                        </div>
-                      </div>
-
-                      {/* Status indicator tag */}
-                      <span className={`text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-wider transition-all ${
-                        isHoveredOrActive
-                          ? "bg-gold-400/25 text-gold-200 border border-gold-400/50 font-bold shadow-[0_0_10px_rgba(226,205,149,0.2)]"
-                          : isCompleted
-                          ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                          : "bg-white/5 text-gray-400 border border-white/5"
-                      }`}>
-                        {isHovered ? "Hovering" : isHoveredOrActive ? "Active Preview" : isCompleted ? "Stage Cleared" : `Step ${idx + 1}`}
-                      </span>
-                    </div>
-
-                    {/* Step Title & Core Value */}
-                    <div>
-                      <h3 className={`text-lg sm:text-xl font-serif leading-snug transition-colors ${
-                        isHoveredOrActive ? "text-white" : "text-gray-100"
-                      }`}>
-                        {stepItem.title}
-                      </h3>
-                      <p className="text-xs text-gold-300/90 font-medium mt-1">
-                        {stepItem.desc}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-gray-300 leading-relaxed font-light">
-                      {stepItem.detail}
-                    </p>
-
-                    {/* Stage Deliverables checklist within card */}
-                    <div className="pt-3 border-t border-white/10 space-y-2">
-                      <div className="flex items-center justify-between text-[10px] font-mono uppercase text-gray-400 tracking-wider">
-                        <span>Preparation Deliverables</span>
-                        <span className="text-gold-400 font-semibold">{stepItem.completionPercentage}%</span>
-                      </div>
-                      <ul className="space-y-1.5">
-                        {stepItem.deliverables.map((deliv, dIdx) => (
-                          <li key={dIdx} className="flex items-start gap-2 text-[11px] text-gray-300">
-                            <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 transition-colors ${
-                              isHoveredOrActive ? "text-emerald-400" : "text-gray-400"
-                            }`} />
-                            <span className={isHoveredOrActive ? "text-gray-200" : "text-gray-400"}>
-                              {deliv}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Step Action Trigger */}
-                  <div className="pt-2 relative z-10">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleCta(`Step ${stepItem.step}: ${stepItem.title}`);
-                      }}
-                      className={`w-full py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        isHoveredOrActive
-                          ? "bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold shadow-lg shadow-gold-500/25"
-                          : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10"
-                      }`}
-                    >
-                      <span>
-                        {idx === 0 
-                          ? "1. Share Objectives" 
-                          : idx === 1 
-                          ? "2. Start Preparation" 
-                          : "3. Launch Placement"}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* COMPLIANCE & REGULATORY BADGE LIST: SAFE ACT, TILA & RESPA */}
-        {/* ========================================================= */}
-        <div id="compliance-regulatory-section" className="rounded-3xl bg-gradient-to-b from-[#091124] via-[#050B17] to-[#02050D] border-2 border-gold-400/35 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden space-y-10">
-          
-          {/* Ambient Lighting & Sheen */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(226,205,149,0.04)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-          {/* Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8 relative z-10">
-            <div className="space-y-3 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full gold-glass-chip text-gold-300 text-xs font-mono uppercase tracking-widest font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Statutory Governance // Consumer Financial Protection</span>
-                </div>
-
-                {/* Real-time Compliance Monitoring Active Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-mono font-semibold shadow-[0_0_15px_rgba(16,185,129,0.25)] compliance-verified-chip">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 compliance-beacon-pulse"></span>
-                  </span>
-                  <span className="tracking-wider uppercase text-[11px] font-bold">VERIFIED</span>
-                  <span className="text-gray-300 text-[10px] hidden sm:inline">• Real-Time Compliance Monitoring Active</span>
-                </div>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl font-serif text-white leading-tight">
-                Compliance &amp; Regulatory Standards: <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-amber-200 to-gold-400">
-                  Commitment to the SAFE Act, TILA &amp; RESPA
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-                As a licensed Independent Mortgage Lending Officer (<strong className="text-white">NMLS ID: 2643979</strong>), Yonas operates in strict compliance with federal statutes and state supervisory authorities. We uphold full APR transparency, absolute anti-steering fiduciary discipline, and zero tolerance for settlement referral kickbacks.
-              </p>
-            </div>
-
-            {/* Action Bar: Download Compliance Report Button & Filter Switcher */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={handleDownloadReport}
-                disabled={isDownloadingReport}
-                className="px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2 cursor-pointer gold-glass-chip hover:border-gold-400 text-gold-300 hover:text-white shadow-lg hover:shadow-gold-500/20 active:scale-95 disabled:opacity-50 interactive-btn-glow"
-                title="Download simulated PDF of current compliance audit verification"
-              >
-                {isDownloadingReport ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-gold-400" />
-                    <span>Compiling PDF Report...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-3.5 h-3.5 text-gold-400" />
-                    <span>Download Compliance Report</span>
-                  </>
-                )}
-              </button>
-
-              {/* Filter / View Switcher */}
-              <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-black/60 border border-white/10 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setComplianceTab("all")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                    complianceTab === "all"
-                      ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
-                      : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  All 4 Standards
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setComplianceTab("statutory")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                    complianceTab === "statutory"
-                      ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
-                      : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  Statutory Mandates
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setComplianceTab("borrowerRights")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                    complianceTab === "borrowerRights"
-                      ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
-                      : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  Borrower Protections
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Visual Badge Cards Grid with Gold-Trimmed Glass-Panels */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 relative z-10">
-            {COMPLIANCE_BADGES.map((badge, idx) => {
-              const Icon = badge.icon;
-              const isSelected = selectedComplianceIdx === idx;
-
-              return (
-                <div
-                  key={badge.id}
-                  onClick={() => setSelectedComplianceIdx(idx)}
-                  className={`gold-glass-panel rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 step-shimmer-card step-card-hover-feedback interactive-card-hover ${
-                    isSelected
-                      ? "ring-2 ring-gold-400/80 shadow-[0_0_35px_rgba(217,163,60,0.25)] border-gold-400 is-step-active"
-                      : "hover:border-gold-400/60"
-                  }`}
-                >
-                  {/* Top Status & Gold Icon Row */}
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      {/* Gold-trimmed glass icon medallion */}
-                      <div className="gold-glass-icon-wrapper w-14 h-14 rounded-2xl flex items-center justify-center text-gold-300 shadow-xl group-hover:scale-105 transition-transform duration-300">
-                        <Icon className="w-7 h-7 text-gold-300 drop-shadow-[0_2px_8px_rgba(226,205,149,0.5)] interactive-icon-bounce" />
-                      </div>
-
-                      {/* Visual 'Verified' Status Badges with Pulse Animation */}
-                      <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider bg-emerald-950/80 text-emerald-300 border border-emerald-500/50 shadow-[0_0_12px_rgba(16,185,129,0.25)] compliance-verified-chip">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 compliance-beacon-pulse"></span>
-                          </span>
-                          <span className="text-emerald-200 uppercase">VERIFIED</span>
-                        </span>
-
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-semibold gold-glass-chip text-gold-300 border border-gold-400/30">
-                          {badge.statusBadge}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Badge Title & Statute Code */}
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono font-semibold tracking-wider text-gold-400/80 uppercase">
-                        {badge.badgeLabel}
-                      </div>
-                      <h3 className="text-xl font-serif text-white font-bold group-hover:text-gold-200 transition-colors">
-                        {badge.shortTitle}
-                      </h3>
-                      <div className="text-[11px] font-mono text-gray-400 line-clamp-1">
-                        {badge.codification}
-                      </div>
-                    </div>
-
-                    {/* Fiduciary Commitment Callout */}
-                    <div className="p-3 rounded-xl bg-black/40 border border-gold-400/20 text-xs text-gold-100/90 leading-relaxed font-sans italic border-l-2 border-l-gold-400">
-                      "{badge.fiduciaryCommitment}"
-                    </div>
-
-                    {/* Dynamic Tab-based or Overview Content */}
-                    <div className="space-y-2 pt-1">
-                      {complianceTab === "all" && (
-                        <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400 block font-semibold">
-                            Core Statutory Obligations
-                          </span>
-                          {badge.statutoryMandates.slice(0, 2).map((mandate, mIdx) => (
-                            <div key={mIdx} className="flex items-start gap-2 text-xs text-gray-300">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                              <span className="line-clamp-2">{mandate.rule}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {complianceTab === "statutory" && (
-                        <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-gold-400 block font-semibold">
-                            Mandated Rules
-                          </span>
-                          {badge.statutoryMandates.map((m, mIdx) => (
-                            <div key={mIdx} className="text-xs text-gray-300 flex items-start gap-1.5">
-                              <span className="text-gold-400 font-bold">•</span>
-                              <span className="line-clamp-2">{m.rule}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {complianceTab === "borrowerRights" && (
-                        <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 block font-semibold">
-                            Guaranteed Protections
-                          </span>
-                          {badge.borrowerProtections.map((p, pIdx) => (
-                            <div key={pIdx} className="text-xs text-gray-300 flex items-start gap-1.5">
-                              <Check className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />
-                              <span className="line-clamp-2">{p}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Bottom Verification Metric & Inspection Trigger */}
-                  <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-gray-400 text-[11px]">{badge.verificationMetric.label}:</span>
-                      <span className="text-gold-300 font-bold">{badge.verificationMetric.value}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedComplianceIdx(idx);
-                        setShowStatuteModal(true);
-                      }}
-                      className={`w-full py-2 px-3 rounded-lg text-xs font-mono transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                        isSelected
-                          ? "bg-gold-500 text-navy-950 font-bold shadow-md shadow-gold-500/20 hover:bg-gold-400"
-                          : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10"
-                      }`}
-                    >
-                      <Info className="w-3.5 h-3.5 text-current" />
-                      <span>Inspect Legal Safeguards</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Interactive Compliance Deep-Inspector Console */}
-          {(() => {
-            const activeBadge = COMPLIANCE_BADGES[selectedComplianceIdx] || COMPLIANCE_BADGES[0];
-            const ActiveIcon = activeBadge.icon;
-
-            return (
-              <motion.div
-                key={activeBadge.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="p-6 sm:p-8 rounded-2xl bg-black/60 border-2 border-gold-400/40 relative overflow-hidden shadow-2xl relative z-10 space-y-6"
-              >
-                {/* Console Top Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
-                  <div className="flex items-center gap-4">
-                    <div className="gold-glass-icon-wrapper w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-gold-300 shrink-0 shadow-xl">
-                      <ActiveIcon className="w-7 h-7 sm:w-8 sm:h-8 text-gold-300" />
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {/* Real-time Verified Status Badge with Pulse Animation */}
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-[11px] font-bold shadow-[0_0_12px_rgba(16,185,129,0.25)] compliance-verified-chip">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 compliance-beacon-pulse"></span>
-                          </span>
-                          <span>VERIFIED • REAL-TIME ACTIVE</span>
-                        </div>
-
-                        <span className="px-2.5 py-0.5 rounded bg-gold-400/15 border border-gold-400/30 text-gold-300 font-mono text-xs uppercase font-bold tracking-wider">
-                          {activeBadge.badgeLabel}
-                        </span>
-                        <span className="text-gray-500">•</span>
-                        <span className="text-xs font-mono text-gray-400">
-                          {activeBadge.regulatoryAuthority}
-                        </span>
-                      </div>
-                      <h3 className="text-xl sm:text-2xl font-serif text-white font-medium mt-1">
-                        {activeBadge.fullTitle}
-                      </h3>
-                      <p className="text-xs font-mono text-gold-400 mt-0.5">
-                        {activeBadge.codification} ({activeBadge.governingStatute})
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={handleDownloadReport}
-                      disabled={isDownloadingReport}
-                      className="px-3.5 py-2.5 rounded-lg bg-black/60 hover:bg-black/90 border border-gold-400/40 text-gold-300 hover:text-white font-mono text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 interactive-btn-glow"
-                      title="Download full statutory compliance report PDF"
-                    >
-                      {isDownloadingReport ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-gold-400" />
-                      ) : (
-                        <Download className="w-4 h-4 text-gold-400" />
-                      )}
-                      <span>Download Audit PDF</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowStatuteModal(true)}
-                      className="px-4 py-2.5 min-h-[44px] rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold font-mono text-xs transition-all shadow-md shadow-gold-500/20 flex items-center gap-2 cursor-pointer"
-                    >
-                      <BookOpen className="w-4 h-4" aria-hidden="true" />
-                      <span>Full Legal Disclosures</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleCta(`Compliance Consultation: ${activeBadge.shortTitle}`)}
-                      className="px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-mono text-xs transition-all flex items-center gap-2 cursor-pointer"
-                    >
-                      <span>Inquire With MLO</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Narrative Summary */}
-                <p className="text-sm text-gray-200 font-light leading-relaxed">
-                  {activeBadge.description}
-                </p>
-
-                {/* 2-Column Statutory Mandates vs. Borrower Protections */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-                  {/* Left Column: Statutory Originator Mandates */}
-                  <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <div className="flex items-center gap-2 text-gold-400 font-mono text-xs font-bold uppercase tracking-wider">
-                        <Lock className="w-4 h-4 text-gold-400" />
-                        <span>Statutory Originator Mandates</span>
-                      </div>
-                      <span className="text-[10px] font-mono text-gray-400">Enforced by CFPB</span>
-                    </div>
-
-                    <div className="space-y-3">
-                      {activeBadge.statutoryMandates.map((mandate, mIdx) => (
-                        <div key={mIdx} className="space-y-1">
-                          <div className="text-xs font-semibold text-white flex items-center gap-2">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                            <span>{mandate.rule}</span>
-                          </div>
-                          <p className="text-xs text-gray-300 font-light pl-5 leading-relaxed">
-                            {mandate.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Right Column: Borrower Protections & Rights */}
-                  <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                      <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider">
-                        <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                        <span>Borrower Protections &amp; Guarantees</span>
-                      </div>
-                      <span className="text-[10px] font-mono text-gray-400">Guaranteed Rights</span>
-                    </div>
-
-                    <div className="space-y-3">
-                      {activeBadge.borrowerProtections.map((protection, pIdx) => (
-                        <div key={pIdx} className="p-3 rounded-lg bg-black/40 border border-white/5 space-y-1">
-                          <div className="flex items-start gap-2.5 text-xs text-gray-200">
-                            <span className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-[10px] font-bold shrink-0 mt-0.5">
-                              0{pIdx + 1}
-                            </span>
-                            <span className="leading-relaxed">{protection}</span>
-                          </div>
-                        </div>
-                      ))}
-
-                      <div className="p-3 rounded-lg gold-glass-chip flex items-center justify-between gap-3 text-xs">
-                        <div>
-                          <span className="text-gold-300 font-mono font-bold block">
-                            {activeBadge.verificationMetric.label}
-                          </span>
-                          <span className="text-gray-400 text-[11px]">
-                            {activeBadge.verificationMetric.sublabel}
-                          </span>
-                        </div>
-                        <span className="px-3 py-1 rounded bg-black/60 border border-gold-400/40 text-gold-300 font-mono font-bold text-sm shrink-0">
-                          {activeBadge.verificationMetric.value}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Accountability Note */}
-                <div className="p-4 rounded-xl bg-gradient-to-r from-gold-950/40 via-navy-950/60 to-gold-950/40 border border-gold-400/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-                  <div className="flex items-center gap-3">
-                    <div className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 compliance-beacon-pulse"></span>
-                    </div>
-                    <span className="text-gray-200">
-                      Active Federal Compliance Monitoring: <strong className="text-emerald-300">Verified</strong> • NMLS ID #2643979
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowStatuteModal(true)}
-                    className="text-gold-300 hover:text-gold-200 text-xs underline underline-offset-4 cursor-pointer min-h-[44px] px-2"
-                  >
-                    Read Full Consumer Rights Documentation →
-                  </button>
-                </div>
-              </motion.div>
-            );
-          })()}
-
-        </div>
-
-        {/* ========================================================= */}
-        {/* EXECUTIVE INQUIRY ACCORDION */}
-        {/* ========================================================= */}
-        <ExecutiveInquiryAccordion 
-          divisionName="Yonas Capital Investment & Lending Services LLC"
-          divisionId="lending"
-          onAction={handleCta}
-        />
-
-        {/* ========================================================= */}
-        {/* REGULATORY DISCLAIMER & LICENSING NOTICE */}
-        {/* ========================================================= */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#030610] border-2 border-gold-400/30 space-y-4 text-xs text-gray-300 font-sans leading-relaxed relative overflow-hidden shadow-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div className="flex items-center gap-2.5 text-gold-400 font-mono text-xs uppercase tracking-wider font-semibold">
-              <BadgeCheck className="w-5 h-5 text-gold-400 shrink-0" />
-              <span>Official Licensure &amp; Regulatory Disclosures</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded bg-gold-400/10 border border-gold-400/40 text-gold-300 font-mono text-xs uppercase font-bold tracking-widest shadow-sm">
-                NMLS ID: 2643979
-              </span>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-300 font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 shadow-sm compliance-verified-chip">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 compliance-beacon-pulse"></span>
-                </span>
-                <span>Verified Active Compliance Monitoring</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Gold-trimmed Glass Badge Strip for SAFE Act, TILA, RESPA */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 py-1">
-            <div className="p-3 rounded-xl gold-glass-chip flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg gold-glass-icon-wrapper flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 text-gold-300" />
-              </div>
-              <div>
-                <span className="text-[11px] font-mono font-bold text-white block uppercase">SAFE Act Mandate</span>
-                <span className="text-[10px] font-mono text-gold-300">12 U.S.C. § 5101 • NMLS #2643979</span>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl gold-glass-chip flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg gold-glass-icon-wrapper flex items-center justify-center shrink-0">
-                <Scale className="w-4 h-4 text-gold-300" />
-              </div>
-              <div>
-                <span className="text-[11px] font-mono font-bold text-white block uppercase">TILA Regulation Z</span>
-                <span className="text-[10px] font-mono text-gold-300">15 U.S.C. § 1601 • TRID Disclosures</span>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl gold-glass-chip flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg gold-glass-icon-wrapper flex items-center justify-center shrink-0">
-                <Landmark className="w-4 h-4 text-gold-300" />
-              </div>
-              <div>
-                <span className="text-[11px] font-mono font-bold text-white block uppercase">RESPA Regulation X</span>
-                <span className="text-[10px] font-mono text-gold-300">12 U.S.C. § 2601 • Section 8 Protection</span>
-              </div>
-            </div>
-          </div>
-
-          <p>
-            <strong>Licensure Notice:</strong> Yonas is a licensed Independent Mortgage Lending Officer (<strong className="text-white">NMLS ID: 2643979</strong>). Operating as an independent mortgage originator / broker across multiple wholesale banking partners, we shop loan programs, negotiate wholesale interest rates, and structure financing for qualified home buyers, real estate investors, and commercial clients nationwide.
-          </p>
-
-          <p>
-            <strong>Yonas Capital Investment &amp; Lending Services LLC</strong> supports borrower readiness, capital planning, financial document preparation, and authorized wholesale lending coordination under the strategic oversight of Yonas Global Group LLC. As an independent brokerage, we work with multiple wholesale lenders rather than a captive single bank. Loan commitments, final rates, and approval contingencies are subject to underwriting evaluation, property appraisal, borrower qualification, and applicable state/federal regulatory guidelines.
-          </p>
-
-          <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-gray-300">
-            <span>Parent Company Oversight: Yonas Global Group LLC</span>
-            <span>Independent MLO Licensure: NMLS ID 2643979</span>
-            <span>Federal Framework: SAFE Act • TILA (Reg Z) • RESPA (Reg X) • ECOA (Reg B)</span>
-          </div>
-        </div>
-
-      </div>
-
-      {/* ========================================================= */}
-      {/* COMPLIANCE & STATUTORY CONSUMER RIGHTS MODAL */}
-      {/* ========================================================= */}
-      <AnimatePresence>
-        {showStatuteModal && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="statute-modal-title"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setShowStatuteModal(false);
-            }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
-          >
-            <motion.div
-              ref={statuteModalRef}
-              tabIndex={-1}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-4xl bg-[#070D1E] border-2 border-gold-400/40 rounded-2xl shadow-2xl p-5 sm:p-8 relative max-h-[92vh] flex flex-col justify-between overflow-y-auto"
-            >
-              {/* Close Button */}
-              <button
-                type="button"
-                aria-label="Close statutory disclosures modal"
-                onClick={() => setShowStatuteModal(false)}
-                className="absolute top-3.5 right-3.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-
-              <div className="space-y-6">
-                <div className="flex items-center gap-2 text-xs font-mono text-gold-300 uppercase tracking-widest pr-12">
-                  <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
-                  <span>Federal Statutory Disclosures &amp; Consumer Rights Reference</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2">
-                  <div>
-                    <h3 id="statute-modal-title" className="text-xl sm:text-2xl font-serif text-white">
-                      {COMPLIANCE_BADGES[selectedComplianceIdx].fullTitle}
-                    </h3>
-                    <p className="text-xs font-mono text-gold-300 mt-1">
-                      {COMPLIANCE_BADGES[selectedComplianceIdx].codification} • Enforced by {COMPLIANCE_BADGES[selectedComplianceIdx].regulatoryAuthority}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold shadow-[0_0_12px_rgba(16,185,129,0.25)] compliance-verified-chip">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 compliance-beacon-pulse"></span>
-                      </span>
-                      <span>VERIFIED • REAL-TIME ACTIVE</span>
-                    </span>
-                    <span className="px-3 py-1 rounded-full gold-glass-chip text-gold-300 font-mono text-xs font-bold">
-                      {COMPLIANCE_BADGES[selectedComplianceIdx].statusBadge}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Badge selector pills inside modal */}
-                <div className="flex flex-wrap gap-2">
-                  {COMPLIANCE_BADGES.map((b, idx) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => setSelectedComplianceIdx(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                        selectedComplianceIdx === idx
-                          ? "bg-gold-500 text-navy-950 font-bold shadow-md"
-                          : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
-                      }`}
-                    >
-                      {b.shortTitle}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="p-4 rounded-xl bg-black/40 border border-gold-400/20 text-xs text-gray-300 leading-relaxed font-light space-y-2">
-                  <div className="font-mono text-gold-400 uppercase text-[11px] font-bold">
-                    Statutory Executive Summary
-                  </div>
-                  <p>{COMPLIANCE_BADGES[selectedComplianceIdx].description}</p>
-                  <p className="italic text-gold-200/90 pt-1 border-t border-white/5">
-                    "{COMPLIANCE_BADGES[selectedComplianceIdx].fiduciaryCommitment}"
-                  </p>
-                </div>
-
-                {/* Statutory Mandates Grid */}
-                <div className="space-y-3">
-                  <div className="text-xs font-mono uppercase tracking-wider text-gold-400 font-semibold flex items-center gap-2">
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>Statutory Mandates &amp; Legal Requirements</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {COMPLIANCE_BADGES[selectedComplianceIdx].statutoryMandates.map((m, mIdx) => (
-                      <div key={mIdx} className="p-3.5 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
-                        <span className="text-xs font-bold text-white block">
-                          {m.rule}
-                        </span>
-                        <p className="text-xs text-gray-400 font-light leading-relaxed">
-                          {m.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Guaranteed Consumer Protections */}
-                <div className="space-y-3">
-                  <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Enforced Borrower Rights &amp; Protections</span>
-                  </div>
-                  <div className="space-y-2">
-                    {COMPLIANCE_BADGES[selectedComplianceIdx].borrowerProtections.map((p, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-950/20 border border-emerald-500/20 text-xs text-gray-200">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{p}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Modal Footer Controls */}
-              <div className="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs font-mono text-gray-400">
-                  MLO Verification: <span className="text-gold-300 font-bold">NMLS ID: 2643979</span>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleDownloadReport}
-                    disabled={isDownloadingReport}
-                    className="px-4 py-2.5 rounded-lg bg-black/60 hover:bg-black/90 border border-gold-400/40 text-gold-300 hover:text-white font-mono text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {isDownloadingReport ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-gold-400" />
-                    ) : (
-                      <Download className="w-3.5 h-3.5 text-gold-400" />
-                    )}
-                    <span>Download Report (PDF)</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowStatuteModal(false);
-                      handleCta(`Compliance Inquiry: ${COMPLIANCE_BADGES[selectedComplianceIdx].shortTitle}`);
-                    }}
-                    className="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold font-mono text-xs transition-all shadow-md cursor-pointer"
-                  >
-                    Request Compliance Briefing
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowStatuteModal(false)}
-                    className="px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 font-mono text-xs border border-white/10 transition-all cursor-pointer"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Download Notification Toast */}
-      <AnimatePresence>
-        {downloadNotification && (
-          <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 p-4 rounded-2xl bg-[#060D1E]/95 border-2 border-emerald-500/70 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl max-w-md flex items-start gap-3.5"
-          >
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0 text-emerald-400 shadow-inner">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div className="space-y-1 pr-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-emerald-300 uppercase tracking-wider">
-                  Compliance Report Downloaded
-                </span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
-                  PDF
-                </span>
-              </div>
-              <p className="text-xs text-gray-200 font-mono line-clamp-1">
-                {downloadNotification.fileName}
-              </p>
-              <div className="flex items-center gap-2 text-[10px] font-mono text-gold-400">
-                <span>Audit: {downloadNotification.id}</span>
-                <span>•</span>
-                <span>{downloadNotification.timestamp}</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setDownloadNotification(null)}
-              className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 ml-auto cursor-pointer"
-            >
-              <X className="w-4 h-4" />
+          <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-[var(--space-md)]">
+            <button type="button" onClick={() => goToTool("compare")} className="btn btn-quiet">
+              Compare the {compareProgramIds.length} you picked
             </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+            <button type="button" onClick={() => handleCta("Not sure which program fits my scenario")} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-accent min-h-[44px]">
+              Not sure? Ask Yonas which fits
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* COMPARE OR ASK, Switcher: the comparison table and the advisor chat */}
+      <section id="compare" aria-labelledby="compare-heading" className="section-s band">
+        <div className="container">
+          <div className="head-block lg:grid-cols-12 lg:items-end lg:gap-[var(--gap-columns)]">
+            <h2 id="compare-heading" className="lg:col-span-6">
+              Compare, or just ask
+            </h2>
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">
+              Line up programs on credit, down payment and paperwork, or put your question to the assistant.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Compare or ask" className="tabs mb-[var(--space-xl)]">
+            <button type="button" role="tab" aria-selected={compareView === "compare"} onClick={() => setCompareView("compare")} className="tab">
+              Compare programs
+            </button>
+            <button type="button" role="tab" aria-selected={compareView === "ask"} onClick={() => setCompareView("ask")} className="tab">
+              Ask the assistant
+            </button>
+          </div>
+          <div role="tabpanel">
+            {compareView === "compare" ? (
+              <CompareLoanPrograms
+                selectedIds={compareProgramIds}
+                onToggleProgram={handleToggleCompareProgram}
+                onSetSelectedIds={setCompareProgramIds}
+                onAction={handleCta}
+              />
+            ) : (
+              <YonasLendingAdvisorChat
+                selectedCompareIds={compareProgramIds}
+                onToggleCompare={handleToggleCompareProgram}
+                onSetCompareIds={(ids: string[]) => {
+                  setCompareProgramIds(ids);
+                }}
+                onAction={handleCta}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* CALCULATORS, Switcher: three tools sharing one set of inputs */}
+      <section id="calculators" aria-labelledby="calculators-heading" className="section">
+        <div className="container">
+          <div className="head-block lg:grid-cols-12 lg:items-end lg:gap-[var(--gap-columns)]">
+            <h2 id="calculators-heading" className="lg:col-span-6">
+              Run your own numbers
+            </h2>
+            <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">
+              Estimates only. Nothing here checks your credit, and the three tools share your answers.
+            </p>
+          </div>
+          <div role="tablist" aria-label="Calculators" className="tabs mb-[var(--space-xl)]">
+            {(
+              [
+                ["fit", "Program fit"],
+                ["qualify", "Qualification"],
+                ["payment", "Monthly payment"]
+              ] as const
+            ).map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={calculatorView === id} onClick={() => setCalculatorView(id)} className="tab">
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel">
+            {calculatorView === "fit" && (
+              <EligibilityCalculator
+                creditScore={estCreditScore}
+                onCreditScoreChange={setEstCreditScore}
+                noFicoMode={estNoFicoMode}
+                onNoFicoModeChange={setEstNoFicoMode}
+                propertyType={estPropertyType}
+                onPropertyTypeChange={setEstPropertyType}
+                loanAmount={estLoanAmount}
+                onLoanAmountChange={setEstLoanAmount}
+                borrowerProfile={estBorrowerProfile}
+                onAction={handleCta}
+                selectedCompareIds={compareProgramIds}
+                onToggleCompare={handleToggleCompareProgram}
+                onSetCompareIds={setCompareProgramIds}
+              />
+            )}
+            {calculatorView === "qualify" && (
+              <QualificationEstimator
+                onAction={handleCta}
+                selectedCompareIds={compareProgramIds}
+                onToggleCompare={handleToggleCompareProgram}
+                onSetCompareIds={setCompareProgramIds}
+                creditScore={estCreditScore}
+                onCreditScoreChange={setEstCreditScore}
+                noFicoMode={estNoFicoMode}
+                onNoFicoModeChange={setEstNoFicoMode}
+                propertyType={estPropertyType}
+                onPropertyTypeChange={setEstPropertyType}
+                loanAmount={estLoanAmount}
+                onLoanAmountChange={setEstLoanAmount}
+                borrowerProfile={estBorrowerProfile}
+                onBorrowerProfileChange={setEstBorrowerProfile}
+              />
+            )}
+            {calculatorView === "payment" && (
+              <AmortizationSchedulePreview
+                loanAmount={estLoanAmount}
+                onLoanAmountChange={setEstLoanAmount}
+                creditScore={estCreditScore}
+                noFicoMode={estNoFicoMode}
+                onAction={handleCta}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* WHO YONAS WORKS WITH, Grid: four photographs, one line each */}
+      <section id="who-we-help" aria-labelledby="who-heading" className="section-s">
+        <div className="container">
+          <div className="head-block">
+            <h2 id="who-heading">Who Yonas works with</h2>
+          </div>
+          <ul className="grid grid-cols-1 gap-[var(--gap-columns)] sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(4,minmax(0,1fr))]">
+            {GOAL_AREAS.map((goal) => (
+              <li key={goal.id} className="flex flex-col">
+                <img
+                  src={goal.image}
+                  alt={goal.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-[var(--radius-card)] object-cover"
+                />
+                <h3 className="mt-[var(--space-md)] text-ink">{goal.title}</h3>
+                <p className="mt-[var(--space-xs)] flex-1 text-ink-2">{goal.lead}</p>
+                <button
+                  type="button"
+                  onClick={() => handleCta(`Prepare Financing Package: ${goal.title}`)}
+                  className="mt-[var(--space-md)] inline-flex min-h-[44px] items-center self-start text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                >
+                  Talk about your loan
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS, Steps beside the owner's figures */}
+      <section id="how-it-works" aria-labelledby="how-heading" className="section band">
+        <div className="container grid grid-cols-1 gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+          <div className="lg:col-span-5">
+            <h2 id="how-heading">From first call to closing</h2>
+            <ol className="mt-[var(--space-2xl)] grid gap-[var(--space-xl)]">
+              {START_STEPS.map((step, index) => (
+                <li key={step.step} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-[var(--space-lg)]">
+                  <span aria-hidden="true" className="font-display text-[length:var(--text-3xl)] leading-none text-accent tabular-nums">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-ink">{step.title}</h3>
+                    <p className="mt-[var(--space-xs)] text-ink-2">{step.desc}</p>
+                    <p className="mt-[var(--space-xs)] text-sm text-muted">{step.timeline}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <dl className="grid grid-cols-1 border-y border-rule sm:grid-cols-3">
+              <div className="py-[var(--space-lg)] sm:pr-[var(--space-md)]">
+                <dt className="text-sm text-muted">Average loan approval time</dt>
+                <dd className="whitespace-nowrap font-display text-[length:var(--text-3xl)] leading-tight text-ink tabular-nums">14.2 days</dd>
+                <dd className="mt-[var(--space-xs)] text-sm text-ink-2">against a 52.6-day industry average</dd>
+              </div>
+              <div className="border-rule py-[var(--space-lg)] sm:border-l sm:px-[var(--space-md)]">
+                <dt className="text-sm text-muted">Packages complete on first pass</dt>
+                <dd className="whitespace-nowrap font-display text-[length:var(--text-3xl)] leading-tight text-ink tabular-nums">98.4%</dd>
+                <dd className="mt-[var(--space-xs)] text-sm text-ink-2">before submission to lenders</dd>
+              </div>
+              <div className="border-rule py-[var(--space-lg)] sm:border-l sm:pl-[var(--space-md)]">
+                <dt className="text-sm text-muted">Client satisfaction</dt>
+                <dd className="whitespace-nowrap font-display text-[length:var(--text-3xl)] leading-tight text-ink tabular-nums">4.97 / 5</dd>
+                <dd className="mt-[var(--space-xs)] text-sm text-ink-2">from 98 verified clients</dd>
+              </div>
+            </dl>
+
+            <div role="tablist" aria-label="Metric charts" className="tabs mt-[var(--space-xl)]">
+              {(
+                [
+                  ["approvalTime", "Approval time"],
+                  ["completionRate", "Package completion"],
+                  ["satisfaction", "Satisfaction"]
+                ] as const
+              ).map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={activeMetricTab === id} onClick={() => setActiveMetricTab(id)} className="tab">
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <figure className="mt-[var(--space-lg)]">
+              <div className="h-[300px] min-w-0" role="img" aria-label="Chart of Yonas Capital loan preparation metrics">
+                <ResponsiveContainer width="100%" height={300} minWidth={0}>
+                  {activeMetricTab === "approvalTime" ? (
+                    <LineChart data={APPROVAL_TIME_DATA} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                      <CartesianGrid stroke="var(--color-rule)" vertical={false} />
+                      <XAxis dataKey="period" stroke="var(--color-muted)" tick={{ fontSize: 13 }} tickLine={false} />
+                      <YAxis stroke="var(--color-muted)" tick={{ fontSize: 13 }} tickLine={false} unit="d" />
+                      <Tooltip contentStyle={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", color: "var(--color-ink)" }} />
+                      <Legend wrapperStyle={{ fontSize: 13, color: "var(--color-ink-2)" }} />
+                      <Line type="monotone" dataKey="industryAvg" name="Industry average (days)" stroke="var(--color-muted)" strokeDasharray="4 4" dot={false} />
+                      <Line type="monotone" dataKey="yonasPrepared" name="Yonas Capital package (days)" stroke="var(--color-accent)" strokeWidth={2} dot={false} />
+                    </LineChart>
+                  ) : activeMetricTab === "completionRate" ? (
+                    <BarChart data={PACKAGE_COMPLETION_DATA} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                      <CartesianGrid stroke="var(--color-rule)" vertical={false} />
+                      <XAxis dataKey="stage" stroke="var(--color-muted)" tick={{ fontSize: 12 }} tickLine={false} interval={0} />
+                      <YAxis stroke="var(--color-muted)" tick={{ fontSize: 13 }} tickLine={false} unit="%" />
+                      <Tooltip contentStyle={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", color: "var(--color-ink)" }} />
+                      <Legend wrapperStyle={{ fontSize: 13, color: "var(--color-ink-2)" }} />
+                      <Bar dataKey="unstructuredBroker" name="Unstructured broker (%)" fill="var(--color-paper-3)" />
+                      <Bar dataKey="yonasPrepared" name="Yonas Capital package (%)" fill="var(--color-accent)" />
+                    </BarChart>
+                  ) : (
+                    <LineChart data={SATISFACTION_INDEX_DATA} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                      <CartesianGrid stroke="var(--color-rule)" vertical={false} />
+                      <XAxis dataKey="month" stroke="var(--color-muted)" tick={{ fontSize: 13 }} tickLine={false} />
+                      <YAxis stroke="var(--color-muted)" tick={{ fontSize: 13 }} tickLine={false} domain={[4.8, 5]} />
+                      <Tooltip contentStyle={{ background: "var(--color-paper-2)", border: "1px solid var(--color-rule)", color: "var(--color-ink)" }} />
+                      <Legend wrapperStyle={{ fontSize: 13, color: "var(--color-ink-2)" }} />
+                      <Line type="monotone" dataKey="satisfaction" name="Client satisfaction (out of 5)" stroke="var(--color-accent)" strokeWidth={2} dot={{ r: 3 }} />
+                    </LineChart>
+                  )}
+                </ResponsiveContainer>
+              </div>
+              <figcaption className="mt-[var(--space-sm)] text-sm text-muted">
+                Audited underwriting records, Q4 2025 to Q3 2026. Quality-checked loan preparation backed by Yonas Global Group LLC.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
