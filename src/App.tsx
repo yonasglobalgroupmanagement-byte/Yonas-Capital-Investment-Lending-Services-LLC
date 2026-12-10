@@ -204,7 +204,7 @@ function AppShell() {
             <p className="mt-[var(--space-lg)] text-ink-2">
               Yonas Ayalew Mengistu
               <br />
-              Mortgage Loan Originator, Yonas Capital Investment &amp; Lending Services LLC
+              Licensed Executive Loan Officer &amp; Financier, Yonas Capital Investment &amp; Lending Services LLC
             </p>
             <div className="mt-[var(--space-xl)] flex flex-wrap gap-[var(--space-sm)]">
               <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -255,7 +255,7 @@ function AppShell() {
                 Yonas Capital Investment &amp; Lending Services LLC. Yonas Ayalew Mengistu, NMLS #2643979. Sponsoring company: NEXA Lending LLC (NEXA Mortgage, LLC), NMLS #1660690.
               </p>
               <p>
-                Licensed as a Mortgage Loan Originator in South Carolina. Licenses in other states are pending. Equal Housing Opportunity.
+                Licensed as a Mortgage Loan Originator in South Carolina. Licenses in other states are pending. Commercial real estate loans are originated and arranged nationwide. Equal Housing Opportunity.
               </p>
               <p>
                 This site gives estimates for education only. It is not a loan commitment, a rate lock or a Loan Estimate. Every loan is subject to credit, income, asset and property approval.

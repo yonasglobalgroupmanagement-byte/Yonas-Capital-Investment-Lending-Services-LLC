@@ -44,7 +44,7 @@ const CREDIT_RANGES = [
 const US_STATES = [
   "SC (South Carolina)",
   "Another state (licensing pending January 2027)",
-  "Business or commercial loan, any state"
+  "Commercial real estate or business loan, any state"
 ];
 
 export interface ContactModalProps {
@@ -169,7 +169,11 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
               />
               <div className="space-y-1">
                 <div className="text-xs text-gold-300">
-                  Yonas Ayalew Mengistu, NMLS #2643979<br />NEXA Lending LLC, NMLS #1660690
+                  Yonas Ayalew Mengistu, NMLS #2643979
+                  <br />
+                  Licensed Executive Mortgage Lending Officer &amp; Financier
+                  <br />
+                  NEXA Lending LLC, NMLS #1660690
                 </div>
                 <h2
                   id="contact-modal-title"

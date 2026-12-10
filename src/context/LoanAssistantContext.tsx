@@ -110,9 +110,21 @@ export function LoanAssistantProvider({ children }: { children: React.ReactNode 
           })
         });
 
-        const data = await response.json();
+        const rawBody = await response.text();
+        let data: any;
+        try {
+          data = rawBody ? JSON.parse(rawBody) : null;
+        } catch {
+          data = null;
+        }
+        if (!data || typeof data !== "object") {
+          data = {
+            error:
+              "Yonas's assistant is busy right now. Please try again in a minute, or call or text Yonas at (720) 862-6380."
+          };
+        }
 
-        if (!response.ok) {
+        if (!response.ok || typeof data.reply !== "string") {
           throw new Error(data.error || "Unable to reach the AI Loan Assistant right now.");
         }
 

@@ -51,7 +51,7 @@ const PROGRAM_CONDITION_NOTES: Record<string, string> = {
   "prog-foreign-national": "Designed for non-U.S. citizens with valid passport/visa and international reserves.",
   "prog-no-fico": "Specialty option using alternative trade lines for borrowers without a traditional credit score.",
   "prog-bankruptcy-foreclosure": "Specialty recovery track for borrowers with a recent bankruptcy, foreclosure, or short sale.",
-  "prog-sba": "Requires 51%+ owner-occupancy for commercial real estate and operating business financials."
+  "prog-sba": "Business owners buying, building or refinancing owner-occupied commercial property, plus working capital and expansion (SBA 7(a) and SBA 504). Terms depend on the lender and the full application."
 };
 
 const CORE_PRIMARY_AGENCY_IDS = new Set([

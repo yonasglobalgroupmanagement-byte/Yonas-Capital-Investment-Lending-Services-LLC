@@ -212,7 +212,7 @@ const GOAL_AREAS = [
     category: "Real Estate Commercial",
     image: goalCommercialTower,
     imageAlt: "Contemporary glass and limestone commercial tower illuminated at twilight",
-    lead: "Organize requests for property acquisitions, construction projects, and investment-property financing, supported by a documented project plan and use of funds.",
+    lead: "Organize requests for property acquisitions, construction projects, and investment-property financing, supported by a documented project plan and use of funds. SBA loans are also available for owner-occupied commercial property.",
     items: [
       "Commercial real estate acquisition financing packages and pro-forma models.",
       "Construction and capital improvement bridge loan documentation.",
@@ -882,13 +882,17 @@ export default function YonasCapitalLendingSection({
               </p>
             </div>
 
-            <dl className="grid grid-cols-1 gap-[var(--space-sm)] sm:grid-cols-3 sm:gap-[var(--space-md)] border-t border-rule pt-[var(--space-md)] text-sm lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-[var(--space-lg)] lg:pt-0">
+            <dl className="grid grid-cols-1 gap-[var(--space-sm)] sm:grid-cols-2 sm:gap-[var(--space-md)] border-t border-rule pt-[var(--space-md)] text-sm lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-[var(--space-lg)] lg:pt-0">
               <div>
-                <dt className="text-muted">Licensed in</dt>
-                <dd className="text-ink">South Carolina</dd>
+                <dt className="text-muted">Home loans</dt>
+                <dd className="text-ink">Licensed in South Carolina, other states pending</dd>
               </div>
               <div>
-                <dt className="text-muted">Loan originator</dt>
+                <dt className="text-muted">Commercial real estate</dt>
+                <dd className="text-ink">Nationwide</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Licensed Executive Loan Officer &amp; Financier</dt>
                 <dd className="text-ink">Yonas Ayalew Mengistu, NMLS #2643979</dd>
               </div>
               <div>

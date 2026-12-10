@@ -353,7 +353,7 @@ const LOAN_CATEGORIES: LoanCategoryGroup[] = [
         name: "SBA",
         badge: "Commercial Enterprise Growth",
         description:
-          "Ask a YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT loan officer whether an SBA loan fits your goals and how it compares with your other options.",
+          "Business owners buying, building or refinancing owner-occupied commercial property, plus working capital and expansion (SBA 7(a) and SBA 504).",
         ctaText: "Talk to a Loan Officer"
       }
     ]

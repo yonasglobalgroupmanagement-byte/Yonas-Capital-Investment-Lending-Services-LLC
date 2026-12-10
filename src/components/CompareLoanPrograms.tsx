@@ -394,7 +394,7 @@ export const ALL_COMPARABLE_LOAN_PROGRAMS: LoanComparisonSpec[] = [
     name: "SBA",
     categoryCode: "05",
     categoryName: "05, Investment & Business",
-    bestFor: "Business owners acquiring commercial real estate, equipment, or working capital",
+    bestFor: "Business owners buying, building or refinancing owner-occupied commercial property, plus working capital and expansion (SBA 7(a) and SBA 504)",
     minCreditScore: "640+ FICO",
     downPaymentLtv: "10% Down (Up to 90% LTV on SBA 504 / 7a)",
     incomeVerification: "Business Tax Returns, P&L & Balance Sheet",

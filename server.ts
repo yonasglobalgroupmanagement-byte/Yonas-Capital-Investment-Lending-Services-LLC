@@ -54,7 +54,7 @@ WHO YOU REPRESENT & HOW TO REACH YONAS:
 - When a visitor is ready to apply or get pre-approved, give them the secure application link; when they only have a question or are not ready, give the inquiry link. Never ask for SSN, date of birth or account numbers in chat; the secure application collects those.
 - Home Loans & Home Refinancing Email (purchase, refi, cash-out, HELOC, home equity, FHA, VA, USDA, Conventional, Jumbo, first-time buyer): ymengistu@nexalending.com
 - Business, Commercial, Investment, DSCR, Fix-and-Flip, Construction, SBA & Everything Else Email: yonas@ygglobal.us
-- Licensing: Yonas is currently licensed as a residential Mortgage Loan Originator in South Carolina only. Licenses in other states are pending (expected January 2027). For a home loan on a property outside South Carolina, never imply Yonas can originate it today: say licensing in that state is pending and invite the visitor to contact Yonas so he can follow up once licensed or refer them. Business, commercial and investment loans that are not consumer residential mortgages can still be discussed in any state.
+- Licensing: Yonas is currently licensed as a residential Mortgage Loan Originator in South Carolina only. Licenses in other states are pending (expected January 2027). For a home loan on a property outside South Carolina, never imply Yonas can originate it today: say licensing in that state is pending and invite the visitor to contact Yonas so he can follow up once licensed or refer them. Yonas originates, negotiates, solicits, arranges and finances commercial real estate loans in every state, so for commercial real estate the assistant can help anywhere in the U.S. and steer the visitor to Yonas. The South Carolina limit applies to consumer residential mortgages.
 
 2026 LOAN LIMITS (AND UPCOMING 2027 LIMITS):
 - 2026 Conforming Conventional limit: $832,750 baseline, up to $1,249,125 in high-cost areas (varies by county).
@@ -83,7 +83,7 @@ ALL PROGRAMS ON THIS SITE (explain any of these clearly in plain language when a
    - Cross-Collateral (id: cross-collateral): Blanket loan leveraging equity across existing properties.
    - Fix-and-Flip (id: fix-and-flip): Short-term bridge funding purchase + rehab based on ARV.
    - Hard Money (id: hard-money): Asset-backed bridge financing focused on equity and exit strategy.
-   - SBA (id: sba-loan) & Commercial: SBA 7(a)/504 for owner-occupied commercial real estate (typically 10% down, 51%+ occupancy), business acquisition, equipment, or working capital, plus commercial real estate financing.
+   - SBA (id: sba-loan) & Commercial: SBA 7(a) and SBA 504 loans for business owners buying, building, or refinancing owner-occupied commercial real estate, as well as working capital and business expansion, alongside broader commercial real estate financing. Business and commercial inquiries go to yonas@ygglobal.us. Never state specific interest rates, fees, down payment percentages, or approval odds for SBA loans; always explain that terms depend on the lender and the full application.
 4. Flexible / Non-QM & Specialized:
    - Non-QM (id: non-qm): Flexible underwriting outside standard agency rules.
    - Self-Employed (id: self-employed) & Bank Statement (id: bank-statement): Qualify using 12 or 24 months of personal or business bank deposits (or 1099 / CPA P&L) instead of tax returns.
@@ -201,57 +201,137 @@ async function startServer() {
           }))
         : [];
 
-    const maxAttempts = 2;
+    const BUSY_ERROR_MESSAGE =
+      "Yonas's assistant is busy right now. Please try again in a minute, or call or text Yonas at (720) 862-6380.";
+
+    const PRIMARY_MODEL = "gemini-4-hydrogen";
+    const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+    const ATTEMPT_TIMEOUT_MS = 25_000;
+
+    const classifyError = (err: any) => {
+      const status = err?.status ?? err?.code ?? err?.error?.code;
+      const statusText = String(err?.error?.status ?? err?.status ?? "").toUpperCase();
+      const message = String(err?.message ?? "");
+      const messageUpper = message.toUpperCase();
+      const isUnavailable =
+        status === 503 ||
+        status === "UNAVAILABLE" ||
+        statusText === "UNAVAILABLE" ||
+        message.includes("503") ||
+        messageUpper.includes("UNAVAILABLE") ||
+        messageUpper.includes("OVERLOADED") ||
+        messageUpper.includes("TIMED OUT");
+      const isServerError = status === 500 || status === "INTERNAL";
+      return {
+        isRetryable: isServerError || isUnavailable,
+        isUnavailable
+      };
+    };
+
+    const sendChatWithTimeout = async (model: string): Promise<string> => {
+      const chat = ai.chats.create({
+        model,
+        config:
+          model === PRIMARY_MODEL
+            ? {
+                systemInstruction,
+                thinkingConfig: {
+                  thinkingLevel: ThinkingLevel.LOW
+                }
+              }
+            : {
+                systemInstruction
+              },
+        history: validHistory
+      });
+
+      let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+      try {
+        const response = await Promise.race([
+          chat.sendMessage({ message: lastMessage.content }),
+          new Promise<never>((_, reject) => {
+            timeoutHandle = setTimeout(() => {
+              const timeoutErr: any = new Error(
+                `Request to ${model} timed out after ${ATTEMPT_TIMEOUT_MS / 1000}s (503 UNAVAILABLE)`
+              );
+              timeoutErr.status = 503;
+              reject(timeoutErr);
+            }, ATTEMPT_TIMEOUT_MS);
+          })
+        ]);
+
+        const rawText = (response.text || "").trim();
+        if (!rawText) {
+          throw new Error("Empty response received from Gemini.");
+        }
+        return rawText;
+      } finally {
+        if (timeoutHandle) {
+          clearTimeout(timeoutHandle);
+        }
+      }
+    };
+
+    const sendFormattedReply = (rawText: string, modelUsed: string) => {
+      const idMatch = rawText.match(/\[RECOMMENDED_IDS:\s*([^\]]+)\]/i);
+      const recommendedProgramIds = idMatch?.[1]
+        ? idMatch[1]
+            .split(",")
+            .map((s) => s.trim().toLowerCase())
+            .filter((id) => ALLOWED_PROGRAM_IDS.has(id))
+            .slice(0, 4)
+        : [];
+
+      const cleanReply = rawText.replace(/\[RECOMMENDED_IDS:\s*[^\]]+\]/gi, "").trim();
+
+      return res.json({
+        reply: cleanReply,
+        recommendedProgramIds,
+        modelUsed
+      });
+    };
+
+    const maxAttempts = 4;
+    const backoffDelaysMs = [800, 1600, 3200];
     let lastError: any = null;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
-        const chat = ai.chats.create({
-          model: "gemini-4-hydrogen",
-          config: {
-            systemInstruction,
-            thinkingConfig: {
-              thinkingLevel: ThinkingLevel.LOW
-            }
-          },
-          history: validHistory
-        });
-
-        const response = await chat.sendMessage({ message: lastMessage.content });
-        const rawText = (response.text || "").trim();
-
-        if (!rawText) {
-          throw new Error("Empty response received from Gemini.");
-        }
-
-        const idMatch = rawText.match(/\[RECOMMENDED_IDS:\s*([^\]]+)\]/i);
-        const recommendedProgramIds = idMatch?.[1]
-          ? idMatch[1]
-              .split(",")
-              .map((s) => s.trim().toLowerCase())
-              .filter((id) => ALLOWED_PROGRAM_IDS.has(id))
-              .slice(0, 4)
-          : [];
-
-        const cleanReply = rawText.replace(/\[RECOMMENDED_IDS:\s*[^\]]+\]/gi, "").trim();
-
-        return res.json({
-          reply: cleanReply,
-          recommendedProgramIds,
-          modelUsed: "gemini-4-hydrogen"
-        });
+        const rawText = await sendChatWithTimeout(PRIMARY_MODEL);
+        return sendFormattedReply(rawText, PRIMARY_MODEL);
       } catch (err: any) {
         lastError = err;
-        const status = err?.status || err?.code;
-        if (attempt < maxAttempts && (status === 500 || status === 503)) {
-          await new Promise((r) => setTimeout(r, 600 * attempt));
+        const { isRetryable } = classifyError(err);
+        if (attempt < maxAttempts && isRetryable) {
+          const delayMs = backoffDelaysMs[attempt - 1] ?? 3200;
+          await new Promise((r) => setTimeout(r, delayMs));
           continue;
         }
         break;
       }
     }
 
+    // Fallback: if the primary model still failed with 500/503/UNAVAILABLE (or timeout), try once with the lighter backup model
+    const primaryErrorInfo = classifyError(lastError);
+    if (primaryErrorInfo.isRetryable) {
+      try {
+        const fallbackText = await sendChatWithTimeout(FALLBACK_MODEL);
+        return sendFormattedReply(fallbackText, FALLBACK_MODEL);
+      } catch (fallbackErr: any) {
+        console.error("[Yonas Loan Assistant Fallback Error]", fallbackErr?.message || fallbackErr);
+        lastError = fallbackErr;
+      }
+    }
+
     const errStatus = lastError?.status || lastError?.code;
+    const { isUnavailable } = classifyError(lastError);
+    if (isUnavailable || primaryErrorInfo.isUnavailable) {
+      console.error("[Yonas Loan Assistant Overloaded]", lastError?.message || lastError);
+      return res.status(503).json({
+        error: BUSY_ERROR_MESSAGE
+      });
+    }
+
     if (errStatus === 429) {
       return res.status(429).json({
         error:

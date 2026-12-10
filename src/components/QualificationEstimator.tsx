@@ -342,7 +342,7 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     maxLoanAmount: 5000000,
     eligiblePropertyTypes: ["commercial-business"],
     borrowerTags: ["self-employed", "investor-entity", "standard"],
-    bestFor: "Owner-occupied commercial real estate & business expansion",
+    bestFor: "Business owners buying, building or refinancing owner-occupied commercial property, plus working capital and expansion (SBA 7(a) and SBA 504)",
     highlights: ["SBA 7(a) and SBA 504 structures", "Low down payment (10%) with long amortizations", "Working capital, equipment & real estate"]
   },
 
