@@ -25,8 +25,8 @@ import {
   X
 } from "lucide-react";
 import {
-  ApprovalAssessment,
-  computeApprovalAssessment
+  ProgramFitAssessment,
+  computeProgramFitAssessment
 } from "../utils/loanEligibilityEngine";
 import {
   generateQualificationPdf,
@@ -111,11 +111,11 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     ctaText: "Get my free FHA loan quote →",
     minCreditScore: 580,
     minLoanAmount: 50000,
-    maxLoanAmount: 1149825,
+    maxLoanAmount: 1249125,
     eligiblePropertyTypes: ["single-family-primary", "rural-suburban"],
     borrowerTags: ["standard", "veteran", "specialized-credit"],
     bestFor: "First-time buyers & lower credit scores",
-    highlights: ["Down payments as low as 3.5%", "Credit scores from 580", "Gift funds allowed for down payment"]
+    highlights: ["Down payments as low as 3.5%", "Credit scores from 580", "2026 limits: $541,287 floor up to $1,249,125 ceiling"]
   },
   {
     id: "prog-usda",
@@ -127,7 +127,7 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     ctaText: "Check if I qualify for a USDA loan →",
     minCreditScore: 620,
     minLoanAmount: 50000,
-    maxLoanAmount: 766550,
+    maxLoanAmount: 832750,
     eligiblePropertyTypes: ["rural-suburban", "single-family-primary"],
     borrowerTags: ["standard", "veteran"],
     bestFor: "Buyers in rural & suburban areas",
@@ -143,11 +143,11 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     ctaText: "Talk to a Loan Officer →",
     minCreditScore: 620,
     minLoanAmount: 50000,
-    maxLoanAmount: 766550,
+    maxLoanAmount: 1249125,
     eligiblePropertyTypes: ["single-family-primary", "rural-suburban", "investment-rental"],
     borrowerTags: ["standard", "veteran"],
     bestFor: "Buyers with strong credit and steady income",
-    highlights: ["Down payments as low as 3%", "Fixed & adjustable rate options", "No upfront mortgage insurance with 20% down"]
+    highlights: ["Down payments as low as 3%", "2026 conforming limit: $832,750 (up to $1,249,125 high-cost)", "No upfront mortgage insurance with 20% down"]
   },
   {
     id: "prog-jumbo",
@@ -158,7 +158,7 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
       "Financing for luxury properties and high-value homes that exceed conventional loan limits.",
     ctaText: "Talk to a Loan Officer →",
     minCreditScore: 680,
-    minLoanAmount: 766551,
+    minLoanAmount: 832751,
     maxLoanAmount: 10000000,
     eligiblePropertyTypes: ["single-family-primary", "investment-rental", "rural-suburban"],
     borrowerTags: ["standard", "self-employed", "investor-entity"],
@@ -225,7 +225,7 @@ export const CURRENT_LOAN_PROGRAMS_LIST: CatalogLoanProgram[] = [
     ctaText: "Get my free 203(k) loan quote →",
     minCreditScore: 580,
     minLoanAmount: 50000,
-    maxLoanAmount: 1149825,
+    maxLoanAmount: 1249125,
     eligiblePropertyTypes: ["construction-renovation", "single-family-primary"],
     borrowerTags: ["standard", "specialized-credit"],
     bestFor: "Buyers combining home purchase and renovation in one loan",
@@ -703,11 +703,11 @@ export default function QualificationEstimator({
     });
   }, [propertyType, effectiveScore, loanAmount, borrowerProfile, categoryFilter]);
 
-  // Pair each matched program with its automated Probability of Approval assessment
+  // Pair each matched program with its qualitative Program Fit assessment
   const assessedRecommendations = useMemo(() => {
     return recommendedPrograms
       .map((prog) =>
-        computeApprovalAssessment(
+        computeProgramFitAssessment(
           prog,
           effectiveScore,
           noFicoMode,
@@ -716,8 +716,8 @@ export default function QualificationEstimator({
           borrowerProfile
         )
       )
-      .filter((item): item is ApprovalAssessment<CatalogLoanProgram> => Boolean(item))
-      .sort((a, b) => b.probability - a.probability);
+      .filter((item): item is ProgramFitAssessment<CatalogLoanProgram> => Boolean(item))
+      .sort((a, b) => b.rankScore - a.rankScore);
   }, [recommendedPrograms, effectiveScore, noFicoMode, propertyType, loanAmount, borrowerProfile]);
 
   const estimatedMonthlyPayment = useMemo(() => {
@@ -756,11 +756,10 @@ export default function QualificationEstimator({
           name: item.program.name,
           categoryCode: item.program.categoryCode,
           categoryLabel: item.program.categoryLabel,
-          probability: item.probability,
-          tierLabel: item.tierLabel,
-          creditScoreFit: item.creditScoreFit,
-          propertyFit: item.propertyFit,
-          loanSizeFit: item.loanSizeFit,
+          fitLabel: item.fitLabel,
+          creditAlignmentLabel: item.creditAlignmentLabel,
+          propertyAlignmentLabel: item.propertyAlignmentLabel,
+          sizingAlignmentLabel: item.sizingAlignmentLabel,
           minCreditScore: item.program.minCreditScore,
           minLoanAmount: item.program.minLoanAmount,
           maxLoanAmount: item.program.maxLoanAmount,
@@ -1127,23 +1126,30 @@ export default function QualificationEstimator({
                   <span>Download PDF Summary</span>
                 </button>
 
-                {onSetCompareIds && assessedRecommendations.length >= 2 && (
-                  <a
-                    href="#compare-loan-programs"
+                {assessedRecommendations.length >= 2 && (
+                  <button
+                    type="button"
                     onClick={() => {
-                      const topIds = assessedRecommendations
-                        .slice(0, 4)
+                      const topItems = assessedRecommendations.slice(0, 4);
+                      const topIds = topItems
                         .map((item) => ESTIMATOR_TO_COMPARE_ID_MAP[item.program.id])
                         .filter(Boolean);
-                      if (topIds.length >= 2) {
+                      if (onSetCompareIds && topIds.length >= 2) {
                         onSetCompareIds(topIds);
                       }
+                      onAction(
+                        `Compare Top Matches — ${topItems
+                          .map((item) => `${item.program.name} (${item.fitLabel})`)
+                          .join(", ")} | Credit: ${
+                          noFicoMode ? "No FICO" : creditScore
+                        } | Loan: $${loanAmount.toLocaleString()}`
+                      );
                     }}
                     className="px-3 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/50 font-mono text-[10px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Scale className="w-3.5 h-3.5" />
-                    <span>Compare Top {Math.min(4, assessedRecommendations.length)} Matches Side-by-Side</span>
-                  </a>
+                    <span>Compare Top Matches</span>
+                  </button>
                 )}
               </div>
             </div>
@@ -1172,18 +1178,12 @@ export default function QualificationEstimator({
                 const prog = assessment.program;
                 const compareId = ESTIMATOR_TO_COMPARE_ID_MAP[prog.id];
                 const isComparing = compareId ? selectedCompareIds.includes(compareId) : false;
-                const probBadgeStyle =
-                  assessment.tierTone === "emerald"
+                const fitBadgeStyle =
+                  assessment.fitTone === "emerald"
                     ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
-                    : assessment.tierTone === "gold"
+                    : assessment.fitTone === "gold"
                     ? "bg-gold-500/15 border-gold-400/40 text-gold-300"
                     : "bg-amber-500/15 border-amber-400/40 text-amber-300";
-                const probBarStyle =
-                  assessment.tierTone === "emerald"
-                    ? "bg-emerald-400"
-                    : assessment.tierTone === "gold"
-                    ? "bg-gold-400"
-                    : "bg-amber-400";
 
                 return (
                   <div
@@ -1201,9 +1201,9 @@ export default function QualificationEstimator({
                         </span>
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold tabular-nums ${probBadgeStyle}`}
+                            className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold ${fitBadgeStyle}`}
                           >
-                            {assessment.probability}% Est. Approval
+                            {assessment.fitLabel}
                           </span>
                           {onToggleCompare && compareId && (
                             <button
@@ -1231,26 +1231,17 @@ export default function QualificationEstimator({
                         </div>
                       </div>
 
-                      {/* Compact Approval Probability Bar */}
-                      <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-mono text-gray-400">
-                          <span>{assessment.tierLabel}</span>
-                          <span className="tabular-nums text-gray-300">
-                            Credit {assessment.creditScoreFit}% • Sizing {assessment.loanSizeFit}%
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all duration-300 ${probBarStyle}`}
-                            style={{ width: `${assessment.probability}%` }}
-                          />
-                        </div>
+                      {/* Qualitative Alignment Line (No Percentages) */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-gray-400">
+                        <span>{assessment.creditAlignmentLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{assessment.sizingAlignmentLabel}</span>
                       </div>
 
                       <div>
-                        <h4 className="text-lg font-serif font-bold text-white">
+                        <h3 className="text-lg font-serif font-bold text-white">
                           {prog.name}
-                        </h4>
+                        </h3>
                         <p className="text-[11px] font-mono text-gold-300 mt-0.5">
                           Best For: {prog.bestFor}
                         </p>

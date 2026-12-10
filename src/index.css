@@ -70,14 +70,40 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: #040813;
   color: #F3F4F6;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Visible high-contrast keyboard focus ring across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #E2CD95;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(226, 205, 149, 0.25);
+}
+
+/* Ensure muted gray text maintains >= 4.5:1 WCAG AA contrast on dark navy */
+.text-gray-500 {
+  color: #A1AAB8;
+}
+
+/* Touch-friendly minimum 44px button height on mobile viewports */
+@media (max-width: 767px) {
+  button:not([data-compact-control="true"]) {
+    min-height: 44px;
+  }
 }
 
 .tabular-nums {

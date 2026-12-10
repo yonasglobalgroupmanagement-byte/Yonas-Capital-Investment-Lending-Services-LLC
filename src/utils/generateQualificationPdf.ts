@@ -1,5 +1,5 @@
 /**
- * Client-Side Multi-Page PDF Generation Utility for Personalized Loan Qualification Reports
+ * Client-Side Multi-Page PDF Generation Utility for Personalized Loan Program Fit Summaries
  * Produces a valid, standards-compliant PDF-1.4 binary document with exact byte xref offsets.
  */
 
@@ -7,11 +7,10 @@ export interface ExportedProgramRecommendation {
   name: string;
   categoryCode: string;
   categoryLabel: string;
-  probability: number;
-  tierLabel: string;
-  creditScoreFit: number;
-  propertyFit: number;
-  loanSizeFit: number;
+  fitLabel: "Strong fit" | "Possible fit" | "Needs review";
+  creditAlignmentLabel: string;
+  propertyAlignmentLabel: string;
+  sizingAlignmentLabel: string;
   minCreditScore: number;
   minLoanAmount: number;
   maxLoanAmount: number;
@@ -38,7 +37,6 @@ export interface QualificationPdfResult {
   pageCount: number;
 }
 
-// Convert Unicode punctuation to clean PDF WinAnsi ASCII so all PDF readers render crisp text
 function normalizePdfText(raw: string): string {
   return raw
     .replace(/[\u2013\u2014]/g, "-")
@@ -95,8 +93,8 @@ export function generateQualificationPdf(
     hour12: true
   });
   const randCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-  const reportId = `YGL-QUAL-${now.getFullYear()}-${randCode}`;
-  const fileName = `Yonas_Loan_Qualification_Report_${dateStr}_${randCode}.pdf`;
+  const reportId = `YGL-FIT-${now.getFullYear()}-${randCode}`;
+  const fileName = `Yonas_Loan_Program_Fit_Summary_${dateStr}_${randCode}.pdf`;
 
   const PAGE_WIDTH = 612;
   const PAGE_HEIGHT = 792;
@@ -156,23 +154,21 @@ export function generateQualificationPdf(
     currentStream = "";
 
     if (isFirstPage) {
-      // Executive dark-navy masthead banner
       pushRect(0, PAGE_HEIGHT - 104, PAGE_WIDTH, 104, [0.039, 0.075, 0.173]);
-      // Gold accent rule
       pushRect(0, PAGE_HEIGHT - 108, PAGE_WIDTH, 4, [0.831, 0.686, 0.216]);
 
       pushText(
         MARGIN_X,
         PAGE_HEIGHT - 36,
-        "YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT",
+        "YONAS CAPITAL INVESTMENT & LENDING SERVICES LLC",
         "F1",
-        14,
+        13.5,
         [0.95, 0.82, 0.42]
       );
       pushText(
         MARGIN_X,
         PAGE_HEIGHT - 56,
-        "Personalized Loan Qualification & Approval Probability Report",
+        "Personalized Loan Program Fit Summary",
         "F1",
         13,
         [1, 1, 1]
@@ -180,7 +176,7 @@ export function generateQualificationPdf(
       pushText(
         MARGIN_X,
         PAGE_HEIGHT - 74,
-        "Yonas Capital Investment & Lending Services LLC  |  NMLS ID: 2643979  |  300+ Wholesale Lenders",
+        "Yonas M. AyAlew, NMLS #2643979  |  NEXA Lending LLC, NMLS #1660690  |  (720) 862-6380",
         "F2",
         8.5,
         [0.82, 0.86, 0.92]
@@ -196,13 +192,12 @@ export function generateQualificationPdf(
 
       cursorY = PAGE_HEIGHT - 128;
     } else {
-      // Continuation page compact header
       pushRect(0, PAGE_HEIGHT - 44, PAGE_WIDTH, 44, [0.039, 0.075, 0.173]);
       pushRect(0, PAGE_HEIGHT - 46, PAGE_WIDTH, 2, [0.831, 0.686, 0.216]);
       pushText(
         MARGIN_X,
         PAGE_HEIGHT - 27,
-        `YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT  |  Qualification Report (${reportId})`,
+        `YONAS CAPITAL LENDING  |  Program Fit Summary (${reportId})`,
         "F1",
         9.5,
         [0.95, 0.82, 0.42]
@@ -217,23 +212,12 @@ export function generateQualificationPdf(
     }
   };
 
-  // Start Page 1
   startNewPage(true);
 
-  // Section 1: Borrower Input Profile Summary Box
-  const topProb =
-    input.recommendations.length > 0
-      ? Math.max(...input.recommendations.map((r) => r.probability))
-      : 0;
-  const avgProb =
-    input.recommendations.length > 0
-      ? Math.round(
-          input.recommendations.reduce((s, r) => s + r.probability, 0) /
-            input.recommendations.length
-        )
-      : 0;
+  const strongCount = input.recommendations.filter((r) => r.fitLabel === "Strong fit").length;
+  const possibleCount = input.recommendations.filter((r) => r.fitLabel === "Possible fit").length;
 
-  pushText(MARGIN_X, cursorY, "1. BORROWER INPUT PROFILE & ASSESSMENT SUMMARY", "F1", 10.5, [0.05, 0.1, 0.22]);
+  pushText(MARGIN_X, cursorY, "1. BORROWER INPUT PROFILE & FIT SUMMARY", "F1", 10.5, [0.05, 0.1, 0.22]);
   cursorY -= 12;
 
   const summaryBoxHeight = 96;
@@ -258,7 +242,7 @@ export function generateQualificationPdf(
   pushText(
     col2X,
     rowY,
-    `Est. Monthly P&I (30-Yr):  $${input.estimatedMonthlyPayment.toLocaleString()}/mo`,
+    `Illustrative 30-Yr P&I:  $${input.estimatedMonthlyPayment.toLocaleString()}/mo`,
     "F2",
     8.5,
     [0.22, 0.27, 0.35]
@@ -283,7 +267,7 @@ export function generateQualificationPdf(
   pushText(
     col2X,
     rowY,
-    `Top Approval Odds:  ${topProb}%   |   Avg Odds:  ${avgProb}%`,
+    `Strong Fit: ${strongCount}   |   Possible Fit: ${possibleCount}`,
     "F1",
     9,
     [0.05, 0.38, 0.25]
@@ -291,11 +275,10 @@ export function generateQualificationPdf(
 
   cursorY -= summaryBoxHeight + 22;
 
-  // Section 2: Personalized Loan Program Recommendations & Eligibility Percentages
   pushText(
     MARGIN_X,
     cursorY,
-    `2. RECOMMENDED LOAN PROGRAMS & ELIGIBILITY PERCENTAGES (${input.recommendations.length} MATCHED)`,
+    `2. RECOMMENDED LOAN PROGRAMS BY FIT (${input.recommendations.length} MATCHED)`,
     "F1",
     10.5,
     [0.05, 0.1, 0.22]
@@ -308,7 +291,7 @@ export function generateQualificationPdf(
     pushText(
       MARGIN_X,
       cursorY,
-      "No programs matched the currently selected filter combination. Speak with a licensed loan officer for custom options.",
+      "No programs matched that exact filter combination. Contact Yonas at (720) 862-6380 for custom options.",
       "F2",
       9,
       [0.3, 0.35, 0.42]
@@ -319,10 +302,10 @@ export function generateQualificationPdf(
       const bestForLines = wrapText(`Best For: ${rec.bestFor}`, 92);
       const highlightsText = rec.highlights.slice(0, 3).join("  |  ");
       const highlightLines = wrapText(`Key Benefits: ${highlightsText}`, 92);
-      const noteLines = wrapText(`Underwriting Note: ${rec.underwritingNote}`, 92);
+      const noteLines = wrapText(`Program Note: ${rec.underwritingNote}`, 92);
 
       const blockHeight =
-        54 +
+        44 +
         bestForLines.length * 11 +
         highlightLines.length * 11 +
         noteLines.length * 11 +
@@ -330,7 +313,6 @@ export function generateQualificationPdf(
 
       ensureSpace(blockHeight + 10);
 
-      // Card container with crisp border
       pushRect(
         MARGIN_X,
         cursorY - blockHeight,
@@ -342,7 +324,6 @@ export function generateQualificationPdf(
 
       let innerY = cursorY - 16;
 
-      // Program header line
       pushText(
         MARGIN_X + 12,
         innerY,
@@ -352,58 +333,32 @@ export function generateQualificationPdf(
         [0.04, 0.08, 0.18]
       );
 
-      // Right-aligned Probability of Approval percentage label
-      const probColor: [number, number, number] =
-        rec.probability >= 86
+      const fitColor: [number, number, number] =
+        rec.fitLabel === "Strong fit"
           ? [0.04, 0.47, 0.31]
-          : rec.probability >= 74
+          : rec.fitLabel === "Possible fit"
           ? [0.64, 0.44, 0.04]
           : [0.72, 0.28, 0.08];
 
       pushText(
-        MARGIN_X + CONTENT_WIDTH - 196,
+        MARGIN_X + CONTENT_WIDTH - 130,
         innerY,
-        `Approval Probability: ${rec.probability}%`,
+        `Fit: ${rec.fitLabel}`,
         "F1",
         10,
-        probColor
+        fitColor
       );
 
       innerY -= 14;
 
-      // Visual probability bar + tier label
-      const barX = MARGIN_X + 12;
-      const barWidth = 140;
-      const barHeight = 6;
-      pushRect(barX, innerY, barWidth, barHeight, [0.89, 0.91, 0.94]);
-      pushRect(
-        barX,
-        innerY,
-        Math.max(4, (barWidth * rec.probability) / 100),
-        barHeight,
-        probColor
-      );
-
-      pushText(
-        barX + barWidth + 10,
-        innerY - 1,
-        `${rec.tierLabel}  |  Credit Fit: ${rec.creditScoreFit}%  |  Property Fit: ${rec.propertyFit}%  |  Sizing: ${rec.loanSizeFit}%`,
-        "F2",
-        8,
-        [0.24, 0.3, 0.38]
-      );
-
-      innerY -= 14;
-
-      // Threshold metadata line
       const minFicoStr = rec.minCreditScore <= 300 ? "No FICO Required" : `${rec.minCreditScore}+ FICO`;
       const rangeStr = `${formatDollarCompact(rec.minLoanAmount)} - ${formatDollarCompact(rec.maxLoanAmount)}`;
       pushText(
         MARGIN_X + 12,
         innerY,
-        `Program Thresholds: Min Credit ${minFicoStr}  |  Loan Envelope: ${rangeStr}`,
+        `Guidelines: Min Credit ${minFicoStr}  |  Loan Range: ${rangeStr}  |  ${rec.creditAlignmentLabel}  |  ${rec.sizingAlignmentLabel}`,
         "F2",
-        8,
+        7.8,
         [0.34, 0.39, 0.47]
       );
 
@@ -428,7 +383,6 @@ export function generateQualificationPdf(
     });
   }
 
-  // Section 3: Non-Binding Regulatory Disclosure & Next Steps
   ensureSpace(92);
   cursorY -= 6;
   pushRect(MARGIN_X, cursorY - 76, CONTENT_WIDTH, 76, [0.97, 0.96, 0.93], [0.85, 0.77, 0.56]);
@@ -436,14 +390,14 @@ export function generateQualificationPdf(
   pushText(
     MARGIN_X + 12,
     cursorY - 16,
-    "NON-BINDING PRELIMINARY ASSESSMENT & STATUTORY DISCLOSURE",
+    "NON-BINDING EDUCATIONAL FIT SUMMARY & DISCLOSURE",
     "F1",
     8.5,
     [0.45, 0.32, 0.05]
   );
 
   const disclosureLines = wrapText(
-    "This report provides a non-binding educational estimate of loan program eligibility and automated Probability of Approval percentages based solely on your self-reported credit score, property type, and target loan amount. It is not a formal credit decision, loan commitment, rate lock, or TILA (Reg Z) Loan Estimate. Final loan approval and wholesale pricing across our 300+ lenders require full verification of credit, income, assets, title, and appraisal. Yonas Capital Investment & Lending Services LLC (Yonas Global Lending and Capital Management) | NMLS ID: 2643979 | Equal Housing Opportunity.",
+    "This report provides a non-binding educational summary of loan program fit based solely on your self-reported credit range, property type, and target loan amount. It is not a formal credit decision, loan commitment, rate lock, or TILA Loan Estimate. Final pre-approval and rates depend on a full application, credit review, documentation, and market pricing. Contact Yonas M. AyAlew (NMLS #2643979 | NEXA Lending LLC NMLS #1660690 | Equal Housing Opportunity) at (720) 862-6380.",
     102
   );
 
@@ -453,17 +407,15 @@ export function generateQualificationPdf(
     discY -= 10;
   }
 
-  // Push final page
   pages.push(currentStream);
 
-  // Stamp consistent footers with exact "Page X of N" on every page
   const totalPages = pages.length;
   const finalizedStreams = pages.map((stream, i) => {
     let footer = "";
     footer += `0.850 0.870 0.900 RG 0.5 w ${MARGIN_X} 52 m ${PAGE_WIDTH - MARGIN_X} 52 l S\n`;
     footer += `0.420 0.460 0.520 rg\n`;
     footer += `BT /F2 7.5 Tf 1 0 0 1 ${MARGIN_X} 38 Tm (${normalizePdfText(
-      `Yonas Global Lending and Capital Management  |  NMLS ID: 2643979  |  Ref: ${reportId}`
+      `Yonas Capital Lending  |  NMLS #2643979  |  NEXA Lending LLC NMLS #1660690  |  Ref: ${reportId}`
     )}) Tj ET\n`;
     footer += `BT /F1 7.5 Tf 1 0 0 1 ${PAGE_WIDTH - MARGIN_X - 58} 38 Tm (${normalizePdfText(
       `Page ${i + 1} of ${totalPages}`
@@ -471,21 +423,10 @@ export function generateQualificationPdf(
     return stream + footer;
   });
 
-  // Assemble PDF-1.4 binary with precise UTF-8 byte offsets
   const encoder = new TextEncoder();
   const byteLen = (s: string) => encoder.encode(s).length;
 
-  // Object allocation:
-  // 1: Catalog
-  // 2: Pages
-  // 3: Font F1 (Helvetica-Bold)
-  // 4: Font F2 (Helvetica)
-  // For each page i (0..totalPages-1):
-  //   pageObjId = 5 + i * 2
-  //   contentObjId = 6 + i * 2
-  const kidsRefs = finalizedStreams
-    .map((_, i) => `${5 + i * 2} 0 R`)
-    .join(" ");
+  const kidsRefs = finalizedStreams.map((_, i) => `${5 + i * 2} 0 R`).join(" ");
 
   const objects: string[] = [
     `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`,

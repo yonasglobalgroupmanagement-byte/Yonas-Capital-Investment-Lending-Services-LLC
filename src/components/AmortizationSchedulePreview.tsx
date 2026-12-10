@@ -503,8 +503,11 @@ export default function AmortizationSchedulePreview({
         </div>
 
         {/* Chart Canvas */}
-        <div className="h-[290px] w-full rounded-2xl bg-[#050A18] border border-white/10 p-4">
-          <ResponsiveContainer width="100%" height="100%">
+        <div
+          className="h-[290px] min-h-[290px] w-full min-w-[240px] rounded-2xl bg-[#050A18] border border-white/10 p-4"
+          style={{ minHeight: 290, minWidth: 240 }}
+        >
+          <ResponsiveContainer width="100%" height={258} minWidth={200}>
             {chartMode === "cashflow" ? (
               <BarChart data={chartData} margin={{ top: 14, right: 16, left: 4, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />

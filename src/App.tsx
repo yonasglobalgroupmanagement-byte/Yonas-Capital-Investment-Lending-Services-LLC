@@ -3,20 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   X,
-  Send,
-  Loader2,
-  CheckCircle,
-  AlertCircle,
   Mail,
   Phone,
+  MessageSquare,
   Menu,
-  ArrowUp
+  ArrowUp,
+  ArrowUpRight,
+  ExternalLink
 } from "lucide-react";
 import YonasCapitalLendingSection from "./components/YonasCapitalLendingSection";
+import HomebuyerFaqSection from "./components/HomebuyerFaqSection";
+import ContactModal from "./components/ContactModal";
+import FloatingLoanAssistant from "./components/FloatingLoanAssistant";
+import { LoanAssistantProvider, useLoanAssistant } from "./context/LoanAssistantContext";
+import {
+  BUSINESS_COMMERCIAL_EMAIL,
+  ContactContext,
+  HOME_LOANS_EMAIL,
+  YONAS_PHONE_DISPLAY,
+  YONAS_SMS_HREF,
+  YONAS_TEL_HREF
+} from "./utils/contactRouting";
 
 const BRAND_CREST_URL =
   "/assets/aistudio/938709426_122096595255581230_416705882974628180_n_709ff06a.jpg";
@@ -26,23 +37,19 @@ const NAV_LINKS = [
   { label: "Advisor", href: "#lending-advisor-chat" },
   { label: "Compare", href: "#compare-loan-programs" },
   { label: "Calculators", href: "#qualification-estimator" },
+  { label: "FAQ", href: "#frequently-asked-questions" },
   { label: "Compliance", href: "#compliance-regulatory-section" }
 ];
 
-export default function App() {
+function AppShell() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    service: "Applying for Financing — Capital Acquisition & Allocation",
-    message: ""
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactContext, setContactContext] = useState<ContactContext>({
+    sourceLabel: "Applying for Financing — Home, Investment & Business Loans"
   });
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<{ success?: boolean; message?: string } | null>(null);
+
+  const { getChatSummary } = useLoanAssistant();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,64 +57,40 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleOpenInquiry = (serviceName: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      service: serviceName || "Applying for Financing — Capital Acquisition & Allocation"
-    }));
-    setStatus(null);
-    setInquiryOpen(true);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleOpenContact = (ctx: ContactContext) => {
+    const existingSummary = ctx.chatSummary || getChatSummary() || undefined;
+    setContactContext({
+      ...ctx,
+      chatSummary: existingSummary
+    });
+    setContactOpen(true);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim()) {
-      setStatus({
-        success: false,
-        message: "Please provide both your full name and email address."
-      });
-      return;
-    }
+  const handleOpenByLabel = (serviceName: string) => {
+    handleOpenContact({
+      sourceLabel: serviceName || "Applying for Financing — Home, Investment & Business Loans",
+      loanType: serviceName || "Applying for Financing"
+    });
+  };
 
-    setSubmitting(true);
-    setStatus(null);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-      const data = await response.json();
-      if (response.ok) {
-        setStatus({
-          success: true,
-          message:
-            data.message ||
-            "Your lending inquiry has been received. A licensed officer will follow up promptly."
-        });
-        setFormData((prev) => ({
-          ...prev,
-          name: "",
-          company: "",
-          email: "",
-          phone: "",
-          message: ""
-        }));
-      } else {
-        setStatus({
-          success: false,
-          message: data.error || "Unable to submit inquiry. Please try again."
-        });
-      }
-    } catch {
-      setStatus({
-        success: false,
-        message: "Unable to reach the intake server. Please try again or call directly."
-      });
-    } finally {
-      setSubmitting(false);
-    }
+  const handleOpenPreApproval = () => {
+    handleOpenContact({
+      mode: "preapproval",
+      goal: "buy",
+      sourceLabel: "Get Pre-Approved - Start in Minutes",
+      loanType: "Pre-Approval Request"
+    });
   };
 
   return (
@@ -115,16 +98,55 @@ export default function App() {
       id="app-root"
       className="min-h-screen bg-[#040813] text-gray-100 selection:bg-gold-550 selection:text-navy-950 flex flex-col"
     >
-      {/* Sleek 3-Zone Top Brand Bar */}
+      {/* Sticky Top Header with Direct Contact Utility Bar & Primary Nav */}
       <header
         className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
           scrolled
-            ? "bg-[#040813]/92 backdrop-blur-md border-b border-gold-400/20"
-            : "bg-[#040813]/75 backdrop-blur-sm border-b border-white/5"
+            ? "bg-[#040813]/95 backdrop-blur-md border-b border-gold-400/20"
+            : "bg-[#040813]/85 backdrop-blur-sm border-b border-white/10"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Official Crest + Single-Line Wordmark */}
+        {/* Direct Contact Utility Strip (Phone + Both Emails) */}
+        <div className="bg-[#030610]/95 border-b border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] font-mono">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a
+                href={YONAS_TEL_HREF}
+                className="inline-flex items-center gap-1.5 text-white hover:text-gold-300 transition-colors font-semibold"
+              >
+                <Phone className="w-3 h-3 text-gold-400 shrink-0" />
+                <span>{YONAS_PHONE_DISPLAY}</span>
+              </a>
+              <span className="text-white/20 hidden sm:inline" aria-hidden="true">|</span>
+              <a
+                href={`mailto:${HOME_LOANS_EMAIL}`}
+                className="inline-flex items-center gap-1.5 text-gold-300 hover:text-gold-200 transition-colors"
+              >
+                <Mail className="w-3 h-3 shrink-0" />
+                <span className="hidden md:inline text-gray-400 font-sans">Home Loans:</span>
+                <span>{HOME_LOANS_EMAIL}</span>
+              </a>
+              <span className="text-white/20 hidden lg:inline" aria-hidden="true">|</span>
+              <a
+                href={`mailto:${BUSINESS_COMMERCIAL_EMAIL}`}
+                className="hidden sm:inline-flex items-center gap-1.5 text-gray-300 hover:text-gold-300 transition-colors"
+              >
+                <Mail className="w-3 h-3 text-gold-400 shrink-0" />
+                <span className="hidden md:inline text-gray-400 font-sans">Business / Commercial:</span>
+                <span>{BUSINESS_COMMERCIAL_EMAIL}</span>
+              </a>
+            </div>
+            <div className="hidden xl:flex items-center gap-2 text-[10px] text-gray-400">
+              <span>NMLS #2643979</span>
+              <span className="text-white/20" aria-hidden="true">·</span>
+              <span>NEXA Lending LLC NMLS #1660690</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main 3-Zone Brand & Navigation Row */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+          {/* Zone 1: Official Crest + Wordmark */}
           <a
             href="#yonas-capital-lending"
             className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-lg"
@@ -135,15 +157,15 @@ export default function App() {
               referrerPolicy="no-referrer"
               className="w-10 h-10 rounded-full object-cover border border-gold-400/50 shadow-md transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-white whitespace-nowrap shrink-0">
+            <span className="font-serif text-lg sm:text-xl lg:text-2xl font-semibold tracking-wide text-white whitespace-nowrap shrink-0">
               Yonas Capital
             </span>
           </a>
 
-          {/* Zone 2: 5 Concise Single-Line Navigation Links */}
+          {/* Zone 2: Concise Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300"
+            className="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -156,25 +178,25 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Prominent Gold Pre-Approval CTA + Mobile Menu Trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() =>
-                handleOpenInquiry("Applying for Financing — Capital Acquisition & Allocation")
-              }
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-md shadow-gold-500/20 whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={handleOpenPreApproval}
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-2.5 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-bold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-md shadow-gold-500/25 whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-gold-200/50"
             >
-              Apply for Financing
+              <span>Get Pre-Approved - Start in Minutes</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 text-gray-200 hover:text-gold-300 hover:border-gold-400/40 transition-colors cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-white/15 text-gray-200 hover:text-gold-300 hover:border-gold-400/40 transition-colors cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -187,7 +209,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
-              className="md:hidden border-t border-white/10 bg-[#050C1D]/98 backdrop-blur-xl px-4 py-4 space-y-3"
+              className="lg:hidden border-t border-white/10 bg-[#050C1D]/98 backdrop-blur-xl px-4 py-4 space-y-3"
             >
               <div className="flex flex-col space-y-1">
                 {NAV_LINKS.map((link) => (
@@ -201,35 +223,72 @@ export default function App() {
                   </a>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleOpenInquiry("Applying for Financing — Capital Acquisition & Allocation");
-                }}
-                className="w-full py-3 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 text-navy-950 font-semibold text-xs tracking-wide cursor-pointer"
-              >
-                Apply for Financing
-              </button>
+
+              <div className="space-y-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleOpenPreApproval();
+                  }}
+                  className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>Get Pre-Approved - Start in Minutes</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+                <p className="text-[10px] text-center text-gray-400">
+                  Starting takes minutes. Final pre-approval requires a credit review and documentation.
+                </p>
+              </div>
+
+              <div className="pt-2 border-t border-white/10 space-y-1.5 text-xs font-mono">
+                <a
+                  href={YONAS_TEL_HREF}
+                  className="flex items-center gap-2 text-white hover:text-gold-300 py-1"
+                >
+                  <Phone className="w-3.5 h-3.5 text-gold-400" />
+                  <span>Call {YONAS_PHONE_DISPLAY}</span>
+                </a>
+                <a
+                  href={`mailto:${HOME_LOANS_EMAIL}`}
+                  className="flex items-center gap-2 text-gold-300 hover:text-gold-200 py-1"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Home Loans: {HOME_LOANS_EMAIL}</span>
+                </a>
+                <a
+                  href={`mailto:${BUSINESS_COMMERCIAL_EMAIL}`}
+                  className="flex items-center gap-2 text-gray-300 hover:text-gold-300 py-1"
+                >
+                  <Mail className="w-3.5 h-3.5 text-gold-400" />
+                  <span>Business &amp; Commercial: {BUSINESS_COMMERCIAL_EMAIL}</span>
+                </a>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
       <main className="relative z-10 flex-1">
-        <YonasCapitalLendingSection onAction={handleOpenInquiry} />
+        <YonasCapitalLendingSection
+          onAction={handleOpenByLabel}
+          onOpenContact={handleOpenContact}
+        />
+        <HomebuyerFaqSection />
       </main>
 
-      {/* Quiet Brand & Regulatory Compliance Footer */}
-      <footer className="bg-[#030610] border-t border-gold-400/20 py-14 px-4 sm:px-6 lg:px-8">
+      {/* Brand, Direct Contact & Regulatory Compliance Footer */}
+      <footer className="bg-[#030610] border-t border-gold-400/20 pt-14 pb-24 md:pb-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
             <div className="flex items-center gap-4">
               <img
                 src={BRAND_CREST_URL}
                 alt="Yonas Capital crest"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-14 h-14 rounded-full object-cover border border-gold-400/50 shadow-lg"
+                className="w-14 h-14 rounded-full object-cover border border-gold-400/50 shadow-lg shrink-0"
               />
               <div>
                 <div className="font-serif text-xl sm:text-2xl font-semibold text-white tracking-wide">
@@ -241,29 +300,37 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-4 text-xs font-mono">
               <a
-                href="mailto:Yonas@YGGlobal.us"
-                className="inline-flex items-center gap-2 text-gold-300 hover:text-gold-200 transition-colors"
+                href={YONAS_TEL_HREF}
+                className="inline-flex items-center gap-2 min-h-[44px] text-white hover:text-gold-300 transition-colors font-semibold"
               >
-                <Mail className="w-4 h-4" />
-                <span>Yonas@YGGlobal.us</span>
+                <Phone className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+                <span>{YONAS_PHONE_DISPLAY}</span>
               </a>
-              <span className="text-white/20" aria-hidden="true">·</span>
+              <span className="text-white/20 hidden sm:inline" aria-hidden="true">·</span>
               <a
-                href="tel:+17208626380"
-                className="inline-flex items-center gap-2 text-white hover:text-gold-300 transition-colors"
+                href={`mailto:${HOME_LOANS_EMAIL}`}
+                className="inline-flex items-center gap-2 min-h-[44px] text-gold-300 hover:text-gold-200 transition-colors break-all sm:break-normal"
               >
-                <Phone className="w-4 h-4 text-gold-400" />
-                <span>+1 (720) 862-6380</span>
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Home Loans: {HOME_LOANS_EMAIL}</span>
+              </a>
+              <span className="text-white/20 hidden sm:inline" aria-hidden="true">·</span>
+              <a
+                href={`mailto:${BUSINESS_COMMERCIAL_EMAIL}`}
+                className="inline-flex items-center gap-2 min-h-[44px] text-gray-200 hover:text-gold-300 transition-colors break-all sm:break-normal"
+              >
+                <Mail className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+                <span>Business &amp; Commercial: {BUSINESS_COMMERCIAL_EMAIL}</span>
               </a>
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 aria-label="Back to top"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 text-gray-300 hover:text-navy-950 border border-white/10 hover:border-gold-400 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg bg-white/5 hover:bg-gold-500 text-gray-200 hover:text-navy-950 border border-white/15 hover:border-gold-400 transition-colors cursor-pointer"
               >
-                <ArrowUp className="w-4 h-4" />
+                <ArrowUp className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -286,12 +353,31 @@ export default function App() {
                 <p className="text-gray-200">
                   <strong className="text-white">Yonas Capital Investment &amp; Lending Services LLC</strong> · Yonas M. AyAlew,{" "}
                   <strong className="font-mono text-gold-300">NMLS #2643979</strong> · Sponsoring Company:{" "}
-                  <strong className="text-white">NEXA Mortgage, LLC (NEXA Lending)</strong>,{" "}
+                  <strong className="text-white">NEXA Lending LLC (NEXA Mortgage, LLC)</strong>,{" "}
                   <strong className="font-mono text-gold-300">NMLS #1660690</strong>.
                 </p>
                 <p>
-                  Actively licensed as a Mortgage Loan Originator in California, Colorado, Georgia, Michigan, Mississippi, and New Hampshire. Equal Housing Opportunity · Equal Housing Lender.
+                  Actively licensed as a Mortgage Loan Originator in California, Colorado, Georgia, Michigan, Mississippi, and New Hampshire.{" "}
+                  <strong className="text-gray-200">Equal Housing Opportunity</strong> · Equal Housing Lender.
                 </p>
+                <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  <a
+                    href="https://www.nmlsconsumeraccess.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-gold-300 hover:text-gold-200 underline underline-offset-4 font-mono text-[11px] transition-colors"
+                  >
+                    <span>NMLS Consumer Access (nmlsconsumeraccess.org)</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                  <span className="text-white/20" aria-hidden="true">·</span>
+                  <a
+                    href={YONAS_SMS_HREF}
+                    className="text-gray-300 hover:text-gold-300 font-mono text-[11px] transition-colors"
+                  >
+                    Text {YONAS_PHONE_DISPLAY}
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -302,184 +388,59 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Consultation & Financing Application Modal */}
-      <AnimatePresence>
-        {inquiryOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.18 }}
-              className="w-full max-w-xl bg-[#071124] border border-gold-400/35 rounded-2xl shadow-2xl p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto"
-            >
-              <button
-                type="button"
-                onClick={() => setInquiryOpen(false)}
-                aria-label="Close inquiry modal"
-                className="absolute top-5 right-5 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      {/* Sticky Bottom Contact Bar on Mobile (Call | Text | Email) */}
+      <nav
+        aria-label="Mobile quick contact bar"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#050C1D]/96 backdrop-blur-lg border-t border-gold-400/35 px-2 py-2 shadow-[0_-8px_30px_rgba(0,0,0,0.75)]"
+      >
+        <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
+          <a
+            href={YONAS_TEL_HREF}
+            className="flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 text-navy-950 font-bold text-xs shadow-md"
+          >
+            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Call</span>
+          </a>
+          <a
+            href={YONAS_SMS_HREF}
+            className="flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] rounded-xl bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 font-semibold text-xs"
+          >
+            <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+            <span>Text</span>
+          </a>
+          <button
+            type="button"
+            onClick={() =>
+              handleOpenContact({
+                sourceLabel: "Direct Email Inquiry",
+                loanType: "Financing Inquiry"
+              })
+            }
+            className="flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] rounded-xl bg-[#0D1B38] border border-gold-400/45 text-gold-200 font-semibold text-xs cursor-pointer"
+          >
+            <Mail className="w-3.5 h-3.5 text-gold-400 shrink-0" aria-hidden="true" />
+            <span>Email</span>
+          </button>
+        </div>
+      </nav>
 
-              <div className="flex items-start gap-4 mb-6 pr-8">
-                <img
-                  src={BRAND_CREST_URL}
-                  alt="Yonas Capital crest"
-                  referrerPolicy="no-referrer"
-                  className="w-12 h-12 rounded-full object-cover border border-gold-400/50 shrink-0 mt-0.5"
-                />
-                <div className="space-y-1">
-                  <div className="text-[11px] font-mono text-gold-300 tracking-wide">
-                    Yonas Capital Lending · NMLS #2643979
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-white leading-tight">
-                    Apply for Financing or Request Advisory
-                  </h2>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    Share your capital acquisition, allocation, or mortgage goal. Yonas M. AyAlew will respond with structured wholesale options across 300+ lending partners.
-                  </p>
-                </div>
-              </div>
+      {/* Floating AI Loan Assistant (Bottom-Right on Every Section) */}
+      <FloatingLoanAssistant onOpenContact={handleOpenContact} />
 
-              {status && (
-                <div
-                  className={`p-3.5 mb-5 rounded-lg text-xs flex items-start gap-2.5 ${
-                    status.success
-                      ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
-                      : "bg-rose-500/10 border border-rose-500/30 text-rose-300"
-                  }`}
-                >
-                  {status.success ? (
-                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
-                  )}
-                  <p className="leading-relaxed">{status.message}</p>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="text-[11px] font-medium text-gold-300 block mb-1.5">
-                    Selected Financing Program / Inquiry
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full bg-[#040916] border border-gold-400/30 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-gold-200 focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="text-[11px] font-medium text-gray-300 block mb-1.5">
-                      Full Name *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="Your full name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-[#040916] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-medium text-gray-300 block mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="you@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-[#040916] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="text-[11px] font-medium text-gray-300 block mb-1.5">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="+1 (555) 000-0000"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-[#040916] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-medium text-gray-300 block mb-1.5">
-                      Entity / Company (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="LLC or Business Name"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full bg-[#040916] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-[11px] font-medium text-gray-300 block mb-1.5">
-                    Financing Goal &amp; Notes
-                  </label>
-                  <textarea
-                    rows={3}
-                    placeholder="Target loan amount, property type, timeline, or capital allocation details..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-[#040916] border border-white/10 focus:border-gold-400 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-xs tracking-wide transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Submitting Request...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Submit Financing Inquiry</span>
-                    </>
-                  )}
-                </button>
-              </form>
-
-              <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-gray-400">
-                <a
-                  href="mailto:Yonas@YGGlobal.us"
-                  className="inline-flex items-center gap-1.5 text-gold-300 hover:text-gold-200 transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>Yonas@YGGlobal.us</span>
-                </a>
-                <a
-                  href="tel:+17208626380"
-                  className="inline-flex items-center gap-1.5 text-white hover:text-gold-300 transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-gold-400" />
-                  <span>+1 (720) 862-6380</span>
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* Reusable Direct Contact & Pre-Approval Modal (Call / Text / Prefilled Mailto) */}
+      <ContactModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+        context={contactContext}
+      />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LoanAssistantProvider>
+      <AppShell />
+    </LoanAssistantProvider>
   );
 }

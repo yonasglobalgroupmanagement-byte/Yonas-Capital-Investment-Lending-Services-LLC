@@ -69,7 +69,7 @@ export function generateCompliancePdf(data?: ComplianceAuditData): {
   streamContent += "BT\n";
   streamContent += "/F1 16 Tf\n";
   streamContent += "50 740 Td\n";
-  streamContent += `(${sanitize("YONAS GLOBAL GROUP LLC - COMPLIANCE AUDIT DOSSIER")}) Tj\n`;
+  streamContent += `(${sanitize("YONAS GLOBAL GROUP LLC - COMPLIANCE AUDIT REPORT")}) Tj\n`;
 
   streamContent += "/F2 10 Tf\n";
   streamContent += "0 -18 Td\n";
@@ -114,7 +114,7 @@ export function generateCompliancePdf(data?: ComplianceAuditData): {
 
     if (std.commitment) {
       streamContent += "0 -11 Td\n";
-      streamContent += `(${sanitize(`Operational Protocol: ${std.commitment}`)}) Tj\n`;
+      streamContent += `(${sanitize(`Compliance Commitment: ${std.commitment}`)}) Tj\n`;
     }
     yOffset = -16;
   });

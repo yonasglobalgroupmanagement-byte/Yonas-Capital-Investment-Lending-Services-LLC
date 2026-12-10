@@ -1,4 +1,4 @@
-import React, { useState, useId } from "react";
+import React, { useState, useId, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Coins, 
@@ -60,12 +60,15 @@ import ExecutiveInquiryAccordion from "./ExecutiveInquiryAccordion";
 import YonasLoanProgramsCatalog from "./YonasLoanProgramsCatalog";
 import QualificationEstimator, {
   BorrowerSituationTag,
-  EstimatorPropertyType
+  EstimatorPropertyType,
+  PROPERTY_TYPE_CHOICES
 } from "./QualificationEstimator";
 import EligibilityCalculator from "./EligibilityCalculator";
-import CompareLoanPrograms from "./CompareLoanPrograms";
+import CompareLoanPrograms, { ALL_COMPARABLE_LOAN_PROGRAMS } from "./CompareLoanPrograms";
 import YonasLendingAdvisorChat from "./YonasLendingAdvisorChat";
 import AmortizationSchedulePreview from "./AmortizationSchedulePreview";
+import { ContactContext } from "../utils/contactRouting";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import heroTwilightEstate from "../assets/images/hero_twilight_estate_1796864693725.jpg";
 import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
 import goalCommercialTower from "../assets/images/goal_commercial_tower_1796864694955.jpg";
@@ -124,7 +127,7 @@ const HOW_WE_HELP_PILLARS = [
       "Standardize balance sheets, income statements, tax schedules, and cash flow reconciliations.",
       "Clear documentation gap analysis before approaching credit committees or underwriter portals.",
       "Professional use-of-funds narratives that substantiate requested capital amounts.",
-      "Borrower financial profiles tailored to institutional underwriting guidelines."
+      "Borrower financial profiles organized to match lender underwriting guidelines."
     ],
     metricValue: "98.4%",
     metricLabel: "First-Pass Readiness Rate"
@@ -263,127 +266,45 @@ const START_STEPS = [
     completionPercentage: 33,
     icon: Target,
     deliverables: [
-      "Financing Goal & Target Sizing Statement",
-      "Capital Use & Allocation Breakdown",
-      "Preliminary Underwriting Feasibility Check"
+      "Financing Goal & Target Loan Size",
+      "Clear Funding & Use-of-Funds Plan",
+      "Preliminary Loan Feasibility Check"
     ],
-    clarityInsight: "Defining the exact capital use and timeline upfront eliminates 42% of preliminary underwriter friction."
+    clarityInsight: "Defining your funding goal and timeline upfront removes much of the back-and-forth during lender review."
   },
   {
     step: "02",
     phase: "Diagnostics & Preparation",
     title: "Understand what needs preparation.",
     desc: "We review the available information, identify documentation needs, and define the scope of support.",
-    detail: "We evaluate your financial statements, tax filings, and collateral records against typical institutional requirements to diagnose information gaps before any lender review.",
+    detail: "We review your financial statements, tax filings, and property records against lender underwriting checklists to spot any missing items before submission.",
     timeline: "48 - 72 Hours",
     statusBadge: "Phase 2: Gap Resolution",
     completionPercentage: 66,
     icon: FileCheck,
     deliverables: [
-      "Tax Return & P&L Gap Audit Matrix",
-      "Debt Schedule & DSCR Stress Model",
-      "Document Remediation & Organization Plan"
+      "Tax Return & P&L Gap Checklist",
+      "Debt Schedule & Cash-Flow Review",
+      "Document Organization Plan"
     ],
-    clarityInsight: "Diagnosing documentation gaps before lender review accelerates formal term sheet delivery by ~2.4x."
+    clarityInsight: "Solving documentation gaps before lender review speeds up formal loan terms by ~2.4x."
   },
   {
     step: "03",
     phase: "Submission & Placement",
     title: "Move forward with an organized next step.",
     desc: "Develop your financing package and take confident steps toward your financing conversation.",
-    detail: "Receive an organized readiness dossier, clear capital plan, and authorized coordination framework designed to optimize approval speed and transaction terms.",
+    detail: "Receive an organized loan package, clear funding plan, and step-by-step lender guidance designed to speed up approval and secure competitive terms.",
     timeline: "Ready for Underwriters",
     statusBadge: "Phase 3: Placement Clearance",
     completionPercentage: 100,
     icon: ShieldCheck,
     deliverables: [
-      "Audit-Grade Institutional Presentation Dossier",
-      "Direct Lender Packaging Coordination",
-      "Underwriter Review & Clearance Roadmap"
+      "Underwriter-Ready Loan Package",
+      "Direct Lender Submission Support",
+      "Step-by-Step Closing Roadmap"
     ],
-    clarityInsight: "A fully prepared, audit-grade file commands priority placement with institutional credit committees."
-  }
-];
-
-// 13-Page Business Plan Dossier Data (Dated October 16, 2026)
-const DOSSIER_PAGES = [
-  {
-    page: 1,
-    title: "Executive Summary & Sovereign Purpose",
-    subtitle: "Division 04 - Yonas Capital Investment & Lending Services LLC",
-    content: "Yonas Capital Investment & Lending Services LLC is established as an elite capital planning, borrower readiness, and lending coordination division under the sovereign strategic coordination of Yonas Global Group LLC. Designed to eliminate documentation friction in residential and commercial capital markets, the entity prepares borrowers for institutional funding discussions with structured, audit-grade packages."
-  },
-  {
-    page: 2,
-    title: "Parent Scope Oversight & Corporate Governance",
-    subtitle: "Yonas Global Group LLC Sovereign Architecture",
-    content: "All operational parameters, ethical lending standards, and sovereign compliance protocols are directly overseen by Yonas Global Group LLC. The corporate governance structure mandates absolute transparency, firewall-protected client confidentiality, zero conflict-of-interest broker partnerships, and adherence to non-depository fiduciary coordination principles."
-  },
-  {
-    page: 3,
-    title: "Market Problem & The Underwriting Gap",
-    subtitle: "Systemic Inefficiencies in Unprepared Borrower Packaging",
-    content: "Over 68% of commercial and investment loan applications face delays or denials due to incomplete financial presentation, mismatched debt structures, or unorganized documentation. Yonas Capital bridges this gap by acting as a dedicated readiness filter, ensuring financing requests meet underwriter requirements prior to formal submission."
-  },
-  {
-    page: 4,
-    title: "Strategic Focus: Borrower Readiness Services",
-    subtitle: "Turnkey Financial Assembly & Presentation Systems",
-    content: "Our readiness methodology includes standardization of multi-year profit & loss reports, balance sheets, Schedule K-1s, personal financial statements (PFS), asset verifications, and operating pro-formas. We eliminate ambiguity so lenders can underwrite with immediate confidence."
-  },
-  {
-    page: 5,
-    title: "Strategic Focus: Capital Planning & Sizing",
-    subtitle: "Debt Service Optimization & Stress-Testing Models",
-    content: "We prevent over-leveraging and ill-timed borrowing obligations. Through parametric stress-testing against interest rate adjustments and revenue variance, we calculate exact capital requirements and advise on optimal debt structures (fixed vs. variable, amortizing vs. interest-only)."
-  },
-  {
-    page: 6,
-    title: "Commercial & Business Capital Facilities",
-    subtitle: "Working Capital, Equipment, and Corporate Expansion Lines",
-    content: "Providing structured readiness for credit lines ($250K - $10M+), equipment financing, inventory revolving lines, and growth-oriented bridge facilities. Each presentation articulates the operational ROI of the requested funds and the client's historical debt coverage capability."
-  },
-  {
-    page: 7,
-    title: "Commercial Real Estate & Development Bridge Facilities",
-    subtitle: "Acquisition, Value-Add, and Construction Financing Packages",
-    content: "Preparing comprehensive project books for commercial acquisitions, industrial redevelopments, multi-family developments, and construction bridges. Packages incorporate third-party feasibility studies, budget pro-formas, contractor draw schedules, and exit capitalization plans."
-  },
-  {
-    page: 8,
-    title: "Residential Mortgages, HELOCs & HELOANs",
-    subtitle: "Authorized Residential Readiness & Coordination Framework",
-    content: "Coordination support for high-balance residential purchases, Home Equity Lines of Credit (HELOCs), and fixed-rate Home Equity Loans (HELOANs). Support focuses on documenting self-employed income, complex asset holdings, and verifying title readiness through appropriately licensed lenders."
-  },
-  {
-    page: 9,
-    title: "Debt Service Coverage Ratio (DSCR) Portfolio Loans",
-    subtitle: "Specialized Investment Property Financing Architecture",
-    content: "For real estate investors seeking asset-based qualification without personal income tax verification. We package trailing-12 rent rolls, leases, market appraisal comps, and calculated DSCR ratios (>1.25x) to expedite institutional loan commitments."
-  },
-  {
-    page: 10,
-    title: "Industry Leading Funding Time Loan Structuring",
-    subtitle: "Workflow Automation & Underwriting Velocity Benchmarks",
-    content: "Through pre-cleared documentation and standardized deal-room folders, Yonas Capital clients experience an average approval velocity of 14.2 days—a 73% reduction compared to the 52.6-day industry average for commercial financing."
-  },
-  {
-    page: 11,
-    title: "Wholesale Banking Network & Rate Negotiation Advantage",
-    subtitle: "Multiple Wholesale Lenders vs. Captive Retail Single-Bank",
-    content: "Operating as an independent mortgage originator, Yonas shops across multiple wholesale banking partners rather than a single bank. We are able to negotiate rates, pricing, and terms directly with wholesale desks, securing competitive deals across Conventional, FHA, VA, USDA, Jumbo, and DSCR programs."
-  },
-  {
-    page: 12,
-    title: "Compliance, NMLS Licensure & Regulatory Governance",
-    subtitle: "Licensed Independent Mortgage Lending Officer (NMLS ID: 2643979)",
-    content: "Yonas holds active licensure via the Nationwide Multistate Licensing System (NMLS ID: 2643979), maintaining strict adherence to the federal SAFE Act, annual continuing education (CE), RESPA, TILA, and federal/state consumer financial protection laws."
-  },
-  {
-    page: 13,
-    title: "5-Year Growth Trajectory & Capital Allocation Roadmap",
-    subtitle: "Scaling Nationwide Borrower Readiness Infrastructure (2026-2031)",
-    content: "Expansion plans project scaling digital intake nodes to 50 sovereign markets, launching proprietary automated readiness scoring, and deploying institutional capital syndication desks across North American commercial and multi-family corridors."
+    clarityInsight: "A clean, complete loan file helps underwriters review and approve your request much faster."
   }
 ];
 
@@ -438,14 +359,14 @@ export const MLO_ROLES = [
     ],
     icon: Scale,
     badge: "Wholesale Rate Negotiation",
-    wholesaleAdvantage: "Pitting wholesale institutional lenders against one another to negotiate the lowest rates and borrower fees available."
+    wholesaleAdvantage: "Comparing 300+ wholesale lenders side by side to negotiate competitive rates and lower borrower fees."
   },
   {
     id: "processing-docs",
     number: "03",
     title: "Application Processing & Documentation",
     subtitle: "Complete Underwriting Packaging & Multi-Party Deal Facilitation",
-    description: "Auditing complete loan files, compiling compliance dossiers, and bridging communication across all transaction stakeholders.",
+    description: "Reviewing complete loan files, organizing required disclosure paperwork, and keeping communication clear across everyone involved in your closing.",
     responsibilities: [
       {
         task: "Collect & Verify Documents",
@@ -628,7 +549,7 @@ const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
     governingStatute: "Consumer Credit Protection Act of 1968 & Dodd-Frank Wall Street Reform Act",
     codification: "15 U.S.C. § 1601 et seq. // 12 CFR Part 1026",
     regulatoryAuthority: "Consumer Financial Protection Bureau (CFPB)",
-    statusBadge: "100% TRID Aligned Protocol",
+    statusBadge: "100% TRID Compliant",
     icon: Scale,
     headline: "Transparent APR Disclosures, TRID Standard Estimates & Anti-Steering Protection",
     description: "Enacted to protect borrowers in credit transactions, TILA requires clear, meaningful, and upfront disclosure of loan terms and the True Cost of Credit. Under TRID, borrowers receive itemized Loan Estimates and Closing Disclosures with strict tolerance limits, while MLO compensation is legally insulated from interest rates, terms, or fees.",
@@ -657,7 +578,7 @@ const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
       "Protection from predatory loan steering, rate inflation kickbacks, or unapproved lender fee increases."
     ],
     verificationMetric: {
-      label: "TRID Disclosure Protocol",
+      label: "TRID Disclosure Standard",
       value: "3-Day Rule",
       sublabel: "Binding Loan Estimate & Closing Disclosure Tolerances Enforced"
     }
@@ -752,9 +673,13 @@ const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
 
 interface YonasCapitalLendingSectionProps {
   onAction?: (serviceName: string) => void;
+  onOpenContact?: (context: ContactContext) => void;
 }
 
-export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLendingSectionProps) {
+export default function YonasCapitalLendingSection({
+  onAction,
+  onOpenContact
+}: YonasCapitalLendingSectionProps) {
   // SVG Gradient IDs
   const areaGradientId = useId();
   const barGradientId = useId();
@@ -764,13 +689,13 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
   const [activePillar, setActivePillar] = useState<string>("readiness");
   const [metricsHorizon, setMetricsHorizon] = useState<"t12m" | "quarterly" | "stages">("t12m");
   const [activeMetricTab, setActiveMetricTab] = useState<"approvalTime" | "completionRate" | "satisfaction">("approvalTime");
-  const [showDossierModal, setShowDossierModal] = useState<boolean>(false);
-  const [currentDossierPage, setCurrentDossierPage] = useState<number>(1);
 
   // Compliance & Regulatory (SAFE Act, TILA, RESPA) State
   const [selectedComplianceIdx, setSelectedComplianceIdx] = useState<number>(0);
   const [complianceTab, setComplianceTab] = useState<"all" | "statutory" | "borrowerRights">("all");
   const [showStatuteModal, setShowStatuteModal] = useState<boolean>(false);
+  const statuteModalRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(showStatuteModal, statuteModalRef, () => setShowStatuteModal(false));
   const [isDownloadingReport, setIsDownloadingReport] = useState<boolean>(false);
   const [downloadNotification, setDownloadNotification] = useState<{ id: string; fileName: string; timestamp: string } | null>(null);
 
@@ -852,8 +777,38 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
 
   const readinessScore = calculateReadinessScore();
 
-  const handleCta = (serviceTag?: string) => {
-    const target = serviceTag || "Yonas Capital Investment & Lending Services LLC - Financing Readiness Consultation";
+  const getCurrentCreditRangeLabel = (): string => {
+    if (estNoFicoMode) return "No FICO / Alternative Credit";
+    if (estCreditScore >= 740) return "740+ (Excellent)";
+    if (estCreditScore >= 680) return "680–739 (Good)";
+    if (estCreditScore >= 620) return "620–679 (Fair)";
+    if (estCreditScore >= 580) return "580–619 (Flexible)";
+    return "Below 580";
+  };
+
+  const handleCta = (serviceTag?: string, overrides?: Partial<ContactContext>) => {
+    const target =
+      serviceTag || "Yonas Capital Investment & Lending Services LLC - Financing Readiness Consultation";
+    const comparedNames = compareProgramIds
+      .map((id) => ALL_COMPARABLE_LOAN_PROGRAMS.find((p) => p.id === id)?.name)
+      .filter((name): name is string => Boolean(name));
+    const propertyLabel =
+      PROPERTY_TYPE_CHOICES.find((choice) => choice.id === estPropertyType)?.label ||
+      estPropertyType;
+
+    if (onOpenContact) {
+      onOpenContact({
+        sourceLabel: target,
+        loanType: target,
+        programsCompared: comparedNames,
+        creditRange: getCurrentCreditRangeLabel(),
+        propertyType: propertyLabel,
+        loanAmount: estLoanAmount,
+        ...overrides
+      });
+      return;
+    }
+
     if (onAction) {
       onAction(target);
     } else {
@@ -873,8 +828,8 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
       <div className="absolute inset-x-0 top-0 h-[980px] pointer-events-none overflow-hidden">
         <img
           src={heroTwilightEstate}
-          alt=""
-          aria-hidden="true"
+          alt="Twilight view of modern luxury residential homes"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center opacity-35 scale-[1.02]"
         />
@@ -904,12 +859,12 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               NMLS ID: 2643979
             </span>
             <span className="text-gold-400/70 hidden sm:inline" aria-hidden="true">·</span>
-            <span className="text-gray-300 font-sans hidden sm:inline">
+            <span className="text-gray-200 font-sans hidden sm:inline">
               Powered by NEXA Lending
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
             Yonas Capital Investment &amp;{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-300 to-gold-500">
               Lending Services LLC
@@ -917,14 +872,14 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
           </h1>
 
           {/* Clean Unboxed Capabilities Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-gray-300">
-            <span className="text-gold-200 font-medium">Capital Allocation</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-gray-200">
+            <span className="text-gold-200 font-medium">Smart Loan Structuring</span>
             <span className="text-gold-400/60" aria-hidden="true">·</span>
             <span>Borrower Readiness</span>
             <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span>Capital Planning</span>
+            <span>Financial Planning</span>
             <span className="text-gold-400/60" aria-hidden="true">·</span>
-            <span>Lending Coordination</span>
+            <span>Lending Guidance</span>
             <span className="text-gold-400/60" aria-hidden="true">·</span>
             <span className="text-gold-300 font-medium">Wholesale Rate Negotiation</span>
           </div>
@@ -935,6 +890,8 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               <img
                 src={UPLOADED_BRAND_BANNER_URL}
                 alt="Yonas Capital Lending Powered by NEXA Lending — Home, Refinance, HELOC, HELOAN, DSCR, Investment, Commercial, and SBA Business Loans"
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
@@ -943,7 +900,7 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
           </div>
 
           {/* Master Wholesale Advantage Headline */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#071226]/90 border border-gold-400/30 text-center shadow-2xl space-y-3 max-w-4xl mx-auto">
+          <div className="p-5 sm:p-8 rounded-2xl bg-[#071226]/90 border border-gold-400/30 text-center shadow-2xl space-y-3 max-w-4xl mx-auto">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono text-gold-300 tracking-wider uppercase">
               <span className="font-semibold">300+ Wholesale Lenders</span>
               <span className="text-gold-400/50" aria-hidden="true">·</span>
@@ -954,49 +911,60 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
             <div className="text-lg sm:text-xl md:text-2xl font-serif font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-100 to-gold-400 [text-wrap:balance]">
               We Are Able to Negotiate Rates With Our Multiple Banking Partners
             </div>
-            <p className="text-xs sm:text-sm text-gray-300 font-sans max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-gray-200 font-sans max-w-3xl mx-auto leading-relaxed">
               An independent licensed Mortgage Loan Originator (MLO)—operating as a mortgage broker through an independent brokerage—works with multiple wholesale lenders rather than a single bank to find, compare, and structure competitive financing.
             </p>
           </div>
 
-          {/* Master Tagline & Finalized Value Proposition */}
+          {/* Master Tagline & Plain-English Value Proposition */}
           <div className="max-w-3xl mx-auto space-y-3 pt-1">
             <p className="text-lg sm:text-xl text-gray-100 font-light leading-relaxed [text-wrap:balance]">
-              Bring clarity to your next financing move. Growing a business, purchasing property, or preparing for an investment starts with a clear financial plan.
+              Bring clarity to your next financing move. Buying a home, growing a business, or purchasing an investment property starts with a clear plan.
             </p>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto">
-              We help business owners, real estate investors, and prospective borrowers acquire capital and allocate capital strategically—organizing their financial information, clarifying their funding needs, through bespoke structuring of their loans with our lending partners.
+            <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl mx-auto">
+              We help homebuyers, business owners, and real estate investors secure financing and put their money to work wisely—organizing your financial details, clarifying what you need, and tailoring the right loan with our lending partners.
             </p>
           </div>
 
-          {/* Primary Decision Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-            <button
-              type="button"
-              onClick={() => handleCta("Applying for Financing — Capital Acquisition & Allocation")}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 text-navy-950 font-semibold text-sm tracking-wide hover:from-gold-300 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-lg shadow-gold-500/20 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Apply for Financing</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
+          {/* Primary Decision Actions (Centered & Balanced 3-Button Row) */}
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 max-w-3xl mx-auto">
+              <button
+                type="button"
+                onClick={() =>
+                  handleCta("Get Pre-Approved - Start in Minutes", {
+                    mode: "preapproval",
+                    goal: "buy"
+                  })
+                }
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-sm tracking-wide hover:from-gold-200 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/30 sm:whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-gold-200/60"
+              >
+                <span>Get Pre-Approved - Start in Minutes</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => handleCta("Financing Readiness Consultation")}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0A1730] hover:bg-[#102246] text-white border border-gold-400/35 font-medium text-sm tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Schedule Readiness Consultation</span>
-              <ArrowUpRight className="w-4 h-4 text-gold-400" />
-            </button>
+              <button
+                type="button"
+                onClick={() => handleCta("Applying for Financing — Home, Investment & Business Loans")}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-[#0D1C3A] hover:bg-[#13264D] text-gold-200 border border-gold-400/50 font-semibold text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Apply for Financing</span>
+                <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setShowDossierModal(true)}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-gray-200 hover:text-white border border-white/10 transition-colors duration-200 text-sm whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <BookOpen className="w-4 h-4 text-gold-400" />
-              <span>13-Page Growth Outline</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => handleCta("Schedule Readiness Consultation")}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-lg bg-[#0A1730] hover:bg-[#102246] text-white border border-white/15 hover:border-gold-400/35 font-medium text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Schedule Readiness Consultation</span>
+                <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+
+            <p className="text-xs text-gray-300 text-center">
+              Starting takes minutes. Final pre-approval requires a credit review and documentation.
+            </p>
           </div>
 
           {/* Clean Quick-Jump Interactive Tool Bar */}
@@ -1033,7 +1001,7 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               href="#eligibility-calculator"
               className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
             >
-              Eligibility Calculator
+              Program Fit Estimator
             </a>
             <span className="text-white/15" aria-hidden="true">·</span>
             <a
@@ -1273,7 +1241,7 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               </div>
               <div className="mt-3 flex items-center gap-2 text-xs text-amber-400 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>1,480+ verified readiness &amp; lending audits</span>
+                <span>98 verified clients</span>
               </div>
               <div className="mt-2 text-[11px] text-gray-400 leading-relaxed font-light">
                 Measured across borrower clarity, transparent cost analysis, and coordination ease.
@@ -1320,8 +1288,11 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
             </div>
 
             {/* Dynamic Animated Chart Display */}
-            <div className="h-[280px] sm:h-[340px] w-full" key={`chart-container-${activeMetricTab}-${metricsHorizon}`}>
-              <ResponsiveContainer width="100%" height="100%">
+            <div
+              className="h-[310px] min-h-[280px] sm:h-[340px] w-full min-w-[240px]"
+              key={`chart-container-${activeMetricTab}-${metricsHorizon}`}
+            >
+              <ResponsiveContainer width="100%" height={310} minWidth={200}>
                 {activeMetricTab === "approvalTime" ? (
                   <AreaChart 
                     data={APPROVAL_TIME_DATA} 
@@ -1482,8 +1453,8 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span>Audited Underwriting Records: Q4 2025 - Q3 2026</span>
               </div>
-              <div className="text-gray-300">
-                Sovereign coordination protocol monitored by Yonas Global Group LLC
+              <div className="text-gray-200">
+                Quality-checked loan preparation backed by Yonas Global Group LLC
               </div>
             </div>
           </div>
@@ -1494,45 +1465,45 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
         {/* ========================================================= */}
         <div className="space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold">
+            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold">
               Practical Methodology
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif text-white">
               Turn your funding goal into a well-prepared request
             </h2>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
               A financing request should explain what you need, how you plan to use the funds, and how repayment fits your financial situation. Yonas helps you bring those details together, identify documentation gaps, and understand the next steps. You gain a clearer picture of what is ready, what needs attention, and which questions to ask before moving forward.
             </p>
           </div>
 
           {/* 3 Practical Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/5 hover:border-gold-400/30 transition-all space-y-3">
+            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
               <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <FileSpreadsheet className="w-5 h-5" />
+                <FileSpreadsheet className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-serif text-white">Better-Organized Documents</h3>
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                Bring financial records, profit-and-loss reports, and supporting filings into an organized, institutional-grade presentation that underwriter desks can review immediately.
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Bring your income records, financial statements, and supporting paperwork into a clean, lender-ready package that underwriters can review right away.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/5 hover:border-gold-400/30 transition-all space-y-3">
+            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
               <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <TrendingUp className="w-5 h-5" />
+                <TrendingUp className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-serif text-white">Clearer Communication</h3>
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                Articulate your funding purpose, capital deployment strategy, and repayment mechanics with transparency, eliminating ambiguity before lender discussions begin.
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Clearly explain your goals, how you plan to use the funds, and how the monthly payment fits your budget—removing confusion before lender discussions begin.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/5 hover:border-gold-400/30 transition-all space-y-3">
+            <div className="p-6 rounded-xl bg-white/[0.02] border border-white/10 hover:border-gold-400/30 transition-all space-y-3">
               <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400">
-                <CheckCircle2 className="w-5 h-5" />
+                <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-serif text-white">A Defined Next Step</h3>
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                 Know exactly what documentation is missing, how long underwriting will take, and which questions you should ask financing providers regarding fees, terms, and requirements.
               </p>
             </div>
@@ -1547,17 +1518,21 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
           <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden border-b border-gold-400/20 bg-gradient-to-br from-[#08152E] to-[#040813]">
             <img
               src={executiveAdvisoryVault}
-              alt="Private wealth advisory suite overlooking twilight skyline"
+              alt="Private mortgage and business lending advisory office overlooking twilight skyline"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071226] via-[#071226]/70 to-[#040813]/45" />
-            <div className="absolute inset-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-end">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="absolute inset-0 p-5 sm:p-8 lg:p-10 flex flex-col justify-end">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
                 <div className="flex items-start sm:items-center gap-4 max-w-3xl">
                   <img
                     src={UPLOADED_BRAND_CREST_URL}
                     alt="Yonas Capital crest"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border border-gold-400/60 shadow-xl shrink-0"
                   />
@@ -1697,8 +1672,8 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                               Role &amp; Responsibility {currentRole.number} of 05
                             </span>
                             <span className="text-gray-500">•</span>
-                            <span className="text-[11px] font-mono text-gray-400">
-                              NMLS Verified Protocol
+                            <span className="text-[11px] font-mono text-gray-300">
+                              NMLS Verified Standard
                             </span>
                           </div>
                           <h3 className="text-xl sm:text-2xl font-serif text-white font-medium mt-0.5">
@@ -1954,18 +1929,19 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                           <ShieldCheck className="w-4 h-4 text-gold-400" />
                           <span>Standardized Coordination</span>
                         </div>
-                        <p className="text-gray-400 text-[11px] leading-relaxed">
-                          Yonas Capital structures financial materials into formats directly recognized by institutional underwriters and commercial credit committees.
+                        <p className="text-gray-300 text-xs leading-relaxed">
+                          Yonas Capital organizes your financial documents into the clear format mortgage underwriters and commercial lenders expect to see.
                         </p>
                       </div>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => handleCta(`Readiness Consultation - ${current.shortTitle}`)}
-                      className="w-full py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 min-h-[44px] rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Inquire About {current.shortTitle}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -1979,14 +1955,14 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
         {/* ========================================================= */}
         <div className="space-y-8">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold">
+            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold">
               Objective-Driven Coverage
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif text-white">
               Support for your business and property goals
             </h2>
-            <p className="text-sm sm:text-base text-gray-300">
-              Whether you represent an enterprise expanding operations, a property developer coordinating construction bridges, or an investor scaling multi-unit portfolios, preparation is tailored to your objective.
+            <p className="text-sm sm:text-base text-gray-200">
+              Whether you are buying a home, expanding a business, building a project, or growing a rental portfolio, our loan preparation is tailored to your goal.
             </p>
           </div>
 
@@ -2005,6 +1981,8 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                       <img
                         src={goal.image}
                         alt={goal.imageAlt}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                       />
@@ -2228,9 +2206,9 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
         {/* ========================================================= */}
         <div className="space-y-10" id="three-steps-to-get-started">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/10 border border-gold-400/20">
-              <Compass className="w-3.5 h-3.5 text-gold-400" />
-              Three Steps to Get Started • Sovereign Underwriting Track
+            <span className="text-xs font-mono tracking-widest text-gold-300 uppercase font-semibold inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/10 border border-gold-400/20">
+              <Compass className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
+              Three Simple Steps to Get Started
             </span>
             <h2 className="text-2xl sm:text-4xl font-serif text-white">
               Three Steps to Get Started
@@ -2891,10 +2869,10 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                     <button
                       type="button"
                       onClick={() => setShowStatuteModal(true)}
-                      className="px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold font-mono text-xs transition-all shadow-md shadow-gold-500/20 flex items-center gap-2 cursor-pointer"
+                      className="px-4 py-2.5 min-h-[44px] rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold font-mono text-xs transition-all shadow-md shadow-gold-500/20 flex items-center gap-2 cursor-pointer"
                     >
-                      <BookOpen className="w-4 h-4" />
-                      <span>Full Statutory Dossier</span>
+                      <BookOpen className="w-4 h-4" aria-hidden="true" />
+                      <span>Full Legal Disclosures</span>
                     </button>
                     <button
                       type="button"
@@ -2978,20 +2956,24 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
                   </div>
                 </div>
 
-                {/* Bottom Sovereign Accountability Note */}
+                {/* Bottom Accountability Note */}
                 <div className="p-4 rounded-xl bg-gradient-to-r from-gold-950/40 via-navy-950/60 to-gold-950/40 border border-gold-400/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
                   <div className="flex items-center gap-3">
-                    <div className="relative flex h-3 w-3 shrink-0">
+                    <div className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 compliance-beacon-pulse"></span>
                     </div>
-                    <span className="text-gray-300">
-                      Real-Time Compliance Monitoring: <strong className="text-emerald-300">Active &amp; Verified</strong> • NMLS ID #2643979
+                    <span className="text-gray-200">
+                      Active Federal Compliance Monitoring: <strong className="text-emerald-300">Verified</strong> • NMLS ID #2643979
                     </span>
                   </div>
-                  <span className="text-gold-300 text-[11px] underline cursor-pointer" onClick={() => setShowStatuteModal(true)}>
+                  <button
+                    type="button"
+                    onClick={() => setShowStatuteModal(true)}
+                    className="text-gold-300 hover:text-gold-200 text-xs underline underline-offset-4 cursor-pointer min-h-[44px] px-2"
+                  >
                     Read Full Consumer Rights Documentation →
-                  </span>
+                  </button>
                 </div>
               </motion.div>
             );
@@ -3072,129 +3054,56 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
             <strong>Yonas Capital Investment &amp; Lending Services LLC</strong> supports borrower readiness, capital planning, financial document preparation, and authorized wholesale lending coordination under the strategic oversight of Yonas Global Group LLC. As an independent brokerage, we work with multiple wholesale lenders rather than a captive single bank. Loan commitments, final rates, and approval contingencies are subject to underwriting evaluation, property appraisal, borrower qualification, and applicable state/federal regulatory guidelines.
           </p>
 
-          <div className="pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-gray-400">
-            <span>Sovereign Parent Oversight: Yonas Global Group LLC</span>
+          <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-gray-300">
+            <span>Parent Company Oversight: Yonas Global Group LLC</span>
             <span>Independent MLO Licensure: NMLS ID 2643979</span>
             <span>Federal Framework: SAFE Act • TILA (Reg Z) • RESPA (Reg X) • ECOA (Reg B)</span>
-            <span>Governance Date: October 16, 2026</span>
           </div>
         </div>
 
       </div>
 
       {/* ========================================================= */}
-      {/* 13-PAGE BUSINESS PLAN DOSSIER MODAL */}
-      {/* ========================================================= */}
-      <AnimatePresence>
-        {showDossierModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-3xl bg-[#070D1E] border border-gold-400/40 rounded-2xl shadow-2xl p-6 sm:p-8 relative max-h-[90vh] flex flex-col justify-between"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setShowDossierModal(false)}
-                className="absolute top-5 right-5 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-gold-400 uppercase tracking-widest">
-                  <BookOpen className="w-4 h-4 text-gold-400" />
-                  <span>Interactive 13-Page Business Plan &amp; Growth Outline</span>
-                </div>
-
-                <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                  <h3 className="text-xl sm:text-2xl font-serif text-white">
-                    Page {currentDossierPage} of 13: {DOSSIER_PAGES[currentDossierPage - 1].title}
-                  </h3>
-                  <span className="text-xs font-mono text-gray-400">
-                    Dated: Oct 16, 2026
-                  </span>
-                </div>
-
-                <div className="text-xs font-mono text-gold-300">
-                  {DOSSIER_PAGES[currentDossierPage - 1].subtitle}
-                </div>
-
-                <div className="p-5 rounded-xl bg-black/40 border border-white/5 text-sm text-gray-300 leading-relaxed font-light min-h-[160px]">
-                  {DOSSIER_PAGES[currentDossierPage - 1].content}
-                </div>
-              </div>
-
-              {/* Pagination controls */}
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-                <button
-                  disabled={currentDossierPage <= 1}
-                  onClick={() => setCurrentDossierPage(prev => Math.max(1, prev - 1))}
-                  className="px-4 py-2 rounded bg-white/5 hover:bg-white/10 disabled:opacity-40 text-xs font-mono text-white transition-all cursor-pointer"
-                >
-                  Previous Page
-                </button>
-
-                <div className="flex items-center gap-1.5 overflow-x-auto max-w-xs px-2 py-1">
-                  {DOSSIER_PAGES.map((p) => (
-                    <button
-                      key={p.page}
-                      onClick={() => setCurrentDossierPage(p.page)}
-                      className={`w-6 h-6 rounded text-[11px] font-mono transition-all cursor-pointer ${
-                        currentDossierPage === p.page
-                          ? "bg-gold-500 text-navy-950 font-bold"
-                          : "bg-white/5 text-gray-400 hover:text-white"
-                      }`}
-                    >
-                      {p.page}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  disabled={currentDossierPage >= 13}
-                  onClick={() => setCurrentDossierPage(prev => Math.min(13, prev + 1))}
-                  className="px-4 py-2 rounded bg-gold-500 hover:bg-gold-400 disabled:opacity-40 text-xs font-mono text-navy-950 font-bold transition-all cursor-pointer"
-                >
-                  Next Page
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* ========================================================= */}
       {/* COMPLIANCE & STATUTORY CONSUMER RIGHTS MODAL */}
       {/* ========================================================= */}
       <AnimatePresence>
         {showStatuteModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="statute-modal-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowStatuteModal(false);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
+          >
             <motion.div
+              ref={statuteModalRef}
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-4xl bg-[#070D1E] border-2 border-gold-400/40 rounded-2xl shadow-2xl p-6 sm:p-8 relative max-h-[92vh] flex flex-col justify-between overflow-y-auto"
+              className="w-full max-w-4xl bg-[#070D1E] border-2 border-gold-400/40 rounded-2xl shadow-2xl p-5 sm:p-8 relative max-h-[92vh] flex flex-col justify-between overflow-y-auto"
             >
               {/* Close Button */}
               <button
                 type="button"
+                aria-label="Close statutory disclosures modal"
                 onClick={() => setShowStatuteModal(false)}
-                className="absolute top-5 right-5 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-3.5 right-3.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
 
               <div className="space-y-6">
-                <div className="flex items-center gap-2 text-xs font-mono text-gold-400 uppercase tracking-widest">
-                  <ShieldCheck className="w-4 h-4 text-gold-400" />
+                <div className="flex items-center gap-2 text-xs font-mono text-gold-300 uppercase tracking-widest pr-12">
+                  <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
                   <span>Federal Statutory Disclosures &amp; Consumer Rights Reference</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-serif text-white">
+                    <h3 id="statute-modal-title" className="text-xl sm:text-2xl font-serif text-white">
                       {COMPLIANCE_BADGES[selectedComplianceIdx].fullTitle}
                     </h3>
                     <p className="text-xs font-mono text-gold-300 mt-1">

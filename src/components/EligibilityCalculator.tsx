@@ -8,7 +8,9 @@ import {
   Plus,
   RotateCcw,
   Scale,
-  ShieldCheck
+  CheckCircle2,
+  Compass,
+  HelpCircle
 } from "lucide-react";
 import {
   BorrowerSituationTag,
@@ -20,8 +22,9 @@ import {
   PROPERTY_TYPE_CHOICES
 } from "./QualificationEstimator";
 import {
-  ApprovalAssessment,
-  computeApprovalAssessment
+  ProgramFitAssessment,
+  ProgramFitLabel,
+  computeProgramFitAssessment
 } from "../utils/loanEligibilityEngine";
 
 export interface EligibilityCalculatorProps {
@@ -40,68 +43,29 @@ export interface EligibilityCalculatorProps {
   onSetCompareIds?: (programIds: string[]) => void;
 }
 
-
-function ProbabilityRing({
-  percentage,
+function FitBadge({
+  fitLabel,
   tone
 }: {
-  percentage: number;
-  tone: "emerald" | "gold" | "amber" | "rose";
+  fitLabel: ProgramFitLabel;
+  tone: "emerald" | "gold" | "amber";
 }) {
-  const radius = 25;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference - (percentage / 100) * circumference;
-
-  const strokeColor =
+  const styles =
     tone === "emerald"
-      ? "#34D399"
+      ? "bg-emerald-500/15 border-emerald-400/45 text-emerald-300"
       : tone === "gold"
-      ? "#FBBF24"
-      : tone === "amber"
-      ? "#FB923C"
-      : "#F87171";
+      ? "bg-gold-500/15 border-gold-400/45 text-gold-300"
+      : "bg-amber-500/15 border-amber-400/45 text-amber-300";
 
-  const textColor =
-    tone === "emerald"
-      ? "text-emerald-300"
-      : tone === "gold"
-      ? "text-gold-300"
-      : tone === "amber"
-      ? "text-amber-300"
-      : "text-rose-300";
+  const Icon =
+    tone === "emerald" ? CheckCircle2 : tone === "gold" ? Compass : HelpCircle;
 
   return (
     <div
-      className="relative w-16 h-16 shrink-0 flex items-center justify-center"
-      aria-label={`Probability of Approval: ${percentage} percent`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs font-bold whitespace-nowrap shrink-0 ${styles}`}
     >
-      <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-        <circle
-          cx="32"
-          cy="32"
-          r={radius}
-          fill="none"
-          stroke="rgba(255,255,255,0.1)"
-          strokeWidth="5"
-        />
-        <circle
-          cx="32"
-          cy="32"
-          r={radius}
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={dashOffset}
-          className="transition-all duration-300"
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-sm font-mono font-bold tabular-nums leading-none ${textColor}`}>
-          {percentage}%
-        </span>
-      </div>
+      <Icon className="w-3.5 h-3.5 shrink-0" />
+      <span>{fitLabel}</span>
     </div>
   );
 }
@@ -121,9 +85,9 @@ export default function EligibilityCalculator({
   onToggleCompare,
   onSetCompareIds
 }: EligibilityCalculatorProps) {
-  const [sortBy, setSortBy] = useState<"probability" | "creditFloor" | "category">("probability");
+  const [sortBy, setSortBy] = useState<"fit" | "creditFloor" | "category">("fit");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
-  const [includeStretch, setIncludeStretch] = useState<boolean>(false);
+  const [includeNeedsReview, setIncludeNeedsReview] = useState<boolean>(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const effectiveScore = noFicoMode ? 300 : creditScore;
@@ -136,7 +100,7 @@ export default function EligibilityCalculator({
 
   const assessments = useMemo(() => {
     const scored = CURRENT_LOAN_PROGRAMS_LIST.map((prog) =>
-      computeApprovalAssessment(
+      computeProgramFitAssessment(
         prog,
         effectiveScore,
         noFicoMode,
@@ -144,14 +108,11 @@ export default function EligibilityCalculator({
         loanAmount,
         borrowerProfile
       )
-    ).filter((item): item is ApprovalAssessment<CatalogLoanProgram> => Boolean(item));
+    ).filter((item): item is ProgramFitAssessment<CatalogLoanProgram> => Boolean(item));
 
     const filtered = scored.filter((item) => {
-      if (!includeStretch && !item.isFullyEligible) return false;
-      if (
-        borrowerProfile !== "all" &&
-        !item.program.borrowerTags.includes(borrowerProfile)
-      ) {
+      if (!includeNeedsReview && !item.isFullyEligible) return false;
+      if (borrowerProfile !== "all" && !item.program.borrowerTags.includes(borrowerProfile)) {
         return false;
       }
       if (categoryFilter !== "all" && item.program.categoryCode !== categoryFilter) {
@@ -161,20 +122,20 @@ export default function EligibilityCalculator({
     });
 
     return filtered.sort((a, b) => {
-      if (sortBy === "probability") {
-        if (b.probability !== a.probability) return b.probability - a.probability;
-        return a.program.minCreditScore - b.program.minCreditScore;
+      if (sortBy === "fit") {
+        if (b.rankScore !== a.rankScore) return b.rankScore - a.rankScore;
+        return a.program.name.localeCompare(b.program.name);
       }
       if (sortBy === "creditFloor") {
         if (a.program.minCreditScore !== b.program.minCreditScore) {
           return a.program.minCreditScore - b.program.minCreditScore;
         }
-        return b.probability - a.probability;
+        return b.rankScore - a.rankScore;
       }
       if (a.program.categoryCode !== b.program.categoryCode) {
         return a.program.categoryCode.localeCompare(b.program.categoryCode);
       }
-      return b.probability - a.probability;
+      return b.rankScore - a.rankScore;
     });
   }, [
     effectiveScore,
@@ -183,21 +144,20 @@ export default function EligibilityCalculator({
     loanAmount,
     borrowerProfile,
     categoryFilter,
-    includeStretch,
+    includeNeedsReview,
     sortBy
   ]);
 
   const summaryStats = useMemo(() => {
-    if (assessments.length === 0) {
-      return { topProbability: 0, avgProbability: 0, highConfidenceCount: 0, topProgramName: "None" };
-    }
-    const sortedByProb = [...assessments].sort((a, b) => b.probability - a.probability);
-    const total = assessments.reduce((sum, a) => sum + a.probability, 0);
+    const strongFitCount = assessments.filter((a) => a.fitLabel === "Strong fit").length;
+    const possibleFitCount = assessments.filter((a) => a.fitLabel === "Possible fit").length;
+    const needsReviewCount = assessments.filter((a) => a.fitLabel === "Needs review").length;
+    const topProgramName = assessments[0]?.program.name || "None";
     return {
-      topProbability: sortedByProb[0].probability,
-      topProgramName: sortedByProb[0].program.name,
-      avgProbability: Math.round(total / assessments.length),
-      highConfidenceCount: assessments.filter((a) => a.probability >= 86).length
+      strongFitCount,
+      possibleFitCount,
+      needsReviewCount,
+      topProgramName
     };
   }, [assessments]);
 
@@ -207,8 +167,8 @@ export default function EligibilityCalculator({
     onPropertyTypeChange("single-family-primary");
     onLoanAmountChange(450000);
     setCategoryFilter("all");
-    setIncludeStretch(false);
-    setSortBy("probability");
+    setIncludeNeedsReview(false);
+    setSortBy("fit");
   };
 
   return (
@@ -222,7 +182,7 @@ export default function EligibilityCalculator({
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gold-300">
             <Calculator className="w-4 h-4 text-gold-400 shrink-0" />
-            <span>Automated Underwriting Probability Model</span>
+            <span>Wholesale Guideline Fit Matcher</span>
             <span aria-hidden="true" className="text-white/30">·</span>
             <span className="text-gray-300">Synced with Qualification Estimator Inputs</span>
           </div>
@@ -231,31 +191,38 @@ export default function EligibilityCalculator({
             className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight"
             style={{ textWrap: "balance" }}
           >
-            Eligibility Calculator &amp; Probability of Approval
+            Program Fit Estimator
           </h2>
           <p className="text-sm text-gray-300 font-light leading-relaxed">
-            Uses your estimated credit score, property type, and target loan amount to calculate an automated Probability of Approval percentage for every recommended loan program across our 300+ wholesale lenders.
+            Uses your estimated credit range, property type, and target loan amount to classify programs as Strong fit, Possible fit, or Needs review across our 300+ wholesale lenders.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {onSetCompareIds && assessments.length >= 2 && (
-            <a
-              href="#compare-loan-programs"
+          {assessments.length >= 2 && (
+            <button
+              type="button"
               onClick={() => {
-                const topCompareIds = assessments
-                  .slice(0, 4)
+                const topAssessments = assessments.slice(0, 4);
+                const topCompareIds = topAssessments
                   .map((a) => ESTIMATOR_TO_COMPARE_ID_MAP[a.program.id])
                   .filter(Boolean);
-                if (topCompareIds.length >= 2) {
+                if (onSetCompareIds && topCompareIds.length >= 2) {
                   onSetCompareIds(topCompareIds);
                 }
+                onAction(
+                  `Compare Top Matches — ${topAssessments
+                    .map((a) => `${a.program.name} (${a.fitLabel})`)
+                    .join(", ")} | Credit: ${
+                    noFicoMode ? "No FICO" : creditScore
+                  } | Property: ${activePropertyLabel} | Loan: $${loanAmount.toLocaleString()}`
+                );
               }}
               className="px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Scale className="w-3.5 h-3.5" />
-              <span>Compare Top {Math.min(4, assessments.length)} Matches</span>
-            </a>
+              <span>Compare Top Matches</span>
+            </button>
           )}
           <button
             type="button"
@@ -268,7 +235,7 @@ export default function EligibilityCalculator({
         </div>
       </div>
 
-      {/* Synchronized User Input Bar (Credit Score, Property Type, Loan Amount) */}
+      {/* Synchronized User Input Bar */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-white/10">
         {/* Field 1: Credit Score */}
         <div className="space-y-2.5">
@@ -337,7 +304,7 @@ export default function EligibilityCalculator({
             ))}
           </select>
           <p className="text-[11px] text-gray-400">
-            Determines eligible loan categories and collateral underwriting alignment.
+            Determines eligible loan categories and guideline alignment.
           </p>
         </div>
 
@@ -383,32 +350,32 @@ export default function EligibilityCalculator({
         </div>
       </div>
 
-      {/* Aggregate Probability Summary Strip (4-column KPI row) */}
+      {/* Qualitative Fit Summary Strip (4-column KPI row — zero percentages) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-6 border-b border-white/10">
         <div className="space-y-1">
-          <div className="text-xs text-gray-400">Highest Approval Probability</div>
+          <div className="text-xs text-gray-400">Strong Fit Programs</div>
           <div className="text-2xl sm:text-3xl font-mono font-bold text-emerald-300 tabular-nums">
-            {summaryStats.topProbability}%
+            {summaryStats.strongFitCount}
           </div>
           <div className="text-xs text-gray-400 truncate">
-            Top Program: <span className="text-white font-medium">{summaryStats.topProgramName}</span>
+            Top Match: <span className="text-white font-medium">{summaryStats.topProgramName}</span>
           </div>
         </div>
 
         <div className="space-y-1">
-          <div className="text-xs text-gray-400">Average Approval Odds</div>
+          <div className="text-xs text-gray-400">Possible Fit Programs</div>
           <div className="text-2xl sm:text-3xl font-mono font-bold text-gold-300 tabular-nums">
-            {summaryStats.avgProbability}%
+            {summaryStats.possibleFitCount}
           </div>
-          <div className="text-xs text-gray-400">Across {assessments.length} displayed programs</div>
+          <div className="text-xs text-gray-400">Worth reviewing with Yonas</div>
         </div>
 
         <div className="space-y-1">
-          <div className="text-xs text-gray-400">High-Confidence Matches (86%+)</div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums">
-            {summaryStats.highConfidenceCount}
+          <div className="text-xs text-gray-400">Needs Review</div>
+          <div className="text-2xl sm:text-3xl font-mono font-bold text-amber-300 tabular-nums">
+            {summaryStats.needsReviewCount}
           </div>
-          <div className="text-xs text-gray-400">Strong credit &amp; sizing cushion</div>
+          <div className="text-xs text-gray-400">Specialty or custom guidelines</div>
         </div>
 
         <div className="space-y-1">
@@ -422,7 +389,6 @@ export default function EligibilityCalculator({
 
       {/* Filter & Sort Toolbar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        {/* Category Segmented Filter */}
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { code: "all", label: "All Categories" },
@@ -446,18 +412,17 @@ export default function EligibilityCalculator({
           ))}
         </div>
 
-        {/* Sort & Stretch Toggle Controls */}
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => setIncludeStretch((prev) => !prev)}
+            onClick={() => setIncludeNeedsReview((prev) => !prev)}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
-              includeStretch
+              includeNeedsReview
                 ? "bg-amber-500/20 text-amber-200 border-amber-400/50 font-semibold"
                 : "bg-white/5 text-gray-300 hover:text-white border-white/10"
             }`}
           >
-            {includeStretch ? "Showing Stretch Options" : "Include Stretch / Borderline"}
+            {includeNeedsReview ? "Showing Needs Review Options" : "Include Needs Review"}
           </button>
 
           <div className="flex items-center gap-2">
@@ -467,13 +432,11 @@ export default function EligibilityCalculator({
             <select
               id="elig-sort-select"
               value={sortBy}
-              onChange={(e) =>
-                setSortBy(e.target.value as "probability" | "creditFloor" | "category")
-              }
+              onChange={(e) => setSortBy(e.target.value as "fit" | "creditFloor" | "category")}
               className="px-3 py-1.5 rounded-lg bg-[#040814] border border-white/15 focus:border-gold-400 text-xs font-mono text-white focus:outline-none cursor-pointer"
             >
-              <option value="probability">Highest Probability of Approval</option>
-              <option value="creditFloor">Lowest Credit Requirement</option>
+              <option value="fit">Best Program Fit</option>
+              <option value="creditFloor">Lowest Credit Guideline</option>
               <option value="category">Program Category (01–07)</option>
             </select>
           </div>
@@ -497,45 +460,27 @@ export default function EligibilityCalculator({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => setIncludeStretch(true)}
+              onClick={() => setIncludeNeedsReview(true)}
               className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold cursor-pointer"
             >
-              Show Stretch &amp; Manual Review Programs
+              Show Needs Review Programs
             </button>
             <button
               type="button"
               onClick={handleResetInputs}
               className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-mono text-xs cursor-pointer"
             >
-              Reset Calculator Inputs
+              Reset Estimator Inputs
             </button>
           </div>
         </div>
       ) : (
         <div className="divide-y divide-white/10 border-t border-b border-white/10">
           {assessments.map((item) => {
-            const { program, probability, tierLabel, tierTone } = item;
+            const { program, fitLabel, fitTone } = item;
             const compareId = ESTIMATOR_TO_COMPARE_ID_MAP[program.id];
             const isComparing = compareId ? selectedCompareIds.includes(compareId) : false;
             const isExpanded = expandedId === program.id;
-
-            const barFillClass =
-              tierTone === "emerald"
-                ? "bg-emerald-400"
-                : tierTone === "gold"
-                ? "bg-amber-400"
-                : tierTone === "amber"
-                ? "bg-orange-400"
-                : "bg-rose-400";
-
-            const tierTextClass =
-              tierTone === "emerald"
-                ? "text-emerald-300"
-                : tierTone === "gold"
-                ? "text-gold-300"
-                : tierTone === "amber"
-                ? "text-amber-300"
-                : "text-rose-300";
 
             return (
               <div
@@ -543,9 +488,9 @@ export default function EligibilityCalculator({
                 className="py-5 px-2 sm:px-4 hover:bg-white/[0.025] transition-colors space-y-4"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                  {/* Left: Probability Ring + Program Title & Clean Unboxed Metadata */}
-                  <div className="flex items-start sm:items-center gap-4 flex-1 min-w-0">
-                    <ProbabilityRing percentage={probability} tone={tierTone} />
+                  {/* Left: Fit Badge + Program Title & Metadata */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 flex-1 min-w-0">
+                    <FitBadge fitLabel={fitLabel} tone={fitTone} />
 
                     <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-gray-400">
@@ -553,16 +498,17 @@ export default function EligibilityCalculator({
                           Category {program.categoryCode}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className={`font-semibold ${tierTextClass}`}>{tierLabel}</span>
-                        <span aria-hidden="true">·</span>
                         <span className="tabular-nums">
                           Min FICO: {program.minCreditScore <= 300 ? "No FICO" : program.minCreditScore}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">
-                          Max: ${(program.maxLoanAmount / 1000000 >= 1
-                            ? `${(program.maxLoanAmount / 1000000).toFixed(program.maxLoanAmount % 1000000 === 0 ? 0 : 2)}M`
-                            : `${Math.round(program.maxLoanAmount / 1000)}K`)}
+                          Max: $
+                          {program.maxLoanAmount / 1000000 >= 1
+                            ? `${(program.maxLoanAmount / 1000000).toFixed(
+                                program.maxLoanAmount % 1000000 === 0 ? 0 : 2
+                              )}M`
+                            : `${Math.round(program.maxLoanAmount / 1000)}K`}
                         </span>
                       </div>
 
@@ -576,30 +522,23 @@ export default function EligibilityCalculator({
                     </div>
                   </div>
 
-                  {/* Middle: Visual Probability Bar + Sub-Factor Metrics */}
-                  <div className="w-full lg:w-64 shrink-0 space-y-2">
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-gray-400">Approval Probability</span>
-                      <span className={`font-bold tabular-nums ${tierTextClass}`}>
-                        {probability}%
-                      </span>
+                  {/* Middle: Qualitative Guideline Summary */}
+                  <div className="w-full lg:w-56 shrink-0 space-y-1 text-[11px] font-mono text-gray-300">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-gray-400">Credit:</span>
+                      <span className="text-white">{item.creditAlignmentLabel}</span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-300 ${barFillClass}`}
-                        style={{ width: `${probability}%` }}
-                      />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-gray-400">Property:</span>
+                      <span className="text-white">{item.propertyAlignmentLabel}</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-gray-400 tabular-nums">
-                      <span>Credit {item.creditScoreFit}%</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Property {item.propertyFit}%</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Sizing {item.loanSizeFit}%</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-gray-400">Loan Size:</span>
+                      <span className="text-white">{item.sizingAlignmentLabel}</span>
                     </div>
                   </div>
 
-                  {/* Right: Functional Actions */}
+                  {/* Right: Actions */}
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                     <button
                       type="button"
@@ -607,7 +546,7 @@ export default function EligibilityCalculator({
                       className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 font-mono text-xs transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                       aria-expanded={isExpanded}
                     >
-                      <span>Breakdown</span>
+                      <span>Details</span>
                       {isExpanded ? (
                         <ChevronUp className="w-3.5 h-3.5" />
                       ) : (
@@ -643,7 +582,7 @@ export default function EligibilityCalculator({
                       type="button"
                       onClick={() =>
                         onAction(
-                          `Eligibility Calculator (${probability}% Approval Est.) — ${program.name} | Credit: ${
+                          `Verify Rate (${fitLabel}) — ${program.name} | Credit: ${
                             noFicoMode ? "No FICO" : creditScore
                           } | Property: ${activePropertyLabel} | Loan: $${loanAmount.toLocaleString()}`
                         )
@@ -655,40 +594,33 @@ export default function EligibilityCalculator({
                   </div>
                 </div>
 
-                {/* Expandable Underwriting Factor Breakdown */}
+                {/* Expandable Guideline Details */}
                 {isExpanded && (
                   <div className="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
                     <div className="space-y-1.5">
                       <div className="font-mono text-gold-300 font-semibold">
-                        1. Credit Margin (45% Weight) —{" "}
-                        <span className="tabular-nums text-white">{item.creditScoreFit}%</span>
+                        1. Credit Guideline — <span className="text-white">{item.creditAlignmentLabel}</span>
                       </div>
                       <p className="text-gray-300 leading-relaxed">
                         {noFicoMode
                           ? program.minCreditScore <= 300
                             ? "Non-traditional credit and No-FICO underwriting supported under this program."
-                            : `Standard track expects ${program.minCreditScore}+ FICO; alternative trade lines require manual exception review.`
-                          : `Your ${creditScore} score is ${
-                              creditScore >= program.minCreditScore
-                                ? `${creditScore - program.minCreditScore} points above`
-                                : `${program.minCreditScore - creditScore} points below`
-                            } the ${program.minCreditScore} wholesale minimum.`}
+                            : `Standard track expects ${program.minCreditScore}+ FICO; alternative credit requires review with Yonas.`
+                          : `Estimated ${creditScore} score compared against typical ${program.minCreditScore} guideline floor.`}
                       </p>
                     </div>
 
                     <div className="space-y-1.5">
                       <div className="font-mono text-gold-300 font-semibold">
-                        2. Property &amp; Loan Sizing (55% Weight) —{" "}
-                        <span className="tabular-nums text-white">
-                          {Math.round((item.propertyFit * 0.3 + item.loanSizeFit * 0.25) / 0.55)}%
-                        </span>
+                        2. Property &amp; Loan Sizing —{" "}
+                        <span className="text-white">{item.sizingAlignmentLabel}</span>
                       </div>
                       <p className="text-gray-300 leading-relaxed">
                         Target loan of{" "}
                         <span className="font-mono text-white tabular-nums">
                           ${loanAmount.toLocaleString()}
                         </span>{" "}
-                        evaluated against program envelope (
+                        checked against general program range (
                         <span className="font-mono tabular-nums">
                           ${program.minLoanAmount.toLocaleString()} – $
                           {program.maxLoanAmount.toLocaleString()}
@@ -699,7 +631,7 @@ export default function EligibilityCalculator({
 
                     <div className="space-y-1.5">
                       <div className="font-mono text-emerald-300 font-semibold">
-                        3. Underwriting Optimization Note
+                        3. Next Step Note
                       </div>
                       <p className="text-gray-300 leading-relaxed">{item.improvementTip}</p>
                     </div>
@@ -715,14 +647,13 @@ export default function EligibilityCalculator({
       <div className="flex items-start gap-3 text-xs text-gray-400 leading-relaxed pt-2">
         <Info className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
         <p>
-          <strong className="text-gray-200">Automated Preliminary Estimate Only:</strong> Probability
-          of Approval percentages are calculated strictly from your self-reported credit score,
-          property type, and target loan amount against general wholesale guidelines across{" "}
+          <strong className="text-gray-200">Educational Program Fit Preview Only:</strong> Fit labels
+          (Strong fit, Possible fit, Needs review) are preliminary guides based strictly on your
+          self-reported credit range, property type, and target loan amount across{" "}
           <strong className="text-white">
-            YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT (NMLS ID: 2643979)
+            Yonas Capital Investment &amp; Lending Services LLC (NMLS #2643979 · NEXA Lending LLC NMLS #1660690)
           </strong>
-          . Final underwriting approval requires full credit, income, asset, and appraisal
-          verification and is not a commitment to lend or TILA Loan Estimate.
+          . Final pre-approval requires a full application, credit review, documentation, and appraisal and is not a commitment to lend.
         </p>
       </div>
     </section>

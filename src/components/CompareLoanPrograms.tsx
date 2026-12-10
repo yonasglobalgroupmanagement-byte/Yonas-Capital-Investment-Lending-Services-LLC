@@ -16,8 +16,17 @@ import {
   Layers,
   Info,
   Check,
-  Search
+  Search,
+  Mail,
+  Phone
 } from "lucide-react";
+import {
+  YONAS_PHONE_DISPLAY,
+  YONAS_TEL_HREF,
+  buildMailtoHref,
+  openMailtoLink,
+  resolveRecipientEmail
+} from "../utils/contactRouting";
 
 export interface CompareLoanProgramsProps {
   selectedIds: string[];
@@ -80,7 +89,7 @@ export const ALL_COMPARABLE_LOAN_PROGRAMS: LoanComparisonSpec[] = [
     mortgageInsurance: "FHA Upfront & Annual MIP",
     occupancyAllowed: "Primary Residence (1–4 Units)",
     llcClosingAllowed: "Individual Vesting Only",
-    loanLimitRange: "Up to $1,149,825 (High-Cost Areas)",
+    loanLimitRange: "$541,287 floor up to $1,249,125 ceiling (varies by county)",
     closingTimeline: "14 – 21 Days",
     keyBenefits: [
       "Low 3.5% down payment with 100% gift funds allowed",
@@ -124,7 +133,7 @@ export const ALL_COMPARABLE_LOAN_PROGRAMS: LoanComparisonSpec[] = [
     mortgageInsurance: "None with 20%+ Down (Cancellable PMI)",
     occupancyAllowed: "Primary, Second Home & Investment (1–4 Units)",
     llcClosingAllowed: "Individual (LLC Transfer Post-Close Eligible)",
-    loanLimitRange: "Up to $766,550 ($1,149,825 High-Balance)",
+    loanLimitRange: "Up to $832,750 baseline (up to $1,249,125 high-cost areas)",
     closingTimeline: "12 – 18 Days",
     keyBenefits: [
       "Down payments as low as 3% for qualified buyers",
@@ -146,7 +155,7 @@ export const ALL_COMPARABLE_LOAN_PROGRAMS: LoanComparisonSpec[] = [
     mortgageInsurance: "No PMI Options up to 89.99% LTV",
     occupancyAllowed: "Primary, Second Home & Luxury Investment",
     llcClosingAllowed: "Yes — Trust & LLC Vesting Available",
-    loanLimitRange: "$766,551 – $10,000,000+",
+    loanLimitRange: "$832,751 – $10,000,000+ (above county conforming limit)",
     closingTimeline: "15 – 22 Days",
     keyBenefits: [
       "Finances luxury properties exceeding conforming limits",
@@ -236,7 +245,7 @@ export const ALL_COMPARABLE_LOAN_PROGRAMS: LoanComparisonSpec[] = [
     mortgageInsurance: "FHA Upfront & Annual MIP",
     occupancyAllowed: "Primary Residence (1–4 Units)",
     llcClosingAllowed: "Individual Vesting Only",
-    loanLimitRange: "Up to FHA County Limits ($1,149,825 Max)",
+    loanLimitRange: "$541,287 floor up to $1,249,125 ceiling (varies by county)",
     closingTimeline: "21 – 30 Days",
     keyBenefits: [
       "Combines home purchase and renovation into a single FHA loan",
@@ -1035,7 +1044,8 @@ export default function CompareLoanPrograms({
                       onToggleProgram(e.target.value);
                     }
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#040814] border border-gold-400/40 text-xs font-mono text-gold-300 focus:outline-none cursor-pointer"
+                  aria-label="Add another loan type to comparison table"
+                  className="w-full sm:w-auto max-w-full px-3 py-2.5 min-h-[44px] rounded-lg bg-[#040814] border border-gold-400/40 text-xs font-mono text-gold-300 focus:outline-none cursor-pointer"
                 >
                   <option value="">+ Add another loan type to table...</option>
                   {unselectedPrograms.map((p) => (
@@ -1048,11 +1058,15 @@ export default function CompareLoanPrograms({
             )}
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-gold-400/35 bg-[#040917]/95 shadow-2xl">
+          <div className="text-[11px] font-mono text-gray-400 flex items-center justify-between sm:hidden px-1">
+            <span>Swipe sideways to compare all selected programs →</span>
+          </div>
+
+          <div className="overflow-x-auto overflow-y-auto max-h-[640px] rounded-2xl border border-gold-400/35 bg-[#040917]/95 shadow-2xl">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b-2 border-gold-400/40 bg-gradient-to-r from-[#0C1838] via-[#09122A] to-[#0C1838]">
-                  <th className="p-4 sm:p-5 w-52 min-w-[190px] align-top border-r border-white/10">
+                <tr className="border-b-2 border-gold-400/40 bg-[#0B1736]">
+                  <th className="sticky top-0 z-20 bg-[#0B1736] p-4 sm:p-5 w-52 min-w-[190px] align-top border-r border-white/10 shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                     <div className="text-[10px] font-mono uppercase tracking-widest text-gold-400 font-bold">
                       Comparison Criteria
                     </div>
@@ -1067,7 +1081,7 @@ export default function CompareLoanPrograms({
                   {selectedPrograms.map((prog) => (
                     <th
                       key={prog.id}
-                      className="p-4 sm:p-5 min-w-[230px] align-top border-r border-white/10 last:border-r-0 relative group"
+                      className="sticky top-0 z-20 bg-[#0B1736] p-4 sm:p-5 min-w-[230px] align-top border-r border-white/10 last:border-r-0 relative group shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="px-2 py-0.5 rounded bg-gold-500/20 border border-gold-400/40 text-gold-300 font-mono text-[10px] font-bold uppercase">
@@ -1076,10 +1090,11 @@ export default function CompareLoanPrograms({
                         <button
                           type="button"
                           onClick={() => onToggleProgram(prog.id)}
-                          className="p-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-gray-400 hover:text-rose-300 transition-colors cursor-pointer"
+                          aria-label={`Remove ${prog.name} from comparison`}
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 transition-colors cursor-pointer"
                           title={`Remove ${prog.name} from comparison`}
                         >
-                          <X className="w-3.5 h-3.5" />
+                          <X className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
 
@@ -1184,6 +1199,53 @@ export default function CompareLoanPrograms({
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          {/* 2027 Loan Limits Note + Direct Email & Call Buttons */}
+          <div className="space-y-4 pt-1">
+            <p className="text-xs text-gray-400 flex items-start gap-2 leading-relaxed">
+              <Info className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+              <span>
+                2027 limits take effect January 1, 2027: $855,400 conforming baseline, up to $1,283,100 in high-cost areas. Limits vary by county.
+              </span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const programNames = selectedPrograms.map((p) => p.name);
+                  const recipient = resolveRecipientEmail({
+                    programsCompared: programNames,
+                    loanType: programNames.join(", ")
+                  });
+                  const comparisonLines = selectedPrograms.map(
+                    (p) =>
+                      `• ${p.name} (${p.categoryName})\n  Best For: ${p.bestFor}\n  Min Credit: ${p.minCreditScore}\n  Down Payment / LTV: ${p.downPaymentLtv}\n  Income Docs: ${p.incomeVerification}\n  Loan Limits: ${p.loanLimitRange}`
+                  );
+                  const href = buildMailtoHref({
+                    to: recipient,
+                    subject: `Loan Program Comparison: ${programNames.join(" vs. ")}`,
+                    loanType: `Program Comparison (${programNames.join(" vs. ")})`,
+                    programsCompared: programNames,
+                    notes: `Selected Programs & Key Rows:\n\n${comparisonLines.join("\n\n")}`
+                  });
+                  openMailtoLink(href);
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-200 hover:text-navy-950 border border-gold-400/45 font-mono text-xs font-bold transition-colors cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Email me this comparison</span>
+              </button>
+
+              <a
+                href={YONAS_TEL_HREF}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all shadow-md"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call Yonas to discuss ({YONAS_PHONE_DISPLAY})</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

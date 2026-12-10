@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, HelpCircle, ShieldCheck, Cpu, Sparkles, MessageSquare } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -16,24 +16,24 @@ interface ExecutiveInquiryAccordionProps {
 const FAQ_DATABASE: Record<string, FAQItem[]> = {
   "lending-services": [
     {
-      question: "What is the minimum Debt Service Coverage Ratio (DSCR) required for underwriting?",
-      answer: "We typically underwrite portfolios starting at a 1.20x DSCR threshold. However, for sovereign multi-family developments or high-liquidity builders, we structure custom schedules balancing underlying debt with liquid corporate reserves."
+      question: "What is the minimum Debt Service Coverage Ratio (DSCR) typically required?",
+      answer: "Most wholesale lenders look for a 1.00x to 1.20x DSCR threshold, meaning the property's rental income covers or exceeds the monthly housing payment. For multi-family investments or well-capitalized buyers, we can also explore lower-ratio options supported by cash reserves."
     },
     {
-      question: "How does your asset-backed construction bridge differ from standard bank loans?",
-      answer: "Traditional institutional banks take 60 to 90 days to close construction draws. Our private desk processes funding draws in as little as 10 business days by leveraging standardized inspections and real-time ledger verification, boosting client intake velocity by 4.2x."
+      question: "How does a private construction bridge loan differ from a traditional bank loan?",
+      answer: "Traditional banks often take 60 to 90 days to close construction loans and process draws. Our wholesale private lending partners can fund acquisitions and release renovation draws much faster—often within 10 to 14 business days—using clear draw schedules and prompt inspections."
     },
     {
-      question: "Are interest rates on your corporate bridge lines fixed or floating?",
-      answer: "We offer custom combinations. Borrowers can select fully fixed-rate covenants to lock in costs, or elect floating-rate lines indexed to SOFR with embedded cap-protection options to minimize initial premium expenses."
+      question: "Are interest rates on commercial and investor bridge loans fixed or adjustable?",
+      answer: "Both options are available depending on your timeline. Borrowers can choose fixed-rate financing for predictable monthly payments, or an adjustable-rate bridge loan with rate-cap protection when planning a near-term sale or refinance."
     },
     {
-      question: "Can we consolidate multiple commercial properties under single sovereign portfolios?",
-      answer: "Yes, we specialize in cross-collateralized umbrella covenants. This structure aggregates separate assets into a single portfolio debt vehicle, amplifying overall leverage potential while keeping loan compliance requirements uniform."
+      question: "Can I combine multiple rental or commercial properties under one portfolio loan?",
+      answer: "Yes. Blanket and portfolio loans let you group multiple investment properties under a single mortgage and monthly payment, simplifying management while unlocking equity across your holdings."
     },
     {
-      question: "What documentation is required to initiate a DSCR loan pre-approval?",
-      answer: "We secure initial term sheets based on current property rent rolls, a 12-month trailing operating statement, corporate credit summaries, and a completed onboarding document from our consultation deck."
+      question: "What paperwork helps start a DSCR or commercial loan review?",
+      answer: "To review terms quickly, we typically look at current leases or market rent estimates, recent property expenses, estimated credit range, and your purchase price or current property value—no personal tax returns required for standard DSCR options."
     }
   ]
 };
@@ -50,18 +50,21 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
 
   return (
     <div className="mt-12 w-full">
-      {/* Decorative Accordion Anchor Header */}
+      {/* Section Anchor Header */}
       <div className="flex items-center gap-2 mb-6">
-        <HelpCircle className="w-4 h-4 text-[#bf9c4e]" />
-        <span className="text-[10px] font-mono tracking-widest text-[#bf9c4e] uppercase font-bold">
-          Executive Inquiry FAQ Ledger // Reducing Intake Friction
-        </span>
-        <div className="h-[1px] bg-white/5 flex-grow" />
+        <HelpCircle className="w-4 h-4 text-[#bf9c4e]" aria-hidden="true" />
+        <h2 className="text-xs font-mono tracking-widest text-gold-300 uppercase font-bold">
+          Investor &amp; Commercial Loan Quick Answers
+        </h2>
+        <div className="h-[1px] bg-white/10 flex-grow" />
       </div>
 
       <div className="space-y-4">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
+          const panelId = `faq-panel-${divisionId}-${index}`;
+          const triggerId = `faq-trigger-${divisionId}-${index}`;
+
           return (
             <div
               key={index}
@@ -69,45 +72,56 @@ export default function ExecutiveInquiryAccordion({ divisionId }: ExecutiveInqui
               className={`rounded-lg border transition-all duration-300 relative overflow-hidden backdrop-blur-md ${
                 isOpen
                   ? "bg-navy-950/90 border-[#bf9c4e]/40 shadow-lg shadow-[#bf9c4e]/5"
-                  : "bg-navy-950/20 border-white/5 hover:border-white/10 hover:bg-navy-950/40"
+                  : "bg-navy-950/20 border-white/10 hover:border-white/20 hover:bg-navy-950/40"
               }`}
             >
-              <button
-                type="button"
-                onClick={() => handleToggle(index)}
-                className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none min-h-[44px] group"
-              >
-                <div className="flex items-start gap-3">
-                  <span className={`text-[10px] font-mono font-bold mt-1 shrink-0 ${
-                    isOpen ? "text-[#bf9c4e]" : "text-gray-500"
-                  }`}>
-                    0{index + 1}
+              <h3 className="m-0">
+                <button
+                  id={triggerId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => handleToggle(index)}
+                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer select-none min-h-[48px] group"
+                >
+                  <span className="flex items-start gap-3">
+                    <span className={`text-xs font-mono font-bold mt-0.5 shrink-0 ${
+                      isOpen ? "text-gold-300" : "text-gray-400"
+                    }`}>
+                      0{index + 1}
+                    </span>
+                    <span className={`text-sm tracking-tight font-medium ${
+                      isOpen ? "text-gold-200" : "text-white group-hover:text-gold-300"
+                    }`}>
+                      {faq.question}
+                    </span>
                   </span>
-                  <h4 className={`text-sm tracking-tight font-medium ${
-                    isOpen ? "text-[#bf9c4e]" : "text-white group-hover:text-gold-300"
-                  }`}>
-                    {faq.question}
-                  </h4>
-                </div>
-                <div className={`p-1.5 rounded-full bg-white/5 transition-transform duration-300 ${
-                  isOpen ? "rotate-180 text-[#bf9c4e] bg-[#bf9c4e]/10" : "text-gray-400 group-hover:text-white"
-                }`}>
-                  <ChevronDown className="w-4 h-4" />
-                </div>
-              </button>
+                  <span
+                    className={`p-1.5 rounded-full bg-white/5 transition-transform duration-300 shrink-0 ${
+                      isOpen ? "rotate-180 text-gold-300 bg-[#bf9c4e]/15" : "text-gray-300 group-hover:text-white"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </span>
+                </button>
+              </h3>
 
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.24, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 pb-5 pt-1 border-t border-white/5 text-xs text-gray-305 font-light leading-relaxed font-sans">
-                      <div className="flex items-start gap-2 text-gray-300">
-                        <span className="w-1 h-1 rounded-full bg-[#bf9c4e] mt-2 shrink-0 animate-pulse" />
+                    <div className="px-5 pb-5 pt-2 border-t border-white/10 text-xs sm:text-sm text-gray-200 leading-relaxed font-sans">
+                      <div className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2 shrink-0" aria-hidden="true" />
                         <p>{faq.answer}</p>
                       </div>
                     </div>

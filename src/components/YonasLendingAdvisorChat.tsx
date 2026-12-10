@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, FormEvent } from "react";
 import {
   MessageSquare,
   Send,
@@ -19,31 +19,31 @@ import {
   UserCheck,
   Loader2,
   CheckCircle2,
-  Zap
+  Zap,
+  Phone,
+  Mail,
+  AlertCircle,
+  X
 } from "lucide-react";
 import { ALL_COMPARABLE_LOAN_PROGRAMS, LoanComparisonSpec } from "./CompareLoanPrograms";
+import {
+  ASSISTANT_FOOTER_TEXT,
+  ASSISTANT_STARTER_CHIPS,
+  useLoanAssistant
+} from "../context/LoanAssistantContext";
+import {
+  YONAS_PHONE_DISPLAY,
+  YONAS_SMS_HREF,
+  YONAS_TEL_HREF,
+  buildMailtoHref,
+  openMailtoLink
+} from "../utils/contactRouting";
 
 export interface YonasLendingAdvisorChatProps {
   selectedCompareIds: string[];
   onToggleCompare: (programId: string) => void;
   onSetCompareIds: (programIds: string[]) => void;
   onAction: (serviceTag: string) => void;
-}
-
-interface AdvisorMessage {
-  id: string;
-  role: "user" | "model";
-  content: string;
-  timestamp: string;
-  recommendedProgramIds?: string[];
-  advisorRoleLabel?: string;
-}
-
-interface ClientGoalProfile {
-  goal: string;
-  creditTier: string;
-  downPaymentTarget: string;
-  docPreference: string;
 }
 
 const GOAL_OPTIONS = [
@@ -55,52 +55,21 @@ const GOAL_OPTIONS = [
   { id: "Commercial / SBA or Specialized (ITIN / Foreign / Recovery)", label: "SBA, ITIN, Global or Credit Recovery", icon: Briefcase }
 ];
 
-const GUIDED_SCENARIO_PROMPTS = [
-  {
-    label: "First-Time / Low Down Payment",
-    prompt:
-      "I want to buy a primary residence with the lowest possible down payment and a credit score around 620–680. Should I choose FHA, Conventional, USDA, or VA?"
-  },
-  {
-    label: "Self-Employed / No Tax Returns",
-    prompt:
-      "I'm self-employed with strong monthly business bank deposits, but high tax write-offs on my tax returns. Which Category 07 loan options fit my needs and goals best?"
-  },
-  {
-    label: "Real Estate Investor / Close in LLC",
-    prompt:
-      "I want to acquire an investment rental property and close in an LLC without using personal tax returns or W-2s. How do DSCR, Investor NO DOC, and Cross-Collateral compare?"
-  },
-  {
-    label: "Build or Renovate a Property",
-    prompt:
-      "We are deciding between building a new home from the ground up or buying a fixer-upper to renovate. Compare One-Time Close Construction, FHA 203(k), and Fix-and-Flip."
-  },
-  {
-    label: "ITIN / Foreign National / Credit Recovery",
-    prompt:
-      "What loan programs do your 300+ wholesale lenders offer for ITIN taxpayers, Foreign Nationals, No-FICO borrowers, or buyers recovering from bankruptcy or foreclosure?"
-  }
-];
-
 const ADVISOR_MODES = [
   {
     id: "general",
     label: "Executive Loan Advisor",
-    sublabel: "Comprehensive Needs & Goals Match",
-    badge: "Balanced Analysis"
+    sublabel: "Plain-Language Guidance"
   },
   {
     id: "fast",
     label: "Rapid Program Matcher",
-    sublabel: "Fast Program Shortlist",
-    badge: "Fast Response"
+    sublabel: "Concise Shortlist"
   },
   {
     id: "complex",
     label: "Investor & Non-QM Strategist",
-    sublabel: "Deep Entity, DSCR & Portfolio Structuring",
-    badge: "Deep Structuring"
+    sublabel: "Entity, DSCR & Portfolio"
   }
 ] as const;
 
@@ -110,129 +79,70 @@ export default function YonasLendingAdvisorChat({
   onSetCompareIds,
   onAction
 }: YonasLendingAdvisorChatProps) {
-  const [advisorMode, setAdvisorMode] = useState<"general" | "fast" | "complex">("general");
-  const [clientProfile, setClientProfile] = useState<ClientGoalProfile>({
-    goal: "Primary Home Purchase",
-    creditTier: "680–739 Good",
-    downPaymentTarget: "Low Down Payment (0% – 5%)",
-    docPreference: "Open to All Options"
-  });
-
-  const [messages, setMessages] = useState<AdvisorMessage[]>([
-    {
-      id: "welcome-advisor-msg",
-      role: "model",
-      content: `### Welcome to the **YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT** Loan Options Advisor
-
-We finance with **over 300 wholesale lenders** across all **28 specialized loan programs** (Categories **01**, **03**, **05**, and **07**).
-
-Tell me about **your financing goals, property type, approximate credit score, or income situation**—or select a quick goal profile above—and I will recommend the best loan options tailored to your needs and let you compare them side-by-side.`,
-      timestamp: "Live Desk Ready",
-      recommendedProgramIds: ["va-loan", "fha-loan", "conventional-loan", "dscr-loan"],
-      advisorRoleLabel: "Executive Loan Options Advisor • NMLS #2643979"
-    }
-  ]);
+  const {
+    messages,
+    isLoading,
+    errorMessage,
+    advisorMode,
+    setAdvisorMode,
+    clientProfile,
+    setClientProfile,
+    sendMessage,
+    resetChat,
+    getChatSummary,
+    inferredEmail
+  } = useLoanAssistant();
 
   const [inputText, setInputText] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [showEmailCollector, setShowEmailCollector] = useState<boolean>(false);
+  const [leadName, setLeadName] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
+  const [leadEmail, setLeadEmail] = useState("");
+  const [emailSentNotice, setEmailSentNotice] = useState<string | null>(null);
   const threadContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (threadContainerRef.current) {
       threadContainerRef.current.scrollTop = threadContainerRef.current.scrollHeight;
     }
-  }, [messages, isLoading]);
-
-  const sendAdvisorMessage = async (textToSend?: string, overrideProfile?: ClientGoalProfile) => {
-    const activeProfile = overrideProfile || clientProfile;
-    const messageContent = (textToSend ?? inputText).trim();
-    if (!messageContent || isLoading) return;
-
-    const userMsg: AdvisorMessage = {
-      id: `user-${Date.now()}`,
-      role: "user",
-      content: messageContent,
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    };
-
-    const nextMessages = [...messages, userMsg];
-    setMessages(nextMessages);
-    if (!textToSend) {
-      setInputText("");
-    }
-    setIsLoading(true);
-
-    try {
-      const response = await fetch("/api/lending-advisor-chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: nextMessages.map((m) => ({
-            role: m.role,
-            content: m.content
-          })),
-          clientProfile: activeProfile,
-          advisorMode
-        })
-      });
-
-      const data = await response.json();
-      const roleObj = ADVISOR_MODES.find((m) => m.id === advisorMode) || ADVISOR_MODES[0];
-
-      const modelMsg: AdvisorMessage = {
-        id: `model-${Date.now()}`,
-        role: "model",
-        content:
-          data.reply ||
-          "I have reviewed our 300+ lender catalog for your goals. Please review the recommended programs below.",
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        recommendedProgramIds: Array.isArray(data.recommendedProgramIds)
-          ? data.recommendedProgramIds
-          : ["fha-loan", "conventional-loan", "dscr-loan"],
-        advisorRoleLabel: `${roleObj.label} • NMLS #2643979`
-      };
-
-      setMessages((prev) => [...prev, modelMsg]);
-    } catch {
-      const fallbackMsg: AdvisorMessage = {
-        id: `model-${Date.now()}`,
-        role: "model",
-        content: `### Recommended Loan Options Based on Your Goals
-
-Based on your profile (**${activeProfile.goal}** • **${activeProfile.creditTier}** • **${activeProfile.downPaymentTarget}**), we recommend comparing the following wholesale programs from our **300+ lender network**. Click **Compare Recommended Side-by-Side** below to inspect their exact underwriting rules.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        recommendedProgramIds: ["va-loan", "fha-loan", "conventional-loan", "dscr-loan"],
-        advisorRoleLabel: "Executive Loan Options Advisor • NMLS #2643979"
-      };
-      setMessages((prev) => [...prev, fallbackMsg]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  }, [messages, isLoading, showEmailCollector]);
 
   const handleProfileRecommendClick = () => {
-    const prompt = `Based on my needs and goals profile — Primary Goal: ${clientProfile.goal}, Estimated Credit Tier: ${clientProfile.creditTier}, Down Payment / Equity Preference: ${clientProfile.downPaymentTarget}, and Income Documentation Preference: ${clientProfile.docPreference} — what are the best 3 to 4 loan options for me from your 300+ lenders and how do they compare?`;
-    sendAdvisorMessage(prompt, clientProfile);
+    const prompt = `Based on my profile — Goal: ${clientProfile.goal}, Estimated Credit: ${clientProfile.creditTier}, Down Payment: ${clientProfile.downPaymentTarget}, Income Documentation: ${clientProfile.docPreference} — which 2 to 3 loan programs are worth discussing with Yonas and why?`;
+    sendMessage(prompt, clientProfile);
   };
 
-  const handleResetChat = () => {
-    setMessages([
-      {
-        id: "welcome-advisor-msg",
-        role: "model",
-        content: `### Welcome to the **YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT** Loan Options Advisor
+  const handleSendSummaryEmail = (e: FormEvent) => {
+    e.preventDefault();
+    const href = buildMailtoHref({
+      to: inferredEmail,
+      subject: `Loan Assistant Conversation Summary — ${leadName.trim() || "Prospective Borrower"}`,
+      name: leadName.trim() || undefined,
+      phone: leadPhone.trim() || undefined,
+      email: leadEmail.trim() || undefined,
+      loanType: clientProfile.goal,
+      creditRange: clientProfile.creditTier,
+      chatSummary: getChatSummary()
+    });
+    openMailtoLink(href);
+    setEmailSentNotice(`Opened prefilled email to ${inferredEmail} with your conversation summary.`);
+    setShowEmailCollector(false);
+  };
 
-We finance with **over 300 wholesale lenders** across all **28 specialized loan programs** (Categories **01**, **03**, **05**, and **07**).
-
-Tell me about **your financing goals, property type, approximate credit score, or income situation**—or select a quick goal profile above—and I will recommend the best loan options tailored to your needs and let you compare them side-by-side.`,
-        timestamp: "Live Desk Ready",
-        recommendedProgramIds: ["va-loan", "fha-loan", "conventional-loan", "dscr-loan"],
-        advisorRoleLabel: "Executive Loan Options Advisor • NMLS #2643979"
+  const renderInlineBold = (str: string) => {
+    const parts = str.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={i} className="text-white font-semibold">
+            {part.slice(2, -2)}
+          </strong>
+        );
       }
-    ]);
+      return <React.Fragment key={i}>{part}</React.Fragment>;
+    });
   };
 
-  // Simple formatted markdown renderer for advisor messages
   const renderFormattedContent = (text: string) => {
     const lines = text.split("\n");
     return (
@@ -254,10 +164,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
 
           if (trimmed.startsWith("#### ")) {
             return (
-              <h5
-                key={idx}
-                className="text-xs sm:text-sm font-serif font-bold text-white pt-1"
-              >
+              <h5 key={idx} className="text-xs sm:text-sm font-serif font-bold text-white pt-1">
                 {renderInlineBold(trimmed.replace(/^####\s+/, ""))}
               </h5>
             );
@@ -292,20 +199,6 @@ Tell me about **your financing goals, property type, approximate credit score, o
     );
   };
 
-  const renderInlineBold = (str: string) => {
-    const parts = str.split(/(\*\*.*?\*\*)/g);
-    return parts.map((part, i) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return (
-          <strong key={i} className="text-white font-semibold">
-            {part.slice(2, -2)}
-          </strong>
-        );
-      }
-      return <React.Fragment key={i}>{part}</React.Fragment>;
-    });
-  };
-
   return (
     <div
       id="lending-advisor-chat"
@@ -320,17 +213,17 @@ Tell me about **your financing goals, property type, approximate credit score, o
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono uppercase tracking-widest font-bold">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>Personalized Loan Discovery &amp; Decision Concierge • 300+ Wholesale Lenders</span>
+            <span>Yonas&apos;s AI Loan Assistant • 300+ Wholesale Lenders</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight">
             Find the Best Loan Options for Your Needs &amp; Goals
           </h2>
           <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-            Describe your goals or select your borrower profile below. Our interactive Lending Advisor analyzes all 28 loan programs across Categories 01, 03, 05, and 07 to recommend your strongest financing options and compare them side-by-side.
+            Connected live with the floating Loan Assistant. Ask plain-language questions about any loan program, pre-approval steps, or documents needed, and send your summary straight to Yonas.
           </p>
         </div>
 
-        {/* Advisor Specialist Role Selector */}
+        {/* Advisor Mode Selector */}
         <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
           {ADVISOR_MODES.map((mode) => {
             const isActive = advisorMode === mode.id;
@@ -349,11 +242,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
                   <Zap className="w-3 h-3" />
                   <span>{mode.label}</span>
                 </div>
-                <div
-                  className={`text-[10px] ${
-                    isActive ? "text-navy-950/80" : "text-gray-400"
-                  }`}
-                >
+                <div className={`text-[10px] ${isActive ? "text-navy-950/80" : "text-gray-400"}`}>
                   {mode.sublabel}
                 </div>
               </button>
@@ -362,7 +251,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
         </div>
       </div>
 
-      {/* Main Layout Grid: Left Needs & Goals Builder (4 Cols) + Right Multi-Turn Chat Thread (8 Cols) */}
+      {/* Main Layout Grid */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (4 Cols): CLIENT NEEDS & GOALS QUICK MATCHER */}
         <div className="lg:col-span-4 bg-black/50 rounded-2xl border border-white/10 p-5 space-y-5">
@@ -374,11 +263,10 @@ Tell me about **your financing goals, property type, approximate credit score, o
               </h3>
             </div>
             <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-2 py-0.5 rounded-full">
-              Instant Match
+              Synced Live
             </span>
           </div>
 
-          {/* 1. Primary Financing Goal */}
           <div className="space-y-2">
             <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
               1. Primary Financing Goal
@@ -391,9 +279,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() =>
-                      setClientProfile((prev) => ({ ...prev, goal: item.id }))
-                    }
+                    onClick={() => setClientProfile((prev) => ({ ...prev, goal: item.id }))}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                       isSelected
                         ? "bg-gold-500/20 border-gold-400 text-white font-semibold"
@@ -412,10 +298,9 @@ Tell me about **your financing goals, property type, approximate credit score, o
             </div>
           </div>
 
-          {/* 2. Credit Score Tier */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
-              2. Approximate Credit Profile
+              2. Estimated Credit Range
             </label>
             <select
               value={clientProfile.creditTier}
@@ -424,16 +309,15 @@ Tell me about **your financing goals, property type, approximate credit score, o
               }
               className="w-full px-3 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
-              <option value="740+ Excellent">740+ Excellent (Tier-1 Pricing)</option>
-              <option value="680–739 Good">680–739 Good (Broad Wholesale Access)</option>
-              <option value="620–679 Fair">620–679 Fair (Gov, DSCR &amp; Non-QM)</option>
-              <option value="580–619 Flexible">580–619 Flexible (VA, FHA, 203k &amp; Non-QM)</option>
+              <option value="740+ Excellent">740+ Excellent</option>
+              <option value="680–739 Good">680–739 Good</option>
+              <option value="620–679 Fair">620–679 Fair</option>
+              <option value="580–619 Flexible">580–619 Flexible</option>
               <option value="500–579 / Credit Recovery">500–579 or Recent Bankruptcy / Foreclosure</option>
               <option value="No FICO / International / ITIN">No FICO / ITIN / Foreign National</option>
             </select>
           </div>
 
-          {/* 3. Down Payment / Equity Priority */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
               3. Down Payment / Equity Priority
@@ -450,16 +334,15 @@ Tell me about **your financing goals, property type, approximate credit score, o
             >
               <option value="0% Down Payment (VA / USDA)">0% Down Payment (VA / USDA)</option>
               <option value="Low Down Payment (3% – 3.5%)">Low Down Payment (3% – 3.5% FHA/Conv)</option>
-              <option value="10% – 15% Down (No PMI Non-QM / SBA)">10% – 15% Down (Low Equity / No PMI Tracks)</option>
-              <option value="20%+ Down Payment (Maximum Rate Leverage)">20%+ Down Payment (Maximum Rate Leverage)</option>
-              <option value="Use Existing Portfolio Equity (Cross-Collateral)">Use Existing Property Equity (Cross-Collateral)</option>
+              <option value="10% – 15% Down">10% – 15% Down</option>
+              <option value="20%+ Down Payment">20%+ Down Payment</option>
+              <option value="Use Existing Property Equity">Use Existing Property Equity (HELOC / Cross-Collateral)</option>
             </select>
           </div>
 
-          {/* 4. Income & Documentation Preference */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold block">
-              4. Documentation Preference
+              4. How Income Is Earned
             </label>
             <select
               value={clientProfile.docPreference}
@@ -472,10 +355,10 @@ Tell me about **your financing goals, property type, approximate credit score, o
               className="w-full px-3 py-2 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs text-white focus:outline-none cursor-pointer"
             >
               <option value="Open to All Options">Open to All Options</option>
-              <option value="Standard W-2 / Tax Returns">Standard W-2 / Full Tax Returns</option>
-              <option value="12–24 Month Bank Statements (No Tax Returns)">12–24 Mo. Bank Statements (No Tax Returns)</option>
-              <option value="Property Rental Cash Flow Only (DSCR)">Property Rental Cash Flow Only (DSCR)</option>
-              <option value="NO DOC / No Income / Asset Depletion / No Ratio">NO DOC / No Income / Asset Depletion</option>
+              <option value="Standard W-2 / Full Tax Returns">W-2 Employee / Full Tax Returns</option>
+              <option value="Self-Employed / 12–24 Mo. Bank Statements">Self-Employed / Bank Statements / 1099</option>
+              <option value="Property Rental Cash Flow Only (DSCR)">Rental Property Cash Flow (DSCR)</option>
+              <option value="Liquid Assets / Asset Depletion / No Ratio">Liquid Assets / Asset Depletion / No Ratio</option>
             </select>
           </div>
 
@@ -486,7 +369,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
             className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 via-amber-400 to-gold-500 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Match Best Loan Options for My Goals</span>
+            <span>Match Best Loan Options</span>
           </button>
         </div>
 
@@ -499,14 +382,11 @@ Tell me about **your financing goals, property type, approximate credit score, o
                 <MessageSquare className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm font-serif font-bold text-white flex items-center gap-2">
-                  <span>Yonas Global Lending Advisor</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[10px]">
-                    ● Multi-Turn Active
-                  </span>
+                <div className="text-xs sm:text-sm font-serif font-bold text-white">
+                  Ask Yonas&apos;s Loan Assistant
                 </div>
                 <div className="text-[10px] font-mono text-gray-400">
-                  300+ Wholesale Lenders • Categories 01, 03, 05 &amp; 07 • NMLS ID: 2643979
+                  300+ Wholesale Lenders • NMLS #2643979 • NEXA Lending LLC NMLS #1660690
                 </div>
               </div>
             </div>
@@ -517,33 +397,34 @@ Tell me about **your financing goals, property type, approximate credit score, o
                 className="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/40 text-gold-300 font-mono text-[10px] font-bold flex items-center gap-1.5 transition-all"
               >
                 <Scale className="w-3.5 h-3.5" />
-                <span>Compare Matrix ({selectedCompareIds.length})</span>
+                <span>Compare ({selectedCompareIds.length})</span>
               </a>
               <button
                 type="button"
-                onClick={handleResetChat}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                onClick={resetChat}
+                aria-label="Reset conversation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/15 transition-colors cursor-pointer"
                 title="Reset Conversation"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          {/* Guided Scenario Starter Prompts */}
-          <div className="px-4 py-2.5 bg-black/50 border-b border-white/10 flex items-center gap-2 overflow-x-auto">
+          {/* 4 Required Starter Chips */}
+          <div className="px-4 py-2.5 bg-black/50 border-b border-white/10 flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400 font-bold shrink-0">
-              Ask About:
+              Quick Start:
             </span>
-            {GUIDED_SCENARIO_PROMPTS.map((item, i) => (
+            {ASSISTANT_STARTER_CHIPS.map((chip) => (
               <button
-                key={i}
+                key={chip}
                 type="button"
-                onClick={() => sendAdvisorMessage(item.prompt)}
+                onClick={() => sendMessage(chip)}
                 disabled={isLoading}
-                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-gold-500/20 text-gray-300 hover:text-gold-300 border border-white/10 hover:border-gold-400/40 font-mono text-[10px] shrink-0 transition-all cursor-pointer disabled:opacity-50"
+                className="px-3 py-1 rounded-full bg-white/5 hover:bg-gold-500/20 text-gray-200 hover:text-gold-200 border border-white/10 hover:border-gold-400/40 text-xs transition-all cursor-pointer disabled:opacity-50"
               >
-                {item.label}
+                {chip}
               </button>
             ))}
           </div>
@@ -562,11 +443,8 @@ Tell me about **your financing goals, property type, approximate credit score, o
               return (
                 <div
                   key={msg.id}
-                  className={`flex items-start gap-3 ${
-                    isUser ? "flex-row-reverse" : "flex-row"
-                  }`}
+                  className={`flex items-start gap-3 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                 >
-                  {/* Avatar */}
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
                       isUser
@@ -577,7 +455,6 @@ Tell me about **your financing goals, property type, approximate credit score, o
                     {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                   </div>
 
-                  {/* Message Bubble */}
                   <div
                     className={`max-w-[88%] rounded-2xl p-4 space-y-4 border ${
                       isUser
@@ -587,28 +464,26 @@ Tell me about **your financing goals, property type, approximate credit score, o
                   >
                     <div className="flex items-center justify-between gap-3 text-[10px] font-mono text-gray-400 border-b border-white/5 pb-1.5">
                       <span className="text-gold-300 font-semibold">
-                        {isUser ? "Prospective Borrower" : msg.advisorRoleLabel || "Yonas Lending Advisor"}
+                        {isUser ? "You" : msg.advisorRoleLabel || "Yonas's AI Loan Assistant"}
                       </span>
                       <span>{msg.timestamp}</span>
                     </div>
 
                     {renderFormattedContent(msg.content)}
 
-                    {/* Interactive Recommended Loan Program Cards inside Assistant Response */}
+                    {/* Recommended Loan Program Cards */}
                     {!isUser && matchedSpecs.length > 0 && (
                       <div className="pt-3 border-t border-white/10 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Recommended Programs Tailored to Your Goals ({matchedSpecs.length})</span>
+                            <span>Programs Worth Discussing ({matchedSpecs.length})</span>
                           </span>
 
                           {matchedSpecs.length >= 2 && (
                             <a
                               href="#compare-loan-programs"
-                              onClick={() =>
-                                onSetCompareIds(matchedSpecs.map((s) => s.id))
-                              }
+                              onClick={() => onSetCompareIds(matchedSpecs.map((s) => s.id))}
                               className="px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1 transition-all shadow"
                             >
                               <Scale className="w-3 h-3" />
@@ -672,7 +547,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
                                   type="button"
                                   onClick={() =>
                                     onAction(
-                                      `Lending Advisor Match — ${spec.name} (${spec.categoryName})`
+                                      `Loan Assistant Match — ${spec.name} (${spec.categoryName})`
                                     )
                                   }
                                   className="w-full py-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/30 font-mono text-[10px] font-bold transition-all flex items-center justify-between cursor-pointer"
@@ -688,6 +563,37 @@ Tell me about **your financing goals, property type, approximate credit score, o
                         </div>
                       </div>
                     )}
+
+                    {/* Inline Call / Text / Email Steering inside Chat */}
+                    {!isUser && msg.showContactSteering && (
+                      <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+                        <a
+                          href={YONAS_TEL_HREF}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-[11px] font-bold transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>Call {YONAS_PHONE_DISPLAY}</span>
+                        </a>
+                        <a
+                          href={YONAS_SMS_HREF}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-[11px] font-semibold transition-colors"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          <span>Text Yonas</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmailSentNotice(null);
+                            setShowEmailCollector(true);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-400/35 text-gold-200 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Email Chat Summary to Yonas</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -696,10 +602,88 @@ Tell me about **your financing goals, property type, approximate credit score, o
             {isLoading && (
               <div className="flex items-center gap-3 text-xs font-mono text-gold-300 p-3 rounded-xl bg-black/40 border border-gold-400/30 max-w-md">
                 <Loader2 className="w-4 h-4 animate-spin text-gold-400 shrink-0" />
-                <span>
-                  Analyzing 300+ wholesale lender guidelines &amp; matching best programs for your goals...
-                </span>
+                <span>Reviewing 300+ wholesale lender guidelines...</span>
               </div>
+            )}
+
+            {errorMessage && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/35 text-xs text-rose-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{errorMessage}</span>
+                </div>
+                <a
+                  href={YONAS_TEL_HREF}
+                  className="px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 font-mono text-[11px] font-bold"
+                >
+                  Call {YONAS_PHONE_DISPLAY}
+                </a>
+              </div>
+            )}
+
+            {emailSentNotice && (
+              <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-400/35 text-xs text-emerald-200 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>{emailSentNotice}</span>
+              </div>
+            )}
+
+            {showEmailCollector && (
+              <form
+                onSubmit={handleSendSummaryEmail}
+                className="p-4 rounded-xl bg-[#071124] border border-gold-400/40 space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-mono text-gold-300 font-semibold">
+                    Send Conversation Summary to {inferredEmail}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowEmailCollector(false)}
+                    className="text-gray-400 hover:text-white cursor-pointer"
+                    aria-label="Close summary email form"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your Name"
+                    value={leadName}
+                    onChange={(e) => setLeadName(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone Number"
+                    value={leadPhone}
+                    onChange={(e) => setLeadPhone(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email Address"
+                    value={leadEmail}
+                    onChange={(e) => setLeadEmail(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-[#040916] border border-white/15 focus:border-gold-400 text-xs text-white placeholder-gray-500 focus:outline-none"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] text-gray-400">
+                    Opens your email app with a summary of this chat. Never include SSN or DOB.
+                  </span>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    Open Prefilled Email
+                  </button>
+                </div>
+              </form>
             )}
           </div>
 
@@ -707,7 +691,10 @@ Tell me about **your financing goals, property type, approximate credit score, o
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              sendAdvisorMessage();
+              if (!inputText.trim() || isLoading) return;
+              const txt = inputText;
+              setInputText("");
+              sendMessage(txt);
             }}
             className="p-4 bg-black/60 border-t border-white/10 flex items-center gap-2.5"
           >
@@ -715,7 +702,7 @@ Tell me about **your financing goals, property type, approximate credit score, o
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Describe your scenario, goals, property type, credit score, or ask to compare loan options..."
+              placeholder="Ask about any loan program, pre-approval steps, or how programs compare..."
               className="flex-1 px-4 py-3 rounded-xl bg-[#040814] border border-white/15 focus:border-gold-400 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition-colors"
             />
             <button
@@ -723,10 +710,15 @@ Tell me about **your financing goals, property type, approximate credit score, o
               disabled={isLoading || !inputText.trim()}
               className="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 shadow-lg shadow-gold-500/20"
             >
-              <span>Ask Advisor</span>
+              <span>Ask Assistant</span>
               <Send className="w-3.5 h-3.5" />
             </button>
           </form>
+
+          {/* Required AI Assistant Footer Disclosure */}
+          <div className="px-4 py-2.5 bg-[#030712] border-t border-white/5 text-[11px] font-mono text-gray-400 text-center">
+            {ASSISTANT_FOOTER_TEXT}
+          </div>
         </div>
       </div>
     </div>
