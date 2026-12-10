@@ -23,7 +23,8 @@ import {
   Phone,
   Mail,
   AlertCircle,
-  X
+  X,
+  ArrowUpRight
 } from "lucide-react";
 import { ALL_COMPARABLE_LOAN_PROGRAMS, LoanComparisonSpec } from "./CompareLoanPrograms";
 import {
@@ -32,6 +33,7 @@ import {
   useLoanAssistant
 } from "../context/LoanAssistantContext";
 import {
+  APPLY_URL,
   YONAS_PHONE_DISPLAY,
   YONAS_SMS_HREF,
   YONAS_TEL_HREF,
@@ -564,21 +566,30 @@ export default function YonasLendingAdvisorChat({
                       </div>
                     )}
 
-                    {/* Inline Call / Text / Email Steering inside Chat */}
+                    {/* Inline Apply / Call / Text / Email Steering inside Chat */}
                     {!isUser && msg.showContactSteering && (
                       <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
                         <a
-                          href={YONAS_TEL_HREF}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-[11px] font-bold transition-colors"
+                          href={APPLY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-mono text-[11px] font-bold transition-colors"
                         >
-                          <Phone className="w-3.5 h-3.5" />
+                          <span>Apply now</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                        <a
+                          href={YONAS_TEL_HREF}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-200 font-mono text-[11px] font-bold transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
                           <span>Call {YONAS_PHONE_DISPLAY}</span>
                         </a>
                         <a
                           href={YONAS_SMS_HREF}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-[11px] font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-[11px] font-semibold transition-colors"
                         >
-                          <MessageSquare className="w-3.5 h-3.5" />
+                          <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Text Yonas</span>
                         </a>
                         <button
@@ -587,9 +598,9 @@ export default function YonasLendingAdvisorChat({
                             setEmailSentNotice(null);
                             setShowEmailCollector(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-400/35 text-gold-200 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-white/5 hover:bg-gold-500/20 border border-gold-400/35 text-gold-200 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
                         >
-                          <Mail className="w-3.5 h-3.5" />
+                          <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Email Chat Summary to Yonas</span>
                         </button>
                       </div>

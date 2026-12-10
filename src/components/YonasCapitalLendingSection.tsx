@@ -39,7 +39,8 @@ import {
   Download,
   Loader2,
   FileDown,
-  Calculator
+  Calculator,
+  Phone
 } from "lucide-react";
 import { generateCompliancePdf } from "../utils/generateCompliancePdf";
 import { 
@@ -67,7 +68,13 @@ import EligibilityCalculator from "./EligibilityCalculator";
 import CompareLoanPrograms, { ALL_COMPARABLE_LOAN_PROGRAMS } from "./CompareLoanPrograms";
 import YonasLendingAdvisorChat from "./YonasLendingAdvisorChat";
 import AmortizationSchedulePreview from "./AmortizationSchedulePreview";
-import { ContactContext } from "../utils/contactRouting";
+import {
+  APPLY_URL,
+  ContactContext,
+  INQUIRY_URL,
+  YONAS_PHONE_DISPLAY,
+  YONAS_TEL_HREF
+} from "../utils/contactRouting";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import heroTwilightEstate from "../assets/images/hero_twilight_estate_1796864693725.jpg";
 import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
@@ -537,7 +544,7 @@ const COMPLIANCE_BADGES: ComplianceBadgeItem[] = [
     verificationMetric: {
       label: "Official NMLS Unique Identifier",
       value: "2643979",
-      sublabel: "Active & In Good Standing Across Authorized Jurisdictions"
+      sublabel: "Licensed in South Carolina (Other States Pending)"
     }
   },
   {
@@ -926,31 +933,26 @@ export default function YonasCapitalLendingSection({
             </p>
           </div>
 
-          {/* Primary Decision Actions (Centered & Balanced 3-Button Row) */}
+          {/* Primary Decision Actions */}
           <div className="space-y-3 pt-2">
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 max-w-3xl mx-auto">
-              <button
-                type="button"
-                onClick={() =>
-                  handleCta("Get Pre-Approved - Start in Minutes", {
-                    mode: "preapproval",
-                    goal: "buy"
-                  })
-                }
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-sm tracking-wide hover:from-gold-200 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/30 sm:whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-gold-200/60"
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-sm tracking-wide hover:from-gold-200 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/30 sm:whitespace-nowrap shrink-0 ring-1 ring-gold-200/60"
               >
-                <span>Get Pre-Approved - Start in Minutes</span>
+                <span>Apply now</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => handleCta("Applying for Financing — Home, Investment & Business Loans")}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-[#0D1C3A] hover:bg-[#13264D] text-gold-200 border border-gold-400/50 font-semibold text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href={YONAS_TEL_HREF}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-lg bg-[#0D1C3A] hover:bg-[#13264D] text-gold-200 border border-gold-400/50 font-semibold text-sm tracking-wide transition-colors duration-200 sm:whitespace-nowrap shrink-0"
               >
-                <span>Apply for Financing</span>
-                <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
-              </button>
+                <Phone className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+                <span>Call {YONAS_PHONE_DISPLAY}</span>
+              </a>
 
               <button
                 type="button"
@@ -962,8 +964,16 @@ export default function YonasCapitalLendingSection({
               </button>
             </div>
 
-            <p className="text-xs text-gray-300 text-center">
-              Starting takes minutes. Final pre-approval requires a credit review and documentation.
+            <p className="text-xs text-gray-300 text-center leading-relaxed">
+              Secure application on the NEXA Lending portal. Not ready?{" "}
+              <a
+                href={INQUIRY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold-300 hover:text-gold-200 underline underline-offset-4 font-semibold transition-colors"
+              >
+                Send a quick inquiry
+              </a>
             </p>
           </div>
 
@@ -3047,7 +3057,7 @@ export default function YonasCapitalLendingSection({
           </div>
 
           <p>
-            <strong>Licensure Notice:</strong> Yonas is a licensed Independent Mortgage Lending Officer (<strong className="text-white">NMLS ID: 2643979</strong>). Operating as an independent mortgage originator / broker across multiple wholesale banking partners, we shop loan programs, negotiate wholesale interest rates, and structure financing for qualified home buyers, real estate investors, and commercial clients nationwide.
+            <strong>Licensure Notice:</strong> Yonas Ayalew Mengistu is a licensed Independent Mortgage Loan Originator (<strong className="text-white">NMLS ID: 2643979</strong>), licensed as a Mortgage Loan Originator in South Carolina with licenses in other states pending (expected January 2027). Operating as an independent mortgage originator / broker across multiple wholesale banking partners, we shop loan programs, negotiate wholesale interest rates, and structure residential mortgages in South Carolina as well as business, commercial, and non-consumer investment financing.
           </p>
 
           <p>

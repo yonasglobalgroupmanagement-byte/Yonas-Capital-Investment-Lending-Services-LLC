@@ -21,9 +21,11 @@ import ContactModal from "./components/ContactModal";
 import FloatingLoanAssistant from "./components/FloatingLoanAssistant";
 import { LoanAssistantProvider, useLoanAssistant } from "./context/LoanAssistantContext";
 import {
+  APPLY_URL,
   BUSINESS_COMMERCIAL_EMAIL,
   ContactContext,
   HOME_LOANS_EMAIL,
+  INQUIRY_URL,
   YONAS_PHONE_DISPLAY,
   YONAS_SMS_HREF,
   YONAS_TEL_HREF
@@ -81,15 +83,6 @@ function AppShell() {
     handleOpenContact({
       sourceLabel: serviceName || "Applying for Financing — Home, Investment & Business Loans",
       loanType: serviceName || "Applying for Financing"
-    });
-  };
-
-  const handleOpenPreApproval = () => {
-    handleOpenContact({
-      mode: "preapproval",
-      goal: "buy",
-      sourceLabel: "Get Pre-Approved - Start in Minutes",
-      loanType: "Pre-Approval Request"
     });
   };
 
@@ -178,16 +171,17 @@ function AppShell() {
             ))}
           </nav>
 
-          {/* Zone 3: Prominent Gold Pre-Approval CTA + Mobile Menu Trigger */}
+          {/* Zone 3: Prominent Gold Apply Now CTA + Mobile Menu Trigger */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleOpenPreApproval}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-2.5 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-bold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-md shadow-gold-500/25 whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-gold-200/50"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-bold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-md shadow-gold-500/25 whitespace-nowrap shrink-0 ring-1 ring-gold-200/50"
             >
-              <span>Get Pre-Approved - Start in Minutes</span>
+              <span>Apply now</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </button>
+            </a>
 
             <button
               type="button"
@@ -224,43 +218,49 @@ function AppShell() {
                 ))}
               </div>
 
-              <div className="space-y-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    handleOpenPreApproval();
-                  }}
-                  className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <a
+                  href={APPLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 px-4 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 text-navy-950 font-bold text-xs tracking-wide flex items-center justify-center gap-1.5"
                 >
-                  <span>Get Pre-Approved - Start in Minutes</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-                <p className="text-[10px] text-center text-gray-400">
-                  Starting takes minutes. Final pre-approval requires a credit review and documentation.
-                </p>
+                  <span>Apply now</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={INQUIRY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 px-4 min-h-[44px] rounded-lg bg-[#0D1C3A] border border-gold-400/45 text-gold-200 font-semibold text-xs tracking-wide flex items-center justify-center gap-1.5"
+                >
+                  <span>Send an inquiry</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </div>
 
               <div className="pt-2 border-t border-white/10 space-y-1.5 text-xs font-mono">
                 <a
                   href={YONAS_TEL_HREF}
-                  className="flex items-center gap-2 text-white hover:text-gold-300 py-1"
+                  className="flex items-center gap-2 text-white hover:text-gold-300 py-1.5"
                 >
-                  <Phone className="w-3.5 h-3.5 text-gold-400" />
+                  <Phone className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
                   <span>Call {YONAS_PHONE_DISPLAY}</span>
                 </a>
                 <a
                   href={`mailto:${HOME_LOANS_EMAIL}`}
-                  className="flex items-center gap-2 text-gold-300 hover:text-gold-200 py-1"
+                  className="flex items-center gap-2 text-gold-300 hover:text-gold-200 py-1.5"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Home Loans: {HOME_LOANS_EMAIL}</span>
                 </a>
                 <a
                   href={`mailto:${BUSINESS_COMMERCIAL_EMAIL}`}
-                  className="flex items-center gap-2 text-gray-300 hover:text-gold-300 py-1"
+                  className="flex items-center gap-2 text-gray-300 hover:text-gold-300 py-1.5"
                 >
-                  <Mail className="w-3.5 h-3.5 text-gold-400" />
+                  <Mail className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
                   <span>Business &amp; Commercial: {BUSINESS_COMMERCIAL_EMAIL}</span>
                 </a>
               </div>
@@ -301,6 +301,25 @@ function AppShell() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-4 text-xs font-mono">
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-bold transition-colors"
+              >
+                <span>Apply now</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={INQUIRY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-white/5 hover:bg-gold-500/15 border border-gold-400/40 text-gold-200 hover:text-white font-semibold transition-colors"
+              >
+                <span>Send an inquiry</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <span className="text-white/20 hidden sm:inline" aria-hidden="true">·</span>
               <a
                 href={YONAS_TEL_HREF}
                 className="inline-flex items-center gap-2 min-h-[44px] text-white hover:text-gold-300 transition-colors font-semibold"
@@ -351,14 +370,14 @@ function AppShell() {
               </div>
               <div className="space-y-1.5">
                 <p className="text-gray-200">
-                  <strong className="text-white">Yonas Capital Investment &amp; Lending Services LLC</strong> · Yonas M. AyAlew,{" "}
+                  <strong className="text-white">Yonas Capital Investment &amp; Lending Services LLC</strong> · Yonas Ayalew Mengistu,{" "}
                   <strong className="font-mono text-gold-300">NMLS #2643979</strong> · Sponsoring Company:{" "}
                   <strong className="text-white">NEXA Lending LLC (NEXA Mortgage, LLC)</strong>,{" "}
                   <strong className="font-mono text-gold-300">NMLS #1660690</strong>.
                 </p>
                 <p>
-                  Actively licensed as a Mortgage Loan Originator in California, Colorado, Georgia, Michigan, Mississippi, and New Hampshire.{" "}
-                  <strong className="text-gray-200">Equal Housing Opportunity</strong> · Equal Housing Lender.
+                  Licensed as a Mortgage Loan Originator in South Carolina. Licenses in other states are pending.{" "}
+                  <strong className="text-gray-200">Equal Housing Opportunity.</strong>
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                   <a

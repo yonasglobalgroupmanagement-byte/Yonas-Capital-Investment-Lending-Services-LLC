@@ -11,11 +11,13 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import {
+  APPLY_URL,
   BUSINESS_COMMERCIAL_EMAIL,
   ContactContext,
   ContactGoalKey,
   GOAL_LABELS,
   HOME_LOANS_EMAIL,
+  INQUIRY_URL,
   YONAS_PHONE_DISPLAY,
   YONAS_SMS_HREF,
   YONAS_TEL_HREF,
@@ -40,13 +42,9 @@ const CREDIT_RANGES = [
 ];
 
 const US_STATES = [
-  "CO — Colorado",
-  "CA — California",
-  "GA — Georgia",
-  "MI — Michigan",
-  "MS — Mississippi",
-  "NH — New Hampshire",
-  "Other State (Referral / Commercial)"
+  "SC (South Carolina)",
+  "Another state (licensing pending January 2027)",
+  "Business or commercial loan, any state"
 ];
 
 export interface ContactModalProps {
@@ -64,7 +62,7 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
   const [goal, setGoal] = useState<ContactGoalKey>("buy");
   const [creditRange, setCreditRange] = useState("680–739 (Good)");
   const [loanAmount, setLoanAmount] = useState("");
-  const [propertyState, setPropertyState] = useState("CO — Colorado");
+  const [propertyState, setPropertyState] = useState("SC (South Carolina)");
   const [notes, setNotes] = useState("");
   const [emailOpenedNotice, setEmailOpenedNotice] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -171,7 +169,7 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
               />
               <div className="space-y-1">
                 <div className="text-[11px] font-mono text-gold-300 tracking-wide">
-                  Yonas M. AyAlew · NMLS #2643979 · NEXA Lending LLC NMLS #1660690
+                  Yonas Ayalew Mengistu · NMLS #2643979 · NEXA Lending LLC NMLS #1660690
                 </div>
                 <h2
                   id="contact-modal-title"
@@ -190,12 +188,12 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
             </div>
 
             {/* Big Call / Text / Email Action Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
               <a
                 href={YONAS_TEL_HREF}
-                className="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg shadow-gold-500/20"
+                className="flex items-center justify-center gap-2.5 py-3.5 px-4 min-h-[48px] rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-sm transition-transform hover:-translate-y-0.5 shadow-lg shadow-gold-500/20"
               >
-                <Phone className="w-4 h-4 shrink-0" />
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <div className="text-left leading-tight">
                   <div className="text-xs font-bold uppercase tracking-wide">Call Yonas</div>
                   <div className="text-[11px] font-mono font-semibold">{YONAS_PHONE_DISPLAY}</div>
@@ -204,9 +202,9 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
 
               <a
                 href={YONAS_SMS_HREF}
-                className="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-semibold text-sm transition-colors"
+                className="flex items-center justify-center gap-2.5 py-3.5 px-4 min-h-[48px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-semibold text-sm transition-colors"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+                <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                 <div className="text-left leading-tight">
                   <div className="text-xs font-bold uppercase tracking-wide text-white">Text Yonas</div>
                   <div className="text-[11px] font-mono text-emerald-300">{YONAS_PHONE_DISPLAY}</div>
@@ -220,13 +218,37 @@ export default function ContactModal({ isOpen, onClose, context }: ContactModalP
                     `Opened your email app addressed to ${activeRecipient}.`
                   )
                 }
-                className="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-[#0D1B38] hover:bg-[#13264D] border border-gold-400/45 text-gold-200 font-semibold text-sm transition-colors"
+                className="flex items-center justify-center gap-2.5 py-3.5 px-4 min-h-[48px] rounded-xl bg-[#0D1B38] hover:bg-[#13264D] border border-gold-400/45 text-gold-200 font-semibold text-sm transition-colors"
               >
-                <Mail className="w-4 h-4 text-gold-400 shrink-0" />
+                <Mail className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
                 <div className="text-left leading-tight min-w-0">
                   <div className="text-xs font-bold uppercase tracking-wide text-white">Email Yonas</div>
                   <div className="text-[10px] font-mono text-gold-300 truncate">{activeRecipient}</div>
                 </div>
+              </a>
+            </div>
+
+            {/* Secure NEXA Portal Application & Quick Inquiry Buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/60 text-gold-200 hover:text-white font-semibold text-xs transition-colors"
+              >
+                <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+                <span>Start your secure application</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-gold-300 shrink-0" aria-hidden="true" />
+              </a>
+
+              <a
+                href={INQUIRY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-gold-400/40 text-gray-200 hover:text-white font-semibold text-xs transition-colors"
+              >
+                <span>Send a quick inquiry</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-gold-400 shrink-0" aria-hidden="true" />
               </a>
             </div>
 

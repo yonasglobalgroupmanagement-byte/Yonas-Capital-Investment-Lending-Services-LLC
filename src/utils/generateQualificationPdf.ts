@@ -176,7 +176,7 @@ export function generateQualificationPdf(
       pushText(
         MARGIN_X,
         PAGE_HEIGHT - 74,
-        "Yonas M. AyAlew, NMLS #2643979  |  NEXA Lending LLC, NMLS #1660690  |  (720) 862-6380",
+        "Yonas Ayalew Mengistu, NMLS #2643979  |  NEXA Lending LLC, NMLS #1660690  |  (720) 862-6380",
         "F2",
         8.5,
         [0.82, 0.86, 0.92]
@@ -397,7 +397,7 @@ export function generateQualificationPdf(
   );
 
   const disclosureLines = wrapText(
-    "This report provides a non-binding educational summary of loan program fit based solely on your self-reported credit range, property type, and target loan amount. It is not a formal credit decision, loan commitment, rate lock, or TILA Loan Estimate. Final pre-approval and rates depend on a full application, credit review, documentation, and market pricing. Contact Yonas M. AyAlew (NMLS #2643979 | NEXA Lending LLC NMLS #1660690 | Equal Housing Opportunity) at (720) 862-6380.",
+    "This report provides a non-binding educational summary of loan program fit based solely on your self-reported credit range, property type, and target loan amount. It is not a formal credit decision, loan commitment, rate lock, or TILA Loan Estimate. Final pre-approval and rates depend on a full application, credit review, documentation, and market pricing. Contact Yonas Ayalew Mengistu (NMLS #2643979 | NEXA Lending LLC NMLS #1660690 | Equal Housing Opportunity) at (720) 862-6380.",
     102
   );
 

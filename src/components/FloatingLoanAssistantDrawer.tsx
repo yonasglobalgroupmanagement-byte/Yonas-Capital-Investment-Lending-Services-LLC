@@ -12,7 +12,8 @@ import {
   User,
   Sparkles,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  ArrowUpRight
 } from "lucide-react";
 import {
   ASSISTANT_FOOTER_TEXT,
@@ -20,6 +21,7 @@ import {
   useLoanAssistant
 } from "../context/LoanAssistantContext";
 import {
+  APPLY_URL,
   ContactContext,
   YONAS_PHONE_DISPLAY,
   YONAS_SMS_HREF,
@@ -248,10 +250,19 @@ export default function FloatingLoanAssistantDrawer({
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       <a
-                        href={YONAS_TEL_HREF}
-                        className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-mono text-xs font-bold transition-colors"
+                        href={APPLY_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-lg bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600 hover:from-gold-200 hover:to-amber-500 text-navy-950 font-mono text-xs font-bold transition-colors"
                       >
-                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Apply now</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={YONAS_TEL_HREF}
+                        className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-200 font-mono text-xs font-bold transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
                         <span>Call {YONAS_PHONE_DISPLAY}</span>
                       </a>
                       <a

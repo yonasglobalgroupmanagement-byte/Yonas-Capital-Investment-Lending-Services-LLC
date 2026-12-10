@@ -35,7 +35,7 @@ export const ASSISTANT_FOOTER_TEXT =
 const INITIAL_WELCOME_MESSAGE: AssistantMessage = {
   id: "welcome-advisor-msg",
   role: "model",
-  content: `Hi! I'm the AI Loan Assistant for **Yonas M. AyAlew** (Licensed Mortgage Loan Originator, **NMLS #2643979**, brokering through **NEXA Lending LLC, NMLS #1660690** with access to **300+ wholesale lenders**).
+  content: `Hi! I'm the AI Loan Assistant for **Yonas Ayalew Mengistu** (Licensed Mortgage Loan Originator, **NMLS #2643979**, brokering through **NEXA Lending LLC, NMLS #1660690** with access to **300+ wholesale lenders**).
 
 I can explain any loan program on this site in plain language—from **Conventional, FHA, VA, USDA, Jumbo, Refinance, Cash-Out & HELOC** to **DSCR, Bank Statement, Non-QM, Construction, Fix-and-Flip, SBA & Commercial**—and walk you through pre-approval steps or help narrow down 2–3 programs worth discussing with Yonas.
 
