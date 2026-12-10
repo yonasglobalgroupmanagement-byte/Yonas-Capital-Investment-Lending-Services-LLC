@@ -66,6 +66,17 @@ import EligibilityCalculator from "./EligibilityCalculator";
 import CompareLoanPrograms from "./CompareLoanPrograms";
 import YonasLendingAdvisorChat from "./YonasLendingAdvisorChat";
 import AmortizationSchedulePreview from "./AmortizationSchedulePreview";
+import heroTwilightEstate from "../assets/images/hero_twilight_estate_1796864693725.jpg";
+import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
+import goalCommercialTower from "../assets/images/goal_commercial_tower_1796864694955.jpg";
+import goalLuxuryResidence from "../assets/images/goal_luxury_residence_1796864695763.jpg";
+import goalInvestorMultifamily from "../assets/images/goal_investor_multifamily_1796864696222.jpg";
+import executiveAdvisoryVault from "../assets/images/executive_advisory_vault_1796864697244.jpg";
+
+const UPLOADED_BRAND_BANNER_URL =
+  "/assets/aistudio/938447092_122096595441581230_8213315088554102270_n_1ac38c1c.jpg";
+const UPLOADED_BRAND_CREST_URL =
+  "/assets/aistudio/938709426_122096595255581230_416705882974628180_n_709ff06a.jpg";
 
 // -------------------------------------------------------------
 // PERFORMANCE & SUCCESS METRICS DATA FOR DYNAMIC CHARTS
@@ -178,6 +189,8 @@ const GOAL_AREAS = [
     title: "Business owners",
     icon: Briefcase,
     category: "Commercial Enterprise",
+    image: goalBusinessCapital,
+    imageAlt: "Private-banking executive corporate boardroom at twilight",
     lead: "Prepare for discussions about credit lines, term financing, equipment purchases, inventory, working capital, and growth funding.",
     items: [
       "Revolving business lines of credit for inventory and accounts receivable cycles.",
@@ -192,6 +205,8 @@ const GOAL_AREAS = [
     title: "Commercial property owners and investors",
     icon: Building2,
     category: "Real Estate Commercial",
+    image: goalCommercialTower,
+    imageAlt: "Contemporary glass and limestone commercial tower illuminated at twilight",
     lead: "Organize requests for property acquisitions, construction projects, and investment-property financing, supported by a documented project plan and use of funds.",
     items: [
       "Commercial real estate acquisition financing packages and pro-forma models.",
@@ -206,6 +221,8 @@ const GOAL_AREAS = [
     title: "Homebuyers and homeowners",
     icon: Home,
     category: "Residential & Equity",
+    image: goalLuxuryResidence,
+    imageAlt: "Modern dark-slate and warm-cedar luxury residence glowing at dusk",
     lead: "Ask about available preparation and coordination support for property purchases, home equity lines of credit (HELOCs), home equity loans, and construction or renovation financing.",
     items: [
       "Property purchase financing readiness audits and pre-qualification packaging.",
@@ -220,6 +237,8 @@ const GOAL_AREAS = [
     title: "Real estate investors",
     icon: Coins,
     category: "Investment Portfolios",
+    image: goalInvestorMultifamily,
+    imageAlt: "Upscale boutique multi-family residential property illuminated at blue hour",
     lead: "Prepare for conversations about rental properties, multi-unit properties, portfolio financing, and debt service coverage ratio (DSCR) financing with organized property details, leases, and operating statements.",
     items: [
       "Debt Service Coverage Ratio (DSCR) financing preparation for 1-4 unit and multi-family rentals.",
@@ -848,215 +867,187 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
   return (
     <section 
       id="yonas-capital-lending" 
-      className="relative min-h-screen py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040813] text-white overflow-hidden"
+      className="relative min-h-screen pb-24 px-4 sm:px-6 lg:px-8 bg-[#040813] text-white overflow-hidden"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-b from-gold-550/10 via-amber-900/5 to-transparent blur-[140px] rounded-full" />
-        <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-blue-900/10 blur-[120px] rounded-full" />
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff05_1px,transparent_1px)] [background-size:28px_28px] opacity-40" />
+      {/* Atmospheric Twilight Architectural Hero Backdrop */}
+      <div className="absolute inset-x-0 top-0 h-[980px] pointer-events-none overflow-hidden">
+        <img
+          src={heroTwilightEstate}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center opacity-35 scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040813]/80 via-[#040813]/72 to-[#040813]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040813]/85 via-transparent to-[#040813]/85" />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10 space-y-24">
+      {/* Subtle ambient glow accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-gold-550/10 via-amber-900/5 to-transparent blur-[140px] rounded-full" />
+        <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-navy-700/20 blur-[120px] rounded-full" />
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10 space-y-24 pt-12 sm:pt-16">
 
         {/* ========================================================= */}
-        {/* HERO HEADER SECTION */}
+        {/* HERO HEADER & OFFICIAL BRAND SHOWCASE */}
         {/* ========================================================= */}
-        <div className="text-center max-w-4xl mx-auto space-y-6">
-          {/* Official Licensure Badge */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-500/15 via-amber-500/20 to-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono tracking-wider shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <BadgeCheck className="w-4 h-4 text-gold-400" />
-            <span className="font-bold text-white uppercase tracking-wider">LICENSED EXECUTIVE MORTGAGE LENDING OFFICER &amp; FINANCIER</span>
-            <span className="text-gold-400 font-bold">•</span>
-            <span className="px-2.5 py-0.5 rounded bg-black/70 border border-gold-400/60 font-mono font-bold text-gold-300 tracking-widest text-[11px]">
+        <div className="text-center max-w-5xl mx-auto space-y-7">
+          {/* Clean Unboxed Licensure Metadata Line */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono tracking-wider text-gold-300">
+            <span className="font-semibold text-white uppercase tracking-[0.14em]">
+              LICENSED EXECUTIVE MORTGAGE LENDING OFFICER &amp; FINANCIER
+            </span>
+            <span className="text-gold-400/70" aria-hidden="true">·</span>
+            <span className="font-mono font-semibold text-gold-300 tracking-widest tabular-nums">
               NMLS ID: 2643979
+            </span>
+            <span className="text-gold-400/70 hidden sm:inline" aria-hidden="true">·</span>
+            <span className="text-gray-300 font-sans hidden sm:inline">
+              Powered by NEXA Lending
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-white leading-[1.12]">
-            Yonas Capital Investment &amp; <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-amber-200 to-gold-500">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
+            Yonas Capital Investment &amp;{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-300 to-gold-500">
               Lending Services LLC
             </span>
           </h1>
 
-          {/* Subtitle Badge Row */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-gold-300 px-3 py-1 rounded bg-gold-500/10 border border-gold-400/30 font-semibold">
-              Capital Allocation
-            </span>
-            <span className="text-gold-400 font-mono">•</span>
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-gray-300 px-3 py-1 rounded bg-white/5 border border-white/10">
-              Borrower Readiness
-            </span>
-            <span className="text-gold-400 font-mono">•</span>
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-gray-300 px-3 py-1 rounded bg-white/5 border border-white/10">
-              Capital Planning
-            </span>
-            <span className="text-gold-400 font-mono">•</span>
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-gray-300 px-3 py-1 rounded bg-white/5 border border-white/10">
-              Lending Coordination
-            </span>
-            <span className="text-gold-400 font-mono">•</span>
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-emerald-400 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 font-semibold">
-              Wholesale Rate Negotiation
-            </span>
+          {/* Clean Unboxed Capabilities Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-gray-300">
+            <span className="text-gold-200 font-medium">Capital Allocation</span>
+            <span className="text-gold-400/60" aria-hidden="true">·</span>
+            <span>Borrower Readiness</span>
+            <span className="text-gold-400/60" aria-hidden="true">·</span>
+            <span>Capital Planning</span>
+            <span className="text-gold-400/60" aria-hidden="true">·</span>
+            <span>Lending Coordination</span>
+            <span className="text-gold-400/60" aria-hidden="true">·</span>
+            <span className="text-gold-300 font-medium">Wholesale Rate Negotiation</span>
           </div>
 
-          {/* Master Headline: WE ARE ABLE TO NEGOTIATE RATES WITH OUR MULTIPLE BANKING PARTNERS */}
-          <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-950/60 via-[#0B1530] to-amber-950/60 border-2 border-gold-400/50 text-center shadow-2xl relative overflow-hidden group space-y-2.5">
-            <div className="absolute top-0 right-0 px-3.5 py-1 bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-mono text-[10px] font-extrabold uppercase tracking-widest rounded-bl-xl shadow-md">
-              300+ Wholesale Lenders
+          {/* Signature Uploaded Brand Banner Showcase */}
+          <div className="relative rounded-2xl overflow-hidden border border-gold-400/35 bg-[#061126] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] max-w-5xl mx-auto">
+            <div className="aspect-[16/9] w-full relative overflow-hidden bg-gradient-to-br from-[#07142B] via-[#040B1A] to-[#0B1B36]">
+              <img
+                src={UPLOADED_BRAND_BANNER_URL}
+                alt="Yonas Capital Lending Powered by NEXA Lending — Home, Refinance, HELOC, HELOAN, DSCR, Investment, Commercial, and SBA Business Loans"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 ring-1 ring-inset ring-gold-300/20 pointer-events-none rounded-2xl" />
             </div>
-            <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-gold-300">
-              YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT: ALSO WE FINANCE WITH OVER 300 LENDERS AND ALL LOAN OPTIONS
+          </div>
+
+          {/* Master Wholesale Advantage Headline */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#071226]/90 border border-gold-400/30 text-center shadow-2xl space-y-3 max-w-4xl mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono text-gold-300 tracking-wider uppercase">
+              <span className="font-semibold">300+ Wholesale Lenders</span>
+              <span className="text-gold-400/50" aria-hidden="true">·</span>
+              <span>Yonas Global Lending and Capital Management</span>
+              <span className="text-gold-400/50" aria-hidden="true">·</span>
+              <span>All Loan Options</span>
             </div>
-            <div className="text-base sm:text-lg md:text-xl font-mono font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-amber-100 to-gold-400 drop-shadow-sm">
-              WE ARE ABLE TO NEGOTIATE RATES WITH OUR MULTIPLE BANKING PARTNERS
+            <div className="text-lg sm:text-xl md:text-2xl font-serif font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-100 to-gold-400 [text-wrap:balance]">
+              We Are Able to Negotiate Rates With Our Multiple Banking Partners
             </div>
-            <p className="text-xs sm:text-sm text-gray-200 font-sans max-w-3xl mx-auto leading-relaxed font-light">
-              An independent licensed Mortgage Loan Originator (MLO)—often operating as a mortgage broker or through an independent brokerage—is a licensed professional who works with multiple wholesale lenders rather than a single bank. They help borrowers find, compare, and secure home financing.
+            <p className="text-xs sm:text-sm text-gray-300 font-sans max-w-3xl mx-auto leading-relaxed">
+              An independent licensed Mortgage Loan Originator (MLO)—operating as a mortgage broker through an independent brokerage—works with multiple wholesale lenders rather than a single bank to find, compare, and structure competitive financing.
             </p>
           </div>
 
-          {/* Master Tagline Banner */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-gold-950/40 via-[#0B132B]/80 to-gold-950/40 border border-gold-400/20 text-xs sm:text-sm text-gold-200 font-sans tracking-wide leading-relaxed shadow-lg">
-            <span className="font-semibold text-white">Capital Allocation</span> • Industry Leading Funding Time Loan Structuring — Borrower Readiness • Capital Planning • Lending Coordination Capital &amp; Investment Lending Services
+          {/* Master Tagline & Finalized Value Proposition */}
+          <div className="max-w-3xl mx-auto space-y-3 pt-1">
+            <p className="text-lg sm:text-xl text-gray-100 font-light leading-relaxed [text-wrap:balance]">
+              Bring clarity to your next financing move. Growing a business, purchasing property, or preparing for an investment starts with a clear financial plan.
+            </p>
+            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto">
+              We help business owners, real estate investors, and prospective borrowers acquire capital and allocate capital strategically—organizing their financial information, clarifying their funding needs, through bespoke structuring of their loans with our lending partners.
+            </p>
           </div>
 
-          <p className="text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-3xl mx-auto pt-2">
-            Bring clarity to your next financing move. Growing a business, purchasing property, or preparing for an investment starts with a clear financial plan.
-          </p>
-
-          <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            We help business owners, real estate investors, and prospective borrowers acquire capital and allocate capital strategically—organizing their financial information, clarifying their funding needs, through bespoke structuring of their loans with our lending partners.
-          </p>
-
-          {/* Primary CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          {/* Primary Decision Actions */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <button
+              type="button"
               onClick={() => handleCta("Applying for Financing — Capital Acquisition & Allocation")}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-gold-500 to-amber-600 text-navy-950 font-semibold tracking-wide hover:from-gold-400 hover:to-amber-500 transition-all shadow-lg shadow-gold-500/20 group cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 text-navy-950 font-semibold text-sm tracking-wide hover:from-gold-300 hover:to-amber-500 transition-transform duration-200 hover:-translate-y-0.5 shadow-lg shadow-gold-500/20 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Apply for Financing</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={() => handleCta("Financing Readiness Consultation")}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-gold-400/40 font-semibold tracking-wide transition-all shadow-lg group cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0A1730] hover:bg-[#102246] text-white border border-gold-400/35 font-medium text-sm tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Schedule a Financing Readiness Consultation</span>
-              <ArrowUpRight className="w-4 h-4 text-gold-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <span>Schedule Readiness Consultation</span>
+              <ArrowUpRight className="w-4 h-4 text-gold-400" />
             </button>
 
-            <a
-              href="#yonas-all-loan-categories"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 hover:text-white border border-gold-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Layers className="w-4 h-4 text-gold-400" />
-              <span>Explore All Loan Categories (300+ Lenders)</span>
-            </a>
-
-            <a
-              href="#lending-advisor-chat"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 hover:text-white border border-cyan-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span>Loan Options Advisor (Needs &amp; Goals)</span>
-            </a>
-
-            <a
-              href="#compare-loan-programs"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-white border border-amber-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Scale className="w-4 h-4 text-amber-400" />
-              <span>Compare Programs ({compareProgramIds.length})</span>
-            </a>
-
-            <a
-              href="#qualification-estimator"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-white border border-emerald-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Sliders className="w-4 h-4 text-emerald-400" />
-              <span>Qualification Estimator</span>
-            </a>
-
-            <a
-              href="#eligibility-calculator"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 hover:text-white border border-gold-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Calculator className="w-4 h-4 text-gold-400" />
-              <span>Eligibility Calculator</span>
-            </a>
-
-            <a
-              href="#amortization-schedule-preview"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-white border border-emerald-400/40 transition-all text-sm font-mono font-bold cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Amortization Preview</span>
-            </a>
-
             <button
+              type="button"
               onClick={() => setShowDossierModal(true)}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 transition-all text-sm font-mono cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-gray-200 hover:text-white border border-white/10 transition-colors duration-200 text-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-gold-400" />
-              <span>Review 13-Page Business Plan &amp; Growth Outline</span>
+              <span>13-Page Growth Outline</span>
             </button>
           </div>
 
-          {/* Compliance & Regulatory Glass-Badge Quick Row */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
-            <span className="text-[11px] font-mono text-gray-400 uppercase tracking-widest mr-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-              <span>Federal Statutory Commitments:</span>
-            </span>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-mono font-semibold shadow-[0_0_12px_rgba(16,185,129,0.25)] compliance-verified-chip">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 compliance-beacon-pulse"></span>
-              </span>
-              <span className="font-bold tracking-wider text-[11px]">VERIFIED</span>
-              <span className="text-[10px] text-emerald-400/80 hidden sm:inline">• Active Monitoring</span>
-            </div>
+          {/* Clean Quick-Jump Interactive Tool Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-white/10 max-w-4xl mx-auto">
             <a
-              href="#compliance-regulatory-section"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-glass-chip text-gold-300 hover:text-white hover:border-gold-400 text-xs font-mono transition-all group"
+              href="#yonas-all-loan-categories"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
             >
-              <div className="w-4 h-4 rounded-full gold-glass-icon-wrapper flex items-center justify-center">
-                <ShieldCheck className="w-2.5 h-2.5 text-gold-300" />
-              </div>
-              <span className="font-semibold">SAFE Act • NMLS #2643979</span>
+              All Loan Categories
             </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
             <a
-              href="#compliance-regulatory-section"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-glass-chip text-gold-300 hover:text-white hover:border-gold-400 text-xs font-mono transition-all group"
+              href="#lending-advisor-chat"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
             >
-              <div className="w-4 h-4 rounded-full gold-glass-icon-wrapper flex items-center justify-center">
-                <Scale className="w-2.5 h-2.5 text-gold-300" />
-              </div>
-              <span className="font-semibold">TILA • Reg Z Truth in Lending</span>
+              Loan Options Advisor
             </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
             <a
-              href="#compliance-regulatory-section"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-glass-chip text-gold-300 hover:text-white hover:border-gold-400 text-xs font-mono transition-all group"
+              href="#compare-loan-programs"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 tabular-nums"
             >
-              <div className="w-4 h-4 rounded-full gold-glass-icon-wrapper flex items-center justify-center">
-                <Landmark className="w-2.5 h-2.5 text-gold-300" />
-              </div>
-              <span className="font-semibold">RESPA • Reg X Anti-Kickback</span>
+              Compare Programs ({compareProgramIds.length})
             </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
+            <a
+              href="#qualification-estimator"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
+            >
+              Qualification Estimator
+            </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
+            <a
+              href="#eligibility-calculator"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
+            >
+              Eligibility Calculator
+            </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
+            <a
+              href="#amortization-schedule-preview"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
+            >
+              Amortization Preview
+            </a>
+            <span className="text-white/15" aria-hidden="true">·</span>
             <a
               href="#compliance-regulatory-section"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-glass-chip text-gold-300 hover:text-white hover:border-gold-400 text-xs font-mono transition-all group"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gold-300 hover:text-gold-200 hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
             >
-              <div className="w-4 h-4 rounded-full gold-glass-icon-wrapper flex items-center justify-center">
-                <FileCheck className="w-2.5 h-2.5 text-gold-300" />
-              </div>
-              <span className="font-semibold">ECOA • Fair Housing Act</span>
+              SAFE · TILA · RESPA · ECOA
             </a>
           </div>
         </div>
@@ -1549,85 +1540,95 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
         </div>
 
         {/* ========================================================= */}
-        {/* LICENSED INDEPENDENT MLO & WHOLESALE RATE NEGOTIATION HUB */}
+        {/* LICENSED EXECUTIVE MLO & WHOLESALE RATE NEGOTIATION HUB */}
         {/* ========================================================= */}
-        <div id="mlo-wholesale-hub" className="rounded-2xl bg-gradient-to-b from-[#0B1530] via-[#060D1E] to-[#040813] border-2 border-gold-400/35 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden space-y-8">
-          
-          {/* Ambient background glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+        <div id="mlo-wholesale-hub" className="rounded-2xl bg-[#071226] border border-gold-400/30 shadow-2xl relative overflow-hidden">
+          {/* Cinematic Private Banking Advisory Visual Banner */}
+          <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden border-b border-gold-400/20 bg-gradient-to-br from-[#08152E] to-[#040813]">
+            <img
+              src={executiveAdvisoryVault}
+              alt="Private wealth advisory suite overlooking twilight skyline"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071226] via-[#071226]/70 to-[#040813]/45" />
+            <div className="absolute inset-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-end">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="flex items-start sm:items-center gap-4 max-w-3xl">
+                  <img
+                    src={UPLOADED_BRAND_CREST_URL}
+                    alt="Yonas Capital crest"
+                    referrerPolicy="no-referrer"
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border border-gold-400/60 shadow-xl shrink-0"
+                  />
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gold-300">
+                      <span className="font-semibold tabular-nums">NMLS ID: 2643979</span>
+                      <span className="text-gold-400/60" aria-hidden="true">·</span>
+                      <span>Executive Mortgage Lending Officer &amp; Financier</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-white leading-tight [text-wrap:balance]">
+                      Independent Mortgage Origination &amp;{" "}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-300 to-gold-500">
+                        Wholesale Rate Negotiation
+                      </span>
+                    </h2>
+                  </div>
+                </div>
 
-          {/* Section Header */}
-          <div className="flex flex-col items-center text-center gap-6 border-b border-white/10 pb-6 relative z-10">
-            <div className="space-y-2 max-w-3xl flex flex-col items-center text-center">
-              <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-xs font-mono uppercase tracking-widest font-semibold">
-                <BadgeCheck className="w-3.5 h-3.5 text-gold-400" />
-                <span>NMLS ID: 2643979 // Licensed Independent Mortgage Lending Officer</span>
+                {/* View Mode Toggle: Roles vs Comparison */}
+                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#040813]/85 backdrop-blur-md border border-white/10 shrink-0 self-start md:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setMloViewMode("roles")}
+                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                      mloViewMode === "roles"
+                        ? "bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-semibold shadow-md"
+                        : "text-gray-300 hover:text-white"
+                    }`}
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>5 Core Roles</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMloViewMode("comparison")}
+                    className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                      mloViewMode === "comparison"
+                        ? "bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-semibold shadow-md"
+                        : "text-gray-300 hover:text-white"
+                    }`}
+                  >
+                    <Scale className="w-3.5 h-3.5" />
+                    <span>Wholesale vs. Single Bank</span>
+                  </button>
+                </div>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white leading-tight text-center">
-                Independent Mortgage Origination &amp; <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-amber-200 to-gold-400">
-                  Wholesale Banking Rate Negotiation
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed text-center max-w-2xl mx-auto">
-                An independent licensed Mortgage Loan Originator (MLO)—often operating as a mortgage broker or through an independent brokerage—is a licensed professional who works with multiple wholesale lenders rather than a single bank. They help borrowers find, compare, and secure home financing.
-              </p>
-            </div>
-
-            {/* View Mode Toggle: Roles vs Comparison */}
-            <div className="flex items-center justify-center gap-2 p-1.5 rounded-xl bg-black/60 border border-white/10 shrink-0">
-              <button
-                type="button"
-                onClick={() => setMloViewMode("roles")}
-                className={`px-4 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 cursor-pointer ${
-                  mloViewMode === "roles"
-                    ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>5 Core Roles &amp; Responsibilities</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMloViewMode("comparison")}
-                className={`px-4 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 cursor-pointer ${
-                  mloViewMode === "comparison"
-                    ? "bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-bold shadow-md shadow-gold-500/20"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                <Scale className="w-3.5 h-3.5" />
-                <span>Wholesale vs. Single Bank</span>
-              </button>
             </div>
           </div>
 
-          {/* Wholesale Partner Banner */}
-          <div className="p-4 rounded-xl bg-black/40 border border-gold-400/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs relative z-10">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
-                <Network className="w-5 h-5" />
+          <div className="p-6 sm:p-8 lg:p-10 space-y-8 relative z-10">
+            {/* Wholesale Partner Summary Bar */}
+            <div className="p-4 sm:p-5 rounded-xl bg-[#040A18]/80 border border-gold-400/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
+                  <Network className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="font-semibold text-white block text-sm">
+                    Wholesale Lending Network Advantage
+                  </span>
+                  <span className="text-gray-300 leading-relaxed">
+                    Direct rate, point, and structure negotiation across 300+ wholesale banking partners rather than a single captive retail bank.
+                  </span>
+                </div>
               </div>
-              <div>
-                <span className="font-mono font-bold text-white uppercase tracking-wider block">
-                  Wholesale Lending Network Advantage
-                </span>
-                <span className="text-gray-300">
-                  We are able to negotiate rates and points directly across multiple wholesale banking partners nationwide.
-                </span>
+              <div className="flex items-center gap-3 text-xs font-mono text-gold-300 shrink-0">
+                <span>Powered by NEXA Lending</span>
+                <span className="text-white/20" aria-hidden="true">·</span>
+                <span className="tabular-nums">NMLS #1660690</span>
               </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-semibold">
-                ● Active Wholesale Rate Sheets
-              </span>
-              <span className="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-gold-300 font-mono text-[11px]">
-                NMLS #2643979
-              </span>
-            </div>
-          </div>
 
           {/* VIEW MODE 1: 5 CORE ROLES & RESPONSIBILITIES */}
           {mloViewMode === "roles" && (
@@ -1831,7 +1832,7 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               </div>
             </div>
           )}
-
+          </div>
         </div>
 
         {/* ========================================================= */}
@@ -1996,48 +1997,63 @@ export default function YonasCapitalLendingSection({ onAction }: YonasCapitalLen
               return (
                 <div
                   key={goal.id}
-                  className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-gold-400/30 transition-all flex flex-col justify-between space-y-5 group"
+                  className="rounded-2xl bg-[#071226] border border-white/10 hover:border-gold-400/45 transition-colors duration-200 flex flex-col justify-between overflow-hidden group shadow-xl"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
-                        <Icon className="w-5 h-5" />
+                  <div>
+                    {/* Bespoke Twilight Architectural Photo Header */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0B1B38] to-[#040813]">
+                      <img
+                        src={goal.image}
+                        alt={goal.imageAlt}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071226] via-[#071226]/35 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-gold-200 tracking-wide">
+                          {goal.badge}
+                        </span>
+                        <div className="w-8 h-8 rounded-lg bg-[#040813]/80 backdrop-blur-sm border border-gold-400/35 flex items-center justify-center text-gold-300">
+                          <Icon className="w-4 h-4" />
+                        </div>
                       </div>
-                      <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider px-2 py-0.5 rounded bg-white/5">
-                        {goal.badge}
-                      </span>
                     </div>
 
-                    <h3 className="text-lg font-serif text-white group-hover:text-gold-300 transition-colors">
-                      {goal.title}
-                    </h3>
+                    <div className="p-6 space-y-4">
+                      <h3 className="text-xl font-serif font-semibold text-white group-hover:text-gold-200 transition-colors leading-snug">
+                        {goal.title}
+                      </h3>
 
-                    <p className="text-xs text-gray-300 leading-relaxed font-light">
-                      {goal.lead}
-                    </p>
+                      <p className="text-xs text-gray-300 leading-relaxed">
+                        {goal.lead}
+                      </p>
 
-                    <div className="pt-2 border-t border-white/5 space-y-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-                        Included Preparation
-                      </span>
-                      <ul className="space-y-1.5">
-                        {goal.items.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-xs text-gray-400">
-                            <span className="text-gold-400 mt-1">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="pt-3 border-t border-white/10 space-y-2">
+                        <span className="text-[11px] font-medium text-gold-300 block">
+                          Included Preparation
+                        </span>
+                        <ul className="space-y-1.5">
+                          {goal.items.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-xs text-gray-400 leading-relaxed">
+                              <span className="text-gold-400 mt-0.5" aria-hidden="true">·</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => handleCta(`Goal Inquiry - ${goal.title}`)}
-                    className="w-full py-2.5 rounded bg-white/5 hover:bg-gold-500/20 text-gray-300 hover:text-white border border-white/10 hover:border-gold-400/30 text-xs font-mono transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Prepare {goal.title} Package</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-gold-400" />
-                  </button>
+                  <div className="px-6 pb-6">
+                    <button
+                      type="button"
+                      onClick={() => handleCta(`Goal Inquiry - ${goal.title}`)}
+                      className="w-full py-2.5 px-4 rounded-lg bg-white/[0.04] hover:bg-gold-500 text-gold-200 hover:text-navy-950 border border-gold-400/30 hover:border-gold-400 text-xs font-semibold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <span>Prepare Financing Package</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               );
             })}

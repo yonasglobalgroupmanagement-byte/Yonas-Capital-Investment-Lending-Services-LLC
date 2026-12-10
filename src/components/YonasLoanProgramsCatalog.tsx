@@ -26,6 +26,33 @@ import {
   Check,
   Plus
 } from "lucide-react";
+import goalBusinessCapital from "../assets/images/goal_business_capital_1796864695020.jpg";
+import goalCommercialTower from "../assets/images/goal_commercial_tower_1796864694955.jpg";
+import goalLuxuryResidence from "../assets/images/goal_luxury_residence_1796864695763.jpg";
+import goalInvestorMultifamily from "../assets/images/goal_investor_multifamily_1796864696222.jpg";
+import executiveAdvisoryVault from "../assets/images/executive_advisory_vault_1796864697244.jpg";
+
+const CATEGORY_BANNER_IMAGES: Record<string, { src: string; alt: string }> = {
+  "cat-01": {
+    src: goalLuxuryResidence,
+    alt: "Modern luxury residential home illuminated at twilight"
+  },
+  "cat-03": {
+    src: goalCommercialTower,
+    alt: "Contemporary glass and limestone commercial architecture at dusk"
+  },
+  "cat-05": {
+    src: goalInvestorMultifamily,
+    alt: "Upscale multi-family residential investment property at twilight"
+  },
+  "cat-07": {
+    src: goalBusinessCapital,
+    alt: "Private banking executive boardroom at twilight"
+  }
+};
+
+const BRAND_CREST_URL =
+  "/assets/aistudio/938709426_122096595255581230_416705882974628180_n_709ff06a.jpg";
 
 export interface YonasLoanProgramsCatalogProps {
   onAction: (serviceTag: string) => void;
@@ -755,42 +782,50 @@ export default function YonasLoanProgramsCatalog({
                 return (
                   <div
                     key={category.id}
-                    className="rounded-2xl bg-black/45 border border-white/10 p-5 sm:p-8 space-y-6 shadow-xl"
+                    className="rounded-2xl bg-[#071226]/90 border border-white/10 overflow-hidden shadow-xl"
                   >
-                    {/* Category Header Banner */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
-                      <div className="flex items-start sm:items-center gap-4">
-                        <div
-                          className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${category.accentColor} flex items-center justify-center text-navy-950 font-bold shrink-0 shadow-lg`}
-                        >
-                          <CatIcon className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono uppercase tracking-widest text-gold-400 font-bold">
-                              Category {category.code}
-                            </span>
-                            <span className="text-gray-600">•</span>
-                            <span className="text-[11px] font-mono text-gray-400">
-                              {category.programs.length} Available Programs
-                            </span>
+                    {/* Bespoke Twilight Architectural Category Header Banner */}
+                    <div className="relative min-h-[168px] sm:min-h-[188px] border-b border-white/10 overflow-hidden bg-gradient-to-br from-[#0B1A36] to-[#040813]">
+                      {CATEGORY_BANNER_IMAGES[category.id] && (
+                        <img
+                          src={CATEGORY_BANNER_IMAGES[category.id].src}
+                          alt={CATEGORY_BANNER_IMAGES[category.id].alt}
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#050C1D]/96 via-[#050C1D]/82 to-[#050C1D]/45" />
+                      <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 h-full">
+                        <div className="flex items-start sm:items-center gap-4 max-w-3xl">
+                          <div
+                            className={`w-12 h-12 rounded-xl bg-gradient-to-br ${category.accentColor} flex items-center justify-center text-navy-950 font-bold shrink-0 shadow-lg`}
+                          >
+                            <CatIcon className="w-6 h-6" />
                           </div>
-                          <h3 className="text-xl sm:text-2xl font-serif font-bold text-white tracking-wide mt-0.5">
-                            {category.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-gray-300 font-light mt-1">
-                            {category.subtitle}
-                          </p>
+                          <div>
+                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gold-300">
+                              <span className="font-semibold">Category {category.code}</span>
+                              <span className="text-white/30" aria-hidden="true">·</span>
+                              <span className="text-gray-300 tabular-nums">
+                                {category.programs.length} Available Programs
+                              </span>
+                            </div>
+                            <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-white tracking-wide mt-1">
+                              {category.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-gray-200 mt-1 leading-relaxed">
+                              {category.subtitle}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="shrink-0">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500/10 border border-gold-400/30 text-gold-300 font-mono text-[11px] font-semibold">
-                          <BadgeCheck className="w-4 h-4 text-gold-400" />
-                          <span>300+ Wholesale Lenders</span>
-                        </span>
+                        <div className="shrink-0 text-xs font-mono text-gold-200">
+                          300+ Wholesale Lenders
+                        </div>
                       </div>
                     </div>
+
+                    <div className="p-5 sm:p-8">
 
                     {/* Programs Grid inside Category */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -887,6 +922,7 @@ export default function YonasLoanProgramsCatalog({
                         );
                       })}
                     </div>
+                    </div>
                   </div>
                 );
               })}
@@ -894,29 +930,46 @@ export default function YonasLoanProgramsCatalog({
           )}
         </div>
 
-        {/* Bottom Wholesale Call-to-Action Bar */}
-        <div className="relative z-10 mt-12 p-6 rounded-2xl bg-gradient-to-r from-gold-950/60 via-[#09132B] to-gold-950/60 border border-gold-400/40 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="text-xs font-mono uppercase tracking-widest text-gold-400 font-bold">
-              YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT • NMLS ID: 2643979
+        {/* Bottom Executive Advisory Spotlight CTA Bar */}
+        <div className="relative z-10 mt-12 rounded-2xl overflow-hidden border border-gold-400/35 shadow-2xl bg-[#071226]">
+          <img
+            src={executiveAdvisoryVault}
+            alt="Yonas Capital executive advisory suite"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#040916]/95 via-[#071226]/85 to-[#040916]/75" />
+          <div className="relative z-10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+              <img
+                src={BRAND_CREST_URL}
+                alt="Yonas Capital crest"
+                referrerPolicy="no-referrer"
+                className="w-14 h-14 rounded-full object-cover border border-gold-400/50 shadow-lg shrink-0"
+              />
+              <div className="space-y-1">
+                <div className="text-xs font-mono text-gold-300 tracking-wide">
+                  Yonas Global Lending and Capital Management · NMLS ID: 2643979
+                </div>
+                <h4 className="text-xl sm:text-2xl font-serif text-white font-semibold">
+                  Not sure which of our 300+ wholesale lender programs fits your scenario?
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-2xl">
+                  Speak directly with a licensed loan officer to compare rates, underwriting guidelines, and custom loan options tailored to your goals.
+                </p>
+              </div>
             </div>
-            <h4 className="text-lg sm:text-xl font-serif text-white font-semibold">
-              Not sure which of our 300+ wholesale lender programs fits your scenario?
-            </h4>
-            <p className="text-xs sm:text-sm text-gray-300 font-light">
-              Speak directly with a licensed loan officer to compare rates, underwriting guidelines, and custom loan options tailored to your goals.
-            </p>
-          </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              onAction("YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT - Speak With a Loan Officer (300+ Lenders)")
-            }
-            className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-amber-300 to-gold-500 hover:from-gold-300 hover:to-amber-200 text-navy-950 font-mono text-xs font-black uppercase tracking-wider transition-all shadow-xl shadow-gold-500/25 shrink-0 flex items-center gap-2 cursor-pointer"
-          >
-            <span>Talk to a Loan Officer →</span>
-          </button>
+            <button
+              type="button"
+              onClick={() =>
+                onAction("YONAS GLOBAL LENDING AND CAPITAL MANAGEMENT - Speak With a Loan Officer (300+ Lenders)")
+              }
+              className="px-6 py-3.5 rounded-lg bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-navy-950 font-semibold text-xs tracking-wide transition-transform duration-200 hover:-translate-y-0.5 shadow-xl shadow-gold-500/20 shrink-0 whitespace-nowrap cursor-pointer"
+            >
+              Talk to a Loan Officer →
+            </button>
+          </div>
         </div>
       </div>
     </div>

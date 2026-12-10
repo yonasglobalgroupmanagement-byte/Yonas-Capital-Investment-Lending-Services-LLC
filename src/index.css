@@ -1,29 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", monospace;
-  
+
   --color-gold-50: #FCF9F2;
   --color-gold-100: #F7F0DF;
   --color-gold-200: #EFE1BF;
   --color-gold-300: #E2CD95;
   --color-gold-400: #D2B26A;
-  --color-gold-550: #C49F57;
+  --color-gold-550: #C89F52;
   --color-gold-500: #BF9C4E;
   --color-gold-600: #A67E36;
   --color-gold-700: #855F26;
   --color-gold-800: #64451D;
   --color-gold-900: #493117;
-  
-  --color-navy-950: #040711;
-  --color-navy-900: #080F25;
-  --color-navy-800: #0F1A3B;
-  --color-navy-700: #1B2B5D;
-  --color-navy-600: #2C427E;
-  
+
+  --color-navy-950: #040813;
+  --color-navy-900: #071226;
+  --color-navy-800: #0C1B36;
+  --color-navy-700: #172B52;
+  --color-navy-600: #253E73;
+
   --color-electric-blue: #00F0FF;
   --color-electric-neon: #3B82F6;
 }
@@ -37,34 +38,34 @@
   background: var(--color-navy-950);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1B2B5D;
+  background: #172B52;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #BF9C4E;
+  background: #C89F52;
 }
 
 /* Glassmorphism utility */
 .glass-panel {
-  background: rgba(8, 15, 37, 0.45);
+  background: rgba(7, 18, 38, 0.58);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel-gold {
-  background: rgba(8, 15, 37, 0.55);
+  background: rgba(7, 18, 38, 0.68);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(191, 156, 78, 0.15);
+  border: 1px solid rgba(200, 159, 82, 0.2);
 }
 
 .neon-glow-gold {
-  box-shadow: 0 0 25px rgba(191, 156, 78, 0.15);
+  box-shadow: 0 0 25px rgba(200, 159, 82, 0.16);
 }
 
 .neon-glow-electric {
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.14);
 }
 
 html {
@@ -72,19 +73,33 @@ html {
 }
 
 body {
-  background-color: #02040b;
+  background-color: #040813;
   color: #F3F4F6;
   font-family: var(--font-sans);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Animated gradient background */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle twilight ambient mesh */
 .mesh-primary {
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(19, 30, 68, 0.22) 0px, transparent 55%),
-    radial-gradient(at 100% 0%, rgba(191, 156, 78, 0.08) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(4, 7, 17, 0.35) 0px, transparent 75%);
-  background-color: transparent;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 33, 68, 0.32) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(200, 159, 82, 0.09) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(4, 8, 19, 0.45) 0px, transparent 75%);
+  background-color: #040813;
 }
 
 /* ========================================================= */
